@@ -1,0 +1,25 @@
+title:
+  zh: '人工智能学习资源'
+  en: 'AI Learning Resources'
+description:
+  zh: '精选的人工智能学习资源，包括书籍、工具和数据集'
+  en: 'Curated AI learning resources including books, tools, and datasets'
+category: 'software'
+updateDate: 2024-12-01
+items:
+  - name: 'Deep Learning'
+    url: 'https://www.deeplearningbook.org/'
+    description: 'Ian Goodfellow 等人编写的深度学习经典教材'
+    tags: ['深度学习', '教材', '理论']
+  - name: 'TensorFlow'
+    url: 'https://tensorflow.org/'
+    description: 'Google 开源的机器学习框架'
+    tags: ['框架', '工具', '开源']
+  - name: 'Kaggle Datasets'
+    url: 'https://www.kaggle.com/datasets'
+    description: '丰富的机器学习数据集平台'
+    tags: ['数据集', '竞赛', '实践']
+  - name: 'The AI Ethics Brief'
+    url: 'https://www.aiethicsbrief.com/'
+    description: '定期更新的AI伦理新闻和资源'
+    tags: ['伦理', 'AI', '新闻']

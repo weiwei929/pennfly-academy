@@ -1,0 +1,279 @@
+---
+import ChartExample from '../components/academic/ChartExample.astro';
+import CodeExample from '../components/academic/CodeExample.astro';
+import MathExample from '../components/academic/MathExample.astro';
+import AcademicLayout from '../layouts/AcademicLayout.astro';
+
+const breadcrumbs = [
+  { name: '研究院首页', href: '/' },
+  { name: '学术功能演示', href: '/academic-demo' },
+];
+
+const article = {
+  publishDate: new Date('2025-01-12'),
+  readingTime: 15,
+  tags: ['学术渲染', '数学公式', '代码高亮', '图表展示'],
+  author: 'Pennfly',
+};
+---
+
+<AcademicLayout
+  title="学术风格内容渲染演示"
+  description="展示研究院网站的学术内容渲染能力，包括数学公式、代码高亮、图表展示等功能"
+  breadcrumbs={breadcrumbs}
+  article={article}
+  showToc={true}
+  showProgress={true}
+  enableMermaid={true}
+>
+  <!-- 介绍 -->
+  <section>
+    <h2>功能概述</h2>
+    <p>
+      Pennfly Private Academy 采用了先进的学术内容渲染技术，为研究者和学者提供专业的内容展示平台。
+      本页面展示了我们支持的各种学术元素，包括数学公式、代码高亮、图表绘制等功能。
+    </p>
+
+    <blockquote>
+      "学术研究需要精确的表达工具，而优秀的渲染系统是思想传播的桥梁。" —— 研究院理念
+    </blockquote>
+  </section>
+
+  <!-- 数学公式演示 -->
+  <section>
+    <h2>数学公式渲染</h2>
+    <p>
+      我们使用 KaTeX 引擎提供高质量的数学公式渲染，支持 LaTeX 语法， 能够准确显示复杂的数学表达式。
+    </p>
+
+    <MathExample />
+
+    <h3>高级数学示例</h3>
+    <p>傅里叶变换：</p>
+    <div class="math-display">
+      <span class="katex-display">F(ω) = ∫ f(t) e^(-iωt) dt</span>
+    </div>
+
+    <p>欧拉公式：</p>
+    <div class="math-display">
+      <span class="katex-display">e^(iπ) + 1 = 0</span>
+    </div>
+  </section>
+
+  <!-- 代码高亮演示 -->
+  <section>
+    <h2>代码语法高亮</h2>
+    <p>支持多种编程语言的语法高亮，提供清晰的代码展示效果， 并包含复制功能和行号显示。</p>
+
+    <CodeExample />
+
+    <h3>算法实现示例</h3>
+    <p>快速排序算法的 Python 实现：</p>
+    <pre><code class="language-python">{`def quicksort(arr):
+    """
+    快速排序算法实现
+    时间复杂度：平均 O(n log n)，最坏 O(n²)
+    空间复杂度：O(log n)
+    """
+    if len(arr) <= 1:
+        return arr
+    
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    
+    return quicksort(left) + middle + quicksort(right)
+
+# 测试示例
+test_array = [64, 34, 25, 12, 22, 11, 90]
+sorted_array = quicksort(test_array)
+print(f"原数组: {test_array}")
+print(f"排序后: {sorted_array}")`}</code></pre>
+  </section>
+
+  <!-- 图表演示 -->
+  <section>
+    <h2>图表和流程图</h2>
+    <p>
+      使用 Mermaid 引擎支持多种图表类型，包括流程图、序列图、甘特图等， 为学术研究提供可视化支持。
+    </p>
+
+    <ChartExample />
+
+    <h3>研究方法流程</h3>
+    <div class="mermaid">
+      {
+        `graph LR
+          A[问题识别] --> B[文献调研]
+          B --> C[假设提出]
+          C --> D[实验设计]
+          D --> E[数据收集]
+          E --> F[数据分析]
+          F --> G[结果解释]
+          G --> H[结论形成]
+          H --> I[论文撰写]
+          
+          F --> J{结果支持假设?}
+          J -->|是| G
+          J -->|否| K[假设修正]
+          K --> D`
+      }
+    </div>
+  </section>
+
+  <!-- 表格演示 -->
+  <section>
+    <h2>表格展示</h2>
+    <p>支持复杂表格的渲染，适合展示研究数据和对比分析。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>算法</th>
+          <th>时间复杂度</th>
+          <th>空间复杂度</th>
+          <th>稳定性</th>
+          <th>适用场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>冒泡排序</td>
+          <td>O(n²)</td>
+          <td>O(1)</td>
+          <td>稳定</td>
+          <td>教学演示</td>
+        </tr>
+        <tr>
+          <td>快速排序</td>
+          <td>O(n log n)</td>
+          <td>O(log n)</td>
+          <td>不稳定</td>
+          <td>通用排序</td>
+        </tr>
+        <tr>
+          <td>归并排序</td>
+          <td>O(n log n)</td>
+          <td>O(n)</td>
+          <td>稳定</td>
+          <td>大数据排序</td>
+        </tr>
+        <tr>
+          <td>堆排序</td>
+          <td>O(n log n)</td>
+          <td>O(1)</td>
+          <td>不稳定</td>
+          <td>内存受限环境</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 引用和脚注 -->
+  <section>
+    <h2>学术引用</h2>
+    <p>
+      学术写作中，准确的引用是必不可少的。我们的系统支持多种引用格式， 确保学术规范性<sup
+        ><a href="#ref1" class="footnote-ref">1</a></sup
+      >。
+    </p>
+
+    <p>
+      根据最新研究<sup><a href="#ref2" class="footnote-ref">2</a></sup>，
+      人工智能在学术研究中的应用正在快速发展。
+    </p>
+
+    <div class="footnote">
+      <h3>参考文献</h3>
+      <ol>
+        <li id="ref1">
+          Smith, J. (2024). "Academic Writing in the Digital Age". Journal of Educational
+          Technology, 15(3), 45-62.
+        </li>
+        <li id="ref2">
+          Zhang, L., & Wang, M. (2024). "AI Applications in Academic Research: A Comprehensive
+          Review". Nature Machine Intelligence, 6(2), 123-145.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 总结 -->
+  <section>
+    <h2>总结</h2>
+    <p>Pennfly Private Academy 的学术渲染系统为研究者提供了强大的内容展示能力：</p>
+
+    <ul>
+      <li><strong>数学公式</strong>：支持复杂的数学表达式，使用 KaTeX 引擎确保高质量渲染</li>
+      <li><strong>代码高亮</strong>：多语言语法高亮，支持复制和行号显示</li>
+      <li><strong>图表绘制</strong>：使用 Mermaid 支持流程图、序列图、甘特图等</li>
+      <li><strong>表格展示</strong>：清晰的数据表格，适合研究结果展示</li>
+      <li><strong>学术引用</strong>：规范的引用格式，支持脚注和参考文献</li>
+      <li><strong>阅读体验</strong>：目录导航、阅读进度、平滑滚动等增强功能</li>
+    </ul>
+
+    <p>
+      这些功能的结合，为学术内容的创作和阅读提供了优秀的平台支持，
+      让研究者能够专注于内容本身，而不必担心展示效果。
+    </p>
+  </section>
+</AcademicLayout>
+
+<style>
+  .math-display {
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+
+  .katex-display {
+    font-size: 1.2em;
+    font-family: 'KaTeX_Math', 'Times New Roman', serif;
+  }
+
+  .mermaid {
+    text-align: center;
+    margin: 2rem 0;
+  }
+
+  .footnote {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .footnote-ref {
+    color: #3b82f6;
+    text-decoration: none;
+  }
+
+  .footnote-ref:hover {
+    text-decoration: underline;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+
+  th,
+  td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  th {
+    background-color: #f9fafb;
+    font-weight: 600;
+  }
+
+  blockquote {
+    border-left: 4px solid #3b82f6;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #6b7280;
+  }
+</style>

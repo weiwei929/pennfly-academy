@@ -1,0 +1,222 @@
+---
+import AcademyStats from '../components/home/AcademyStats.astro';
+import RecentContent from '../components/home/RecentContent.astro';
+import BookIcon from '../components/icons/BookIcon.astro';
+import LightBulbIcon from '../components/icons/LightBulbIcon.astro';
+import UsersIcon from '../components/icons/UsersIcon.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="首页 - Pennfly Private Academy"
+  description="Pennfly Private Academy - 个人化私人研究院 · 跨领域学术探索 · 思想与创意的交流平台"
+>
+  <!-- 英雄区域 -->
+  <section
+    class="bg-gradient-to-r from-blue-500 to-indigo-600 py-16 text-center text-white md:py-24"
+  >
+    <div class="container mx-auto px-6">
+      <h1 class="mb-6 text-4xl font-bold md:text-5xl">Pennfly Private Academy</h1>
+      <p class="mx-auto mb-8 max-w-2xl text-xl opacity-90">
+        个人化私人研究院 · 跨领域学术探索 · 思想与创意的交流平台
+      </p>
+      <div class="flex justify-center space-x-4">
+        <a
+          href="/news"
+          class="rounded-lg bg-white px-6 py-3 font-medium text-blue-600 transition-colors hover:bg-gray-100"
+        >
+          最新动态
+        </a>
+        <a
+          href="/admin"
+          class="rounded-lg border-2 border-white px-6 py-3 font-medium text-white transition-colors hover:bg-white hover:text-blue-600"
+        >
+          管理后台
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究院架构展示 -->
+  <main class="bg-gray-50">
+    <div class="container mx-auto px-6 py-12">
+      <!-- 研究院介绍 -->
+      <div class="mb-16 text-center">
+        <h2 class="mb-6 text-4xl font-bold text-slate-800">私人研究院架构</h2>
+        <p class="mx-auto max-w-3xl text-lg text-slate-600">
+          Pennfly Private Academy 采用研究院组织结构，设立多个专业研究所和功能中心，
+          致力于跨领域学术研究和思想交流，以学术风格展示个人的思考成果和研究兴趣。
+        </p>
+      </div>
+
+      <!-- 核心板块 -->
+      <div class="mb-16">
+        <h3 class="mb-8 text-center text-2xl font-bold text-slate-800">核心板块</h3>
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-4 text-3xl">📰</span>
+              <div>
+                <h4 class="text-xl font-semibold text-slate-800">动态资讯</h4>
+                <p class="text-slate-600">个人研究动向，概述文章为主</p>
+              </div>
+            </div>
+            <p class="text-slate-600">
+              及时分享研究院的最新动态、研究进展和重要公告，让访问者了解最新的学术思考和发现。
+            </p>
+            <a href="/news" class="mt-4 inline-block font-medium text-blue-600 hover:text-blue-800">
+              查看动态 →
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-4 text-3xl">📔</span>
+              <div>
+                <h4 class="text-xl font-semibold text-slate-800">研究日志</h4>
+                <p class="text-slate-600">个人日常研究记录</p>
+              </div>
+            </div>
+            <p class="text-slate-600">
+              记录日常的研究思考、学习心得和灵感闪现，展示知识创造和思考演进的真实过程。
+            </p>
+            <a href="/logs" class="mt-4 inline-block font-medium text-blue-600 hover:text-blue-800">
+              查看日志 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 专业研究所 -->
+      <div class="mb-16">
+        <h3 class="mb-8 text-center text-2xl font-bold text-slate-800">专业研究所</h3>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-3 text-3xl">💰</span>
+              <h4 class="text-lg font-semibold text-slate-800">经济研究所</h4>
+            </div>
+            <p class="mb-4 text-slate-600">
+              个人的经济分析和观点，涵盖市场趋势、政策解读、理论探讨等。
+            </p>
+            <a href="/economics" class="font-medium text-blue-600 hover:text-blue-800">
+              进入研究所 →
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-3 text-3xl">🤔</span>
+              <h4 class="text-lg font-semibold text-slate-800">哲学研究所</h4>
+            </div>
+            <p class="mb-4 text-slate-600">
+              个人的哲学思考、理论探讨和观点表达，探索思想的深度和广度。
+            </p>
+            <a href="/philosophy" class="font-medium text-blue-600 hover:text-blue-800">
+              进入研究所 →
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-3 text-3xl">🌐</span>
+              <h4 class="text-lg font-semibold text-slate-800">互联网研究所</h4>
+            </div>
+            <p class="mb-4 text-slate-600">
+              对互联网行业的个人分析和见解，关注技术趋势和社会影响。
+            </p>
+            <a href="/internet" class="font-medium text-blue-600 hover:text-blue-800">
+              进入研究所 →
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-3 text-3xl">🤖</span>
+              <h4 class="text-lg font-semibold text-slate-800">人工智能研究所</h4>
+            </div>
+            <p class="mb-4 text-slate-600">
+              个人的AI技术研究、应用思考和观点，探索人工智能的未来。
+            </p>
+            <a href="/ai" class="font-medium text-blue-600 hover:text-blue-800"> 进入研究所 → </a>
+          </div>
+
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-3 text-3xl">🔮</span>
+              <h4 class="text-lg font-semibold text-slate-800">未来研究所</h4>
+            </div>
+            <p class="mb-4 text-slate-600">
+              个人的前瞻性思考、趋势判断和未来观点，探索可能的未来。
+            </p>
+            <a href="/future" class="font-medium text-blue-600 hover:text-blue-800">
+              进入研究所 →
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+            <div class="mb-4 flex items-center">
+              <span class="mr-3 text-3xl">🛠️</span>
+              <h4 class="text-lg font-semibold text-slate-800">应用开发中心</h4>
+            </div>
+            <p class="mb-4 text-slate-600">
+              个人产品研发展示，从理论到实践的转化，展示创意的实现过程。
+            </p>
+            <a href="/products" class="font-medium text-blue-600 hover:text-blue-800">
+              进入中心 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 研究院统计 -->
+      <AcademyStats />
+
+      <!-- 最新内容 -->
+      <RecentContent />
+
+      <!-- 特色功能 -->
+      <div class="rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50 p-8">
+        <h3 class="mb-6 text-center text-2xl font-bold text-slate-800">研究院特色</h3>
+        <div class="grid gap-8 md:grid-cols-3">
+          <div class="text-center">
+            <div
+              class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100"
+            >
+              <BookIcon class="h-6 w-6 text-blue-600" />
+            </div>
+            <h4 class="mb-2 text-lg font-semibold text-slate-800">学术风格</h4>
+            <p class="text-slate-600">保持专业性但不失可读性，体现学术研究的严谨与深度</p>
+          </div>
+
+          <div class="text-center">
+            <div
+              class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100"
+            >
+              <LightBulbIcon class="h-6 w-6 text-blue-600" />
+            </div>
+            <h4 class="mb-2 text-lg font-semibold text-slate-800">个人视角</h4>
+            <p class="text-slate-600">体现独特的思考过程和观点，展示知识创造的真实轨迹</p>
+          </div>
+
+          <div class="text-center">
+            <div
+              class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100"
+            >
+              <UsersIcon class="h-6 w-6 text-blue-600" />
+            </div>
+            <h4 class="mb-2 text-lg font-semibold text-slate-800">跨领域整合</h4>
+            <p class="text-slate-600">打破学科边界，探索不同领域间的关联和交叉点</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="mt-12 border-t border-gray-200 bg-gray-100 py-8">
+    <div class="container mx-auto px-4 text-center text-gray-600">
+      <p>&copy; {new Date().getFullYear()} Pennfly Private Academy. 保留所有权利。</p>
+    </div>
+  </footer>
+</Layout>

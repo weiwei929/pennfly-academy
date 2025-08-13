@@ -1,0 +1,144 @@
+---
+// 性能监控组件
+---
+
+<script>
+  // 性能监控工具
+  class PerformanceMonitor {
+    private metrics: { [key: string]: number } = {};
+    private observer: PerformanceObserver | null = null;
+
+    constructor() {
+      this.init();
+    }
+
+    private init() {
+      // 监控页面加载性能
+      this.measurePageLoad();
+      
+      // 监控资源加载
+      this.measureResources();
+      
+      // 监控用户交互
+      this.measureInteractions();
+    }
+
+    private measurePageLoad() {
+      window.addEventListener('load', () => {
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+        
+        if (navigation) {
+          this.metrics.domContentLoaded = navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart;
+          this.metrics.loadComplete = navigation.loadEventEnd - navigation.loadEventStart;
+          this.metrics.firstPaint = this.getFirstPaint();
+          this.metrics.firstContentfulPaint = this.getFirstContentfulPaint();
+          
+          this.reportMetrics();
+        }
+      });
+    }
+
+    private measureResources() {
+      // 监控资源加载时间
+      const resources = performance.getEntriesByType('resource');
+      const slowResources = resources.filter(resource => resource.duration > 1000);
+      
+      if (slowResources.length > 0) {
+        console.warn('慢加载资源:', slowResources.map(r => ({
+          name: r.name,
+          duration: r.duration,
+          size: (r as any).transferSize || 0
+        })));
+      }
+    }
+
+    private measureInteractions() {
+      // 监控首次输入延迟 (FID)
+      if ('PerformanceObserver' in window) {
+        this.observer = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (entry.entryType === 'first-input') {
+              this.metrics.firstInputDelay = entry.processingStart - entry.startTime;
+            }
+          }
+        });
+
+        try {
+          this.observer.observe({ entryTypes: ['first-input'] });
+        } catch (e) {
+          // 某些浏览器可能不支持
+        }
+      }
+    }
+
+    private getFirstPaint(): number {
+      const paintEntries = performance.getEntriesByType('paint');
+      const firstPaint = paintEntries.find(entry => entry.name === 'first-paint');
+      return firstPaint ? firstPaint.startTime : 0;
+    }
+
+    private getFirstContentfulPaint(): number {
+      const paintEntries = performance.getEntriesByType('paint');
+      const firstContentfulPaint = paintEntries.find(entry => entry.name === 'first-contentful-paint');
+      return firstContentfulPaint ? firstContentfulPaint.startTime : 0;
+    }
+
+    private reportMetrics() {
+      // 在开发环境下输出性能指标
+      if (import.meta.env.DEV) {
+        console.group('🚀 性能指标');
+        console.log('DOM 内容加载时间:', this.metrics.domContentLoaded?.toFixed(2), 'ms');
+        console.log('页面完全加载时间:', this.metrics.loadComplete?.toFixed(2), 'ms');
+        console.log('首次绘制时间:', this.metrics.firstPaint?.toFixed(2), 'ms');
+        console.log('首次内容绘制时间:', this.metrics.firstContentfulPaint?.toFixed(2), 'ms');
+        if (this.metrics.firstInputDelay) {
+          console.log('首次输入延迟:', this.metrics.firstInputDelay?.toFixed(2), 'ms');
+        }
+        console.groupEnd();
+
+        // 性能建议
+        this.provideSuggestions();
+      }
+    }
+
+    private provideSuggestions() {
+      const suggestions: string[] = [];
+
+      if (this.metrics.firstContentfulPaint > 2500) {
+        suggestions.push('首次内容绘制时间较长，考虑优化关键渲染路径');
+      }
+
+      if (this.metrics.firstInputDelay > 100) {
+        suggestions.push('首次输入延迟较长，考虑减少主线程阻塞');
+      }
+
+      if (this.metrics.loadComplete > 5000) {
+        suggestions.push('页面加载时间较长，考虑代码分割和资源优化');
+      }
+
+      if (suggestions.length > 0) {
+        console.group('💡 性能优化建议');
+        suggestions.forEach(suggestion => console.log('•', suggestion));
+        console.groupEnd();
+      }
+    }
+
+    public getMetrics() {
+      return { ...this.metrics };
+    }
+
+    public destroy() {
+      if (this.observer) {
+        this.observer.disconnect();
+      }
+    }
+  }
+
+  // 初始化性能监控
+  if (typeof window !== 'undefined') {
+    const monitor = new PerformanceMonitor();
+    
+    // 将监控器暴露到全局，方便调试
+    (window as any).performanceMonitor = monitor;
+  }
+</script>

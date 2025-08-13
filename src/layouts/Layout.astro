@@ -1,0 +1,418 @@
+---
+import MainNavigation from '../components/navigation/MainNavigation.astro';
+import AccessibilityTools from '../components/accessibility/AccessibilityTools.astro';
+import '../styles/academic.css';
+import '../styles/global.css';
+import '../styles/accessibility.css';
+import '../styles/performance.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  showAccessibilityTools?: boolean;
+}
+
+const {
+  title = 'Pennfly Private Academy',
+  description = '个人化私人研究院 · 跨领域学术探索 · 思想与创意的交流平台',
+  showAccessibilityTools = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <!-- 性能优化：DNS 预解析 -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
+
+    <!-- 性能优化：预加载关键资源 -->
+    <link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
+
+    <!-- 内容安全策略 -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+      default-src 'self'; 
+      style-src 'self' 'unsafe-inline'; 
+      font-src 'self' data:; 
+      script-src 'self' 'unsafe-inline' 'unsafe-eval'; 
+      img-src 'self' data: https:; 
+      connect-src 'self'; 
+      object-src 'none'; 
+      base-uri 'self'; 
+      form-action 'self';
+    "
+    />
+
+    <!-- 字体样式 -->
+    <style>
+      body {
+        font-family:
+          'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei',
+          'Helvetica Neue', Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <!-- 跳转链接（屏幕阅读器和键盘用户） -->
+    <div class="skip-links">
+      <a href="#main-content" class="skip-link"> 跳转到主内容 </a>
+      <a href="#navigation" class="skip-link"> 跳转到导航 </a>
+      <a href="#footer" class="skip-link"> 跳转到页脚 </a>
+    </div>
+
+    <!-- 导航栏 -->
+    <div id="navigation" role="banner">
+      <MainNavigation />
+    </div>
+
+    <!-- 主要内容 -->
+    <main id="main-content" class="container mx-auto max-w-6xl px-4 py-8" role="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <!-- 页脚 -->
+    <footer id="footer" class="mt-12 border-t border-gray-200 bg-gray-100 py-8" role="contentinfo">
+      <div class="container mx-auto px-4 text-center text-gray-600">
+        <p>&copy; {new Date().getFullYear()} Pennfly Private Academy. 保留所有权利。</p>
+      </div>
+    </footer>
+
+    <!-- 可访问性工具 -->
+    {showAccessibilityTools && <AccessibilityTools />}
+
+    <!-- 性能监控（仅开发环境） -->
+    {import.meta.env.DEV && (
+      <div id="performance-panel" class="performance-panel">
+        <h3>⚡ 性能监控</h3>
+        <div class="metric">
+          <span>FCP:</span>
+          <span id="fcp-value" class="metric-value">-</span>
+        </div>
+        <div class="metric">
+          <span>LCP:</span>
+          <span id="lcp-value" class="metric-value">-</span>
+        </div>
+        <div class="metric">
+          <span>FID:</span>
+          <span id="fid-value" class="metric-value">-</span>
+        </div>
+        <div class="metric">
+          <span>CLS:</span>
+          <span id="cls-value" class="metric-value">-</span>
+        </div>
+      </div>
+    )}
+
+    <!-- 返回顶部按钮 -->
+    <button
+      id="back-to-top"
+      class="invisible fixed right-6 bottom-6 rounded-full bg-blue-600 p-3 text-white opacity-0 shadow-lg transition-all duration-300 hover:bg-blue-700"
+      aria-label="返回页面顶部"
+      title="返回顶部"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+      </svg>
+    </button>
+  </body>
+
+  <style>
+    /* 跳转链接样式 */
+    .skip-links {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #1f2937;
+      color: #fff;
+      padding: 8px 16px;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+      transform: translateY(-100%);
+      transition: transform 0.2s;
+      font-weight: 500;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .skip-link:hover {
+      background: #374151;
+    }
+
+    /* 返回顶部按钮 */
+    #back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 确保焦点可见性 */
+    *:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    /* 确保所有交互元素都有足够的点击区域 */
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      min-height: 44px;
+    }
+
+    /* 改善文本可读性 */
+    body {
+      line-height: 1.6;
+    }
+
+    /* 高对比度模式支持 */
+    @media (prefers-contrast: high) {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+      }
+
+      .bg-gray-50 {
+        background-color: #ffffff !important;
+      }
+
+      .text-gray-900 {
+        color: #000000 !important;
+      }
+    }
+
+    /* 减少动画模式支持 */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <script>
+    // 性能优化功能
+    document.addEventListener('DOMContentLoaded', () => {
+      // 初始化性能监控
+      if (import.meta.env.DEV) {
+        initPerformanceMonitoring();
+      }
+
+      // 初始化图片懒加载
+      initImageLazyLoading();
+
+      // 预加载关键资源
+      preloadCriticalResources();
+      const backToTopButton = document.getElementById('back-to-top');
+
+      // 显示/隐藏返回顶部按钮
+      function toggleBackToTop() {
+        if (window.scrollY > 300) {
+          backToTopButton?.classList.add('visible');
+        } else {
+          backToTopButton?.classList.remove('visible');
+        }
+      }
+
+      // 监听滚动事件
+      window.addEventListener('scroll', toggleBackToTop);
+
+      // 点击返回顶部
+      backToTopButton?.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        });
+      });
+
+      // 键盘支持：按 Home 键返回顶部
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Home' && e.ctrlKey) {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+          });
+        }
+      });
+
+      // 跳转链接功能
+      document.querySelectorAll('.skip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href')?.substring(1);
+          const target = document.getElementById(targetId || '');
+          if (target) {
+            target.focus();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+
+    // 性能监控函数
+    function initPerformanceMonitoring() {
+      const panel = document.getElementById('performance-panel');
+      if (!panel) return;
+
+      // 显示性能面板
+      setTimeout(() => panel.classList.add('visible'), 1000);
+
+      // 监控 Web Vitals
+      if ('PerformanceObserver' in window) {
+        // First Contentful Paint
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (entry.name === 'first-contentful-paint') {
+              updateMetric('fcp-value', entry.startTime);
+            }
+          }
+        }).observe({ entryTypes: ['paint'] });
+
+        // Largest Contentful Paint
+        new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const lastEntry = entries[entries.length - 1];
+          updateMetric('lcp-value', lastEntry.startTime);
+        }).observe({ entryTypes: ['largest-contentful-paint'] });
+
+        // First Input Delay
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            updateMetric('fid-value', entry.processingStart - entry.startTime);
+          }
+        }).observe({ entryTypes: ['first-input'] });
+
+        // Cumulative Layout Shift
+        let clsValue = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput) {
+              clsValue += entry.value;
+              updateMetric('cls-value', clsValue);
+            }
+          }
+        }).observe({ entryTypes: ['layout-shift'] });
+      }
+    }
+
+    function updateMetric(elementId, value) {
+      const element = document.getElementById(elementId);
+      if (element) {
+        const formattedValue = typeof value === 'number' ? value.toFixed(2) + 'ms' : value;
+        element.textContent = formattedValue;
+        
+        // 根据性能指标设置颜色
+        element.className = 'metric-value';
+        if (elementId === 'fcp-value' && value < 1800) element.className = 'metric-good';
+        if (elementId === 'lcp-value' && value < 2500) element.className = 'metric-good';
+        if (elementId === 'fid-value' && value < 100) element.className = 'metric-good';
+        if (elementId === 'cls-value' && value < 0.1) element.className = 'metric-good';
+        
+        if (elementId === 'fcp-value' && value > 3000) element.className = 'metric-error';
+        if (elementId === 'lcp-value' && value > 4000) element.className = 'metric-error';
+        if (elementId === 'fid-value' && value > 300) element.className = 'metric-error';
+        if (elementId === 'cls-value' && value > 0.25) element.className = 'metric-error';
+      }
+    }
+
+    // 图片懒加载
+    function initImageLazyLoading() {
+      const images = document.querySelectorAll('img[data-src]');
+      
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.remove('lazy-loading');
+              img.classList.add('lazy-loaded');
+              imageObserver.unobserve(img);
+            }
+          });
+        }, {
+          rootMargin: '50px'
+        });
+
+        images.forEach(img => {
+          img.classList.add('lazy-loading');
+          imageObserver.observe(img);
+        });
+      } else {
+        // 降级处理
+        images.forEach(img => {
+          img.src = img.dataset.src;
+          img.classList.add('lazy-loaded');
+        });
+      }
+    }
+
+    // 预加载关键资源
+    function preloadCriticalResources() {
+      // 预连接到外部域名
+      const preconnectDomains = [
+        'https://fonts.googleapis.com',
+        'https://fonts.gstatic.com',
+        'https://cdn.jsdelivr.net'
+      ];
+
+      preconnectDomains.forEach(domain => {
+        const link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = domain;
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+      });
+
+      // 预加载下一页可能需要的资源
+      const currentPath = window.location.pathname;
+      if (currentPath === '/') {
+        // 首页预加载常用页面
+        prefetchPage('/news');
+        prefetchPage('/research');
+      }
+    }
+
+    function prefetchPage(href) {
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+  </script>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</html>

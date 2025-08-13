@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const internetArticles = await getCollection('internet');
+  return internetArticles.map((article: CollectionEntry<'internet'>) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'internet'>;
+}
+
+const { article } = Astro.props as Props;
+const { Content } = await article.render();
+---
+
+<Layout title={`${article.data.title.zh} - 互联网研究所`} description={article.data.description.zh}>
+  <main class="min-h-screen bg-gray-50">
+    <div class="container mx-auto px-6 py-12">
+      <!-- 面包屑导航 -->
+      <nav class="mb-8 text-sm text-gray-600">
+        <a href="/" class="hover:text-blue-600">研究院首页</a>
+        <span class="mx-2">›</span>
+        <a href="/internet" class="hover:text-blue-600">互联网研究所</a>
+        <span class="mx-2">›</span>
+        <span class="text-gray-800">{article.data.title.zh}</span>
+      </nav>
+
+      <!-- 文章头部 -->
+      <header class="mb-8 rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+        <h1 class="mb-4 text-3xl font-bold text-gray-800">{article.data.title.zh}</h1>
+        <p class="mb-6 text-lg text-gray-600">{article.data.description.zh}</p>
+
+        <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+          <span>{article.data.publishDate.toLocaleDateString('zh-CN')}</span>
+          {article.data.readingTime && <span>阅读时间 {article.data.readingTime} 分钟</span>}
+          {
+            article.data.industry && (
+              <span class="rounded bg-blue-100 px-2 py-1 text-xs text-blue-800">
+                {article.data.industry === 'social'
+                  ? '社交媒体'
+                  : article.data.industry === 'ecommerce'
+                    ? '电子商务'
+                    : article.data.industry === 'fintech'
+                      ? '金融科技'
+                      : article.data.industry === 'education'
+                        ? '在线教育'
+                        : '娱乐产业'}
+              </span>
+            )
+          }
+          {
+            article.data.featured && (
+              <span class="rounded bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">
+                精选
+              </span>
+            )
+          }
+        </div>
+
+        {/* 相关公司 */}
+        {
+          article.data.companies && article.data.companies.length > 0 && (
+            <div class="mt-4">
+              <div class="mb-2 text-sm text-gray-500">相关公司:</div>
+              <div class="flex flex-wrap gap-2">
+                {article.data.companies.map((company: string) => (
+                  <span class="rounded bg-cyan-100 px-2 py-1 text-sm text-cyan-700">{company}</span>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        {/* 标签 */}
+        {
+          article.data.tags.length > 0 && (
+            <div class="mt-4">
+              <div class="mb-2 text-sm text-gray-500">标签:</div>
+              <div class="flex flex-wrap gap-2">
+                {article.data.tags.map((tag: string) => (
+                  <span class="rounded bg-gray-100 px-2 py-1 text-sm text-gray-700">{tag}</span>
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </header>
+
+      <!-- 文章内容 -->
+      <article
+        class="prose prose-lg mx-auto max-w-none rounded-lg border border-gray-200 bg-white p-8 shadow-sm"
+      >
+        <Content />
+      </article>
+
+      <!-- 返回按钮 -->
+      <div class="mt-8 text-center">
+        <a
+          href="/internet"
+          class="inline-block rounded-lg bg-blue-600 px-6 py-2 text-white transition-colors hover:bg-blue-700"
+        >
+          ← 返回互联网研究所
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

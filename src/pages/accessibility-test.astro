@@ -1,0 +1,235 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="可访问性测试页面" description="测试网站的可访问性功能">
+  <div class="mx-auto max-w-4xl">
+    <h1 class="mb-8 text-3xl font-bold text-gray-900">可访问性功能测试</h1>
+
+    <div class="space-y-8">
+      <!-- 跳转链接测试 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">跳转链接</h2>
+        <p class="mb-4 text-gray-700">
+          按 Tab 键可以看到跳转链接，这些链接帮助屏幕阅读器用户快速导航到页面的主要部分。
+        </p>
+        <div class="rounded-lg bg-blue-50 p-4">
+          <p class="text-sm text-blue-800">
+            💡 提示：按 Tab 键查看跳转链接，或者使用屏幕阅读器导航。
+          </p>
+        </div>
+      </section>
+
+      <!-- 键盘导航测试 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">键盘导航</h2>
+        <p class="mb-4 text-gray-700">
+          所有交互元素都支持键盘导航。使用 Tab 键在元素间移动，使用 Enter 或空格键激活。
+        </p>
+        <div class="mb-4 flex gap-4">
+          <button
+            class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            测试按钮 1
+          </button>
+          <button
+            class="rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700 focus:ring-2 focus:ring-green-500 focus:outline-none"
+          >
+            测试按钮 2
+          </button>
+          <a
+            href="#test"
+            class="rounded-lg bg-purple-600 px-4 py-2 text-white hover:bg-purple-700 focus:ring-2 focus:ring-purple-500 focus:outline-none"
+          >
+            测试链接
+          </a>
+        </div>
+      </section>
+
+      <!-- 表单可访问性测试 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">表单可访问性</h2>
+        <form class="space-y-4">
+          <div>
+            <label for="test-name" class="mb-2 block text-sm font-medium text-gray-700">
+              姓名 <span class="text-red-500" aria-label="必填">*</span>
+            </label>
+            <input
+              type="text"
+              id="test-name"
+              name="name"
+              required
+              aria-describedby="name-help"
+              class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+            />
+            <div id="name-help" class="mt-1 text-sm text-gray-600">请输入您的真实姓名</div>
+          </div>
+
+          <div>
+            <label for="test-email" class="mb-2 block text-sm font-medium text-gray-700">
+              邮箱
+            </label>
+            <input
+              type="email"
+              id="test-email"
+              name="email"
+              aria-describedby="email-help"
+              class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+            />
+            <div id="email-help" class="mt-1 text-sm text-gray-600">可选，用于接收通知</div>
+          </div>
+
+          <div>
+            <fieldset>
+              <legend class="mb-2 text-sm font-medium text-gray-700">偏好设置</legend>
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input type="radio" name="preference" value="light" class="mr-2" />
+                  浅色主题
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="preference" value="dark" class="mr-2" />
+                  深色主题
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="preference" value="auto" class="mr-2" checked />
+                  自动
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <button
+            type="submit"
+            class="rounded-lg bg-blue-600 px-6 py-2 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            提交测试
+          </button>
+        </form>
+      </section>
+
+      <!-- 颜色对比度测试 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">颜色对比度</h2>
+        <p class="mb-4 text-gray-700">
+          以下示例展示了不同的颜色对比度，确保文本在各种情况下都清晰可读。
+        </p>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div class="rounded-lg border border-gray-300 bg-white p-4">
+            <h3 class="mb-2 text-lg font-semibold text-gray-900">良好对比度</h3>
+            <p class="text-gray-700">这是正常的文本颜色，对比度符合 WCAG AA 标准。</p>
+            <a href="#" class="text-blue-600 underline hover:text-blue-800">这是链接文本</a>
+          </div>
+          <div class="rounded-lg bg-gray-900 p-4">
+            <h3 class="mb-2 text-lg font-semibold text-white">深色背景</h3>
+            <p class="text-gray-100">在深色背景上的浅色文本也有良好的对比度。</p>
+            <a href="#" class="text-blue-300 underline hover:text-blue-100">这是链接文本</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 语义化 HTML 测试 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">语义化 HTML</h2>
+        <p class="mb-4 text-gray-700">
+          页面使用了正确的语义化 HTML 标签，帮助屏幕阅读器理解内容结构。
+        </p>
+
+        <article class="rounded-lg bg-gray-50 p-6">
+          <header>
+            <h3 class="mb-2 text-xl font-semibold">示例文章</h3>
+            <div class="mb-4 text-sm text-gray-600">
+              <time datetime="2025-01-12">2025年1月12日</time> ·
+              <span>作者：测试用户</span>
+            </div>
+          </header>
+
+          <main>
+            <p class="mb-4">
+              这是一个使用语义化 HTML 标签的示例文章。使用了 article、header、main、time 等标签。
+            </p>
+
+            <blockquote class="mb-4 border-l-4 border-blue-500 pl-4 text-gray-600 italic">
+              "良好的可访问性设计不仅帮助残障用户，也能改善所有用户的体验。"
+            </blockquote>
+
+            <p>文章内容继续...</p>
+          </main>
+
+          <footer class="mt-4 border-t border-gray-200 pt-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded bg-blue-100 px-2 py-1 text-sm text-blue-800">可访问性</span>
+              <span class="rounded bg-green-100 px-2 py-1 text-sm text-green-800">用户体验</span>
+              <span class="rounded bg-purple-100 px-2 py-1 text-sm text-purple-800">Web开发</span>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 可访问性工具测试 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">可访问性工具</h2>
+        <p class="mb-4 text-gray-700">
+          页面右侧有可访问性工具栏，提供字体大小调节、高对比度模式等功能。
+        </p>
+        <div class="rounded-lg bg-yellow-50 p-4">
+          <p class="text-sm text-yellow-800">
+            💡 提示：查看页面右侧的可访问性工具栏，尝试调节字体大小或切换高对比度模式。
+          </p>
+        </div>
+      </section>
+
+      <!-- 键盘快捷键说明 -->
+      <section>
+        <h2 class="mb-4 text-2xl font-semibold">键盘快捷键</h2>
+        <div class="rounded-lg bg-gray-50 p-6">
+          <h3 class="mb-4 text-lg font-semibold">支持的快捷键：</h3>
+          <dl class="space-y-2">
+            <div class="flex">
+              <dt class="mr-4 rounded bg-gray-200 px-2 py-1 font-mono text-sm">Tab</dt>
+              <dd class="text-gray-700">在可聚焦元素间前进</dd>
+            </div>
+            <div class="flex">
+              <dt class="mr-4 rounded bg-gray-200 px-2 py-1 font-mono text-sm">Shift + Tab</dt>
+              <dd class="text-gray-700">在可聚焦元素间后退</dd>
+            </div>
+            <div class="flex">
+              <dt class="mr-4 rounded bg-gray-200 px-2 py-1 font-mono text-sm">Enter / Space</dt>
+              <dd class="text-gray-700">激活按钮或链接</dd>
+            </div>
+            <div class="flex">
+              <dt class="mr-4 rounded bg-gray-200 px-2 py-1 font-mono text-sm">Esc</dt>
+              <dd class="text-gray-700">关闭菜单或对话框</dd>
+            </div>
+            <div class="flex">
+              <dt class="mr-4 rounded bg-gray-200 px-2 py-1 font-mono text-sm">Ctrl + Home</dt>
+              <dd class="text-gray-700">返回页面顶部</dd>
+            </div>
+            <div class="flex">
+              <dt class="mr-4 rounded bg-gray-200 px-2 py-1 font-mono text-sm">?</dt>
+              <dd class="text-gray-700">显示键盘帮助（如果可用）</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // 测试表单提交
+  document.querySelector('form')?.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('表单提交测试成功！这只是一个演示。');
+  });
+
+  // 测试按钮点击
+  document
+    .querySelectorAll('button[class*="bg-blue-600"], button[class*="bg-green-600"]')
+    .forEach(button => {
+      button.addEventListener('click', () => {
+        const buttonText = button.textContent?.trim();
+        alert(`${buttonText} 被点击了！`);
+      });
+    });
+</script>
