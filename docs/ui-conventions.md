@@ -9,7 +9,8 @@
 - **外壳**：统一使用 `layouts/Layout.astro`（左导航 + 主栏 + 右栏 + 主题切换）。
 - **主栏背景**：由 Layout 的 `bg-theme-bg-primary` 提供。页面根节点**不要**再叠 `min-h-screen bg-gray-50`。
 - **隐藏右栏**：后台等需要更宽主栏时，在 `Layout` 上设 **`hideRightSidebar`**（不渲染 `RightSidebar`）。
-- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 Cookie；**`ADMIN_PASSWORD` 仅来自 `.env`**（无代码内默认口令）；`ADMIN_USERNAME` 默认 `admin`；建议设置 `ADMIN_SESSION_SECRET`（见 `.env.example`）。
+- **后台登录**：`/admin`（除 `/admin/login`）与 **`/api/content/*`** 由中间件校验 Cookie；**`ADMIN_PASSWORD` 仅来自 `.env`**（无代码内默认口令）；`ADMIN_USERNAME` 默认 `admin`；建议设置 `ADMIN_SESSION_SECRET`（见 `.env.example`）。
+- **内容管理写入**：后台创建/编辑/删除直接写入 `src/content/*` Markdown 文件；调整 schema 或 frontmatter 结构前，先确认后台表单与文件格式兼容。
 - **标签云**：首页等场景 **`maxTags={20}` + `showBrowseMore`** 链到 `/tags`；总览页用 **`showAllTags`** 展示全部，避免与 `tags/[tag]` 静态路径不一致（路径须覆盖 `buildTagMap()` 全量键）。
 
 ## 颜色与语义
@@ -47,7 +48,7 @@
 ## 已对齐（阶段 3 · Admin 内容）
 
 - `admin/content/index.astro`、`create.astro`、`edit/[...id].astro`
-- `components/admin/ContentList.astro`、`ContentEditor.astro`（scoped 样式 `var(--color-*)`；列表行操作使用 `window.__contentListManager`）
+- `components/admin/ContentList.astro`、`ContentEditor.astro`（scoped 样式 `var(--color-*)`；列表行操作已改为 `data-*` + 事件委托）
 
 ## 已对齐（阶段 4 · 壳与主站杂项）
 

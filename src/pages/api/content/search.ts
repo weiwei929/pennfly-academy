@@ -69,10 +69,11 @@ export const GET: APIRoute = async ({ url }) => {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': 'private, no-store',
       },
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('内容搜索 API 错误:', error);
 
     return new Response(
@@ -92,6 +93,7 @@ export const GET: APIRoute = async ({ url }) => {
  * 在文本中突出显示搜索词
  */
 function highlightSearchTerm(text: string, searchTerm: string): string {
+  // eslint-disable-next-line security/detect-non-literal-regexp
   const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
   return text.replace(regex, '<mark>$1</mark>');
 }

@@ -29,10 +29,11 @@ export const GET: APIRoute = async () => {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=300', // 缓存5分钟
+        'Cache-Control': 'private, no-store',
       },
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('内容统计 API 错误:', error);
 
     return new Response(

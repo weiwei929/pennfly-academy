@@ -10,14 +10,13 @@
 |------|-----------|----------|--------|
 | **侧栏搜索下拉** | `SearchBox.astro` 内脚本 `innerHTML` + `mark.search-highlight` | 高亮无样式（若去掉 `is:global`）或暗色对比差 | 侧栏输入关键词，看结果列表与黄色高亮；暗色主题下再看一遍 |
 | **后台主栏宽度** | `Layout` `hideRightSidebar` | 右栏仍出现或布局错位 | 打开 `/admin`、`/admin/content`，应无右侧「快速入口」栏，主栏变宽 |
-| **搜索页动态 HTML** | `src/pages/search.astro` 内 `<script>` 里 `innerHTML` 模板字符串 | 样式丢失、白底块、暗色下不可读 | 打开 `/search?q=…`，看结果卡片与空状态；若类名改过，需确认 Tailwind 仍扫描到（字符串内类名有时需 safelist） |
-| **内容列表表格行** | `ContentList.astro` → `renderContent()` 拼 HTML | 编辑/删除无反应 | 行内按钮依赖 `window.__contentListManager`；控制台报错或点击无响应 → 查是否初始化、是否被 CSP 拦截 |
-| **内容 ID 注入** | 同上，`onclick` 里 `'${item.id}'` | `id` 含引号时 JS 语法错误 | 用含特殊字符的 id（若有）点编辑；长期应改为 `data-id` + 事件委托 |
+| **搜索页动态 HTML** | `src/pages/search.astro` 内 `<script>` 结果模板 | 结果卡片样式丢失、查询词或标题被错误转义 | 打开 `/search?q=…`，看结果卡片、空状态与含特殊字符的查询词是否正常显示 |
+| **内容列表表格行** | `ContentList.astro` → `renderContent()` | 编辑/删除无反应 | 行内按钮已改为 `data-action` + 事件委托；若点击无响应，优先查初始化和事件绑定 |
 | **产品筛选按钮** | `products/index.astro` 脚本 `setBtnActive` | 切换标签后样式错乱 | 多点几次「全部」与各 tag，看 `border-theme-*` 是否叠加冲突 |
 | **新闻筛选** | `news/index.astro` `.filter-btn.active` | 暗色下主按钮对比度 | 亮/暗切换，看 active 是否为 `brand-primary` + `foreground-inverse` |
 | **标签详情动态色** | `tags/[tag].astro` `--badge-color` / 脚本写 `--badge-color-rgb` | 徽章对比度异常 | 打开带自定义颜色的标签页，看列表徽章是否可读 |
 | **标签页 404** | `tags/[tag].astro` 的 `getStaticPaths` 须覆盖**所有**在内容中出现过的标签（与 `buildTagMap()` 一致） | 标签云里有链接但打开 404；日志 `[router] ... no matching static path` | 静态路径用 `buildTagMap()` 全量键名；**首页等**仅用 `TagCloud` 前 20 +「浏览更多」→ `/tags`，**`/tags` 总览**用 `showAllTags` 展示全部 |
-| **后台登录** | `middleware.ts` + `admin/login` + `api/admin/login` | 未登录可进 `/admin`、Cookie 无 HttpOnly | 匿名访问 `/admin` 应 302 至 `/admin/login`；登录后可达；**未设 `ADMIN_PASSWORD` 时**登录页应有配置提示且无法登录；`ADMIN_*` 见 `.env.example` |
+| **后台登录 / 内容 API** | `middleware.ts` + `admin/login` + `api/admin/login` + `api/content/*` | 未登录仍可访问后台数据接口；Cookie 无 HttpOnly | 匿名访问 `/admin` 与 `/api/content/list` 均应被拦截；登录后再验证列表、搜索、统计、单篇读取 |
 | **Fuse 搜索索引** | `/search-index.json` 构建与字段 | 搜不到、报错 | 网络面板看 JSON；`search.astro` 里字段与索引一致 |
 
 ---
@@ -37,7 +36,7 @@
 | 点 | 说明 |
 |----|------|
 | **语义色按钮** | `ContentList` 的 `btn--success` / `btn--danger` 使用 `--color-semantic-*` 与 `foreground-inverse`；若 inverse 与语义色对比不足，再微调 `themes.css` |
-| **预览区 Markdown** | `ContentEditor` 内 `parseMarkdown` 生成极简 HTML，**非**完整 prose；复杂 MD 可能样式怪 → 属预期限制 |
+| **预览区 Markdown** | `ContentEditor` 内 `parseMarkdown` 生成极简 HTML，已做基础转义；复杂 MD 可能样式怪 → 属预期限制 |
 | **`:global` 预览链接** | `.preview-content :global(a)` 使用 `--color-link` | 若链接看不见，查暗色 `--color-link` |
 
 ---
@@ -46,7 +45,7 @@
 
 - `src/pages/admin/content/index.astro` — scoped 样式已全部 `var(--color-*)`  
 - `src/pages/admin/content/create.astro`、`edit/[...id].astro` — 页面包裹层背景主题化  
-- `src/components/admin/ContentList.astro` — 表格、筛选、分页、状态徽章、**全局 `__contentListManager`**  
+- `src/components/admin/ContentList.astro` — 表格、筛选、分页、状态徽章、事件委托  
 - `src/components/admin/ContentEditor.astro` — 表单、Tab、预览、对话框；保存状态用 `status-indicator--dirty/saved` 类  
 
 **建议手测顺序（10 分钟内）：**  

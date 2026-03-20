@@ -11,9 +11,15 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
     const { collection, slug, frontmatter, content } = body;
+    const resolvedFrontmatter =
+      frontmatter && typeof frontmatter === 'object'
+        ? frontmatter
+        : body && typeof body === 'object'
+          ? { ...body }
+          : null;
 
     // 验证必需字段
-    if (!collection || !slug || !frontmatter || content === undefined) {
+    if (!collection || !slug || !resolvedFrontmatter || typeof content === 'undefined') {
       return new Response(
         JSON.stringify({
           error: 'Collection, slug, frontmatter, and content are required',
@@ -85,7 +91,16 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // 创建内容（当前为静态站点不支持，会抛出错误）
-    const newContent = await contentManager.createContent(collection, slug, frontmatter, content);
+    delete resolvedFrontmatter.collection;
+    delete resolvedFrontmatter.slug;
+    delete resolvedFrontmatter.content;
+
+    const newContent = await contentManager.createContent(
+      collection,
+      slug,
+      resolvedFrontmatter,
+      content
+    );
 
     if (!newContent) {
       return new Response(
@@ -117,9 +132,13 @@ export const POST: APIRoute = async ({ request }) => {
 
     return new Response(JSON.stringify(response), {
       status: 201,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'private, no-store',
+      },
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('创建内容 API 错误:', error);
 
     return new Response(

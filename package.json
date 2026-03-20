@@ -1,7 +1,7 @@
 {
   "name": "pennfly-private-academy",
   "type": "module",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Pennfly Private Academy - 个人化私人研究院 · 跨领域学术探索 · 思想与创意的交流平台",
   "keywords": [
     "astro",

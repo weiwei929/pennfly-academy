@@ -717,6 +717,27 @@ const content = initialContent || defaultContent;
 </style>
 
 <script>
+  interface EditorFormData {
+    collection: string;
+    slug: string;
+    title: string;
+    description: string;
+    tags: string[];
+    author: string;
+    draft: boolean;
+    featured: boolean;
+    content: string;
+  }
+
+  interface EditorSavedContent {
+    id: string;
+    content: string;
+  }
+
+  type SaveDialogElement = HTMLDivElement & {
+    _pendingData?: EditorFormData;
+  };
+
   class ContentEditor {
     private mode: 'create' | 'edit';
     private contentId?: string;
@@ -927,20 +948,63 @@ const content = initialContent || defaultContent;
       previewContent.innerHTML = html;
     }
 
+    private escapeHtml(value: string): string {
+      return value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    private sanitizeLink(value: string): string {
+      const trimmed = value
+        .trim()
+        .replaceAll('&amp;', '&')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'");
+
+      if (
+        trimmed.startsWith('/') ||
+        trimmed.startsWith('./') ||
+        trimmed.startsWith('../') ||
+        trimmed.startsWith('#')
+      ) {
+        return this.escapeHtml(trimmed);
+      }
+
+      try {
+        const parsed = new URL(trimmed, window.location.origin);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
+          return this.escapeHtml(parsed.toString());
+        }
+      } catch {
+        return '#';
+      }
+
+      return '#';
+    }
+
     private parseMarkdown(markdown: string): string {
-      // 简化的 Markdown 解析器
-      const html = markdown
+      const escapedMarkdown = this.escapeHtml(markdown);
+
+      // 简化的 Markdown 预览，仅保留一小部分安全标签
+      const html = escapedMarkdown
         // 标题
-        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/^### (.*$)/gim, (_match, text: string) => `<h3>${text}</h3>`)
+        .replace(/^## (.*$)/gim, (_match, text: string) => `<h2>${text}</h2>`)
+        .replace(/^# (.*$)/gim, (_match, text: string) => `<h1>${text}</h1>`)
         // 粗体和斜体
-        .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
-        .replace(/\*(.*)\*/gim, '<em>$1</em>')
+        .replace(/\*\*(.*)\*\*/gim, (_match, text: string) => `<strong>${text}</strong>`)
+        .replace(/\*(.*)\*/gim, (_match, text: string) => `<em>${text}</em>`)
         // 链接
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2">$1</a>')
+        .replace(
+          /\[([^\]]+)\]\(([^)]+)\)/gim,
+          (_match, text: string, href: string) =>
+            `<a href="${this.sanitizeLink(href)}" rel="noopener noreferrer">${text}</a>`
+        )
         // 代码
-        .replace(/`([^`]+)`/gim, '<code>$1</code>')
+        .replace(/`([^`]+)`/gim, (_match, text: string) => `<code>${text}</code>`)
         // 换行
         .replace(/\n/gim, '<br>');
 
@@ -1000,8 +1064,8 @@ const content = initialContent || defaultContent;
       this.showSaveDialog(data, false);
     }
 
-    private showSaveDialog(data: any, isDraft: boolean) {
-      const dialog = document.getElementById('save-dialog');
+    private showSaveDialog(data: EditorFormData, isDraft: boolean) {
+      const dialog = document.getElementById('save-dialog') as SaveDialogElement | null;
       const titleEl = document.getElementById('dialog-title');
       const collectionEl = document.getElementById('dialog-collection');
       const statusEl = document.getElementById('dialog-status');
@@ -1015,7 +1079,7 @@ const content = initialContent || defaultContent;
       dialog.style.display = 'flex';
 
       // 存储数据供确认时使用
-      (dialog as any)._pendingData = { ...data, draft: isDraft };
+      dialog._pendingData = { ...data, draft: isDraft };
     }
 
     private closeDialog() {
@@ -1026,8 +1090,8 @@ const content = initialContent || defaultContent;
     }
 
     private async confirmSave() {
-      const dialog = document.getElementById('save-dialog');
-      const data = (dialog as any)?._pendingData;
+      const dialog = document.getElementById('save-dialog') as SaveDialogElement | null;
+      const data = dialog?._pendingData;
 
       if (!data) return;
 
@@ -1077,7 +1141,7 @@ const content = initialContent || defaultContent;
       };
     }
 
-    private async saveContent(data: any) {
+    private async saveContent(data: EditorFormData) {
       const url =
         this.mode === 'create'
           ? '/api/content/create'
@@ -1096,11 +1160,11 @@ const content = initialContent || defaultContent;
       });
 
       if (!response.ok) {
-        const error = await response.json();
+        const error = (await response.json()) as { error?: string };
         throw new Error(error.error || '保存失败');
       }
 
-      const result = await response.json();
+      const result = (await response.json()) as EditorSavedContent;
 
       // 如果是创建模式，切换到编辑模式
       if (this.mode === 'create') {
@@ -1115,19 +1179,30 @@ const content = initialContent || defaultContent;
     }
 
     private getCollectionDisplayName(collection: string): string {
-      const names: Record<string, string> = {
-        news: '动态资讯',
-        logs: '研究日志',
-        research: '研究报告',
-        reflections: '反思记录',
-        economics: '经济研究',
-        philosophy: '哲学研究',
-        internet: '互联网研究',
-        ai: 'AI研究',
-        future: '未来研究',
-        products: '产品发布',
-      };
-      return names[collection] || collection;
+      switch (collection) {
+        case 'news':
+          return '动态资讯';
+        case 'logs':
+          return '研究日志';
+        case 'research':
+          return '研究报告';
+        case 'reflections':
+          return '反思记录';
+        case 'economics':
+          return '经济研究';
+        case 'philosophy':
+          return '哲学研究';
+        case 'internet':
+          return '互联网研究';
+        case 'ai':
+          return 'AI研究';
+        case 'future':
+          return '未来研究';
+        case 'products':
+          return '产品发布';
+        default:
+          return collection;
+      }
     }
   }
 
@@ -1135,8 +1210,12 @@ const content = initialContent || defaultContent;
   document.addEventListener('DOMContentLoaded', () => {
     const pathParts = window.location.pathname.split('/');
     const isEdit = pathParts.includes('edit');
-    const contentId = isEdit ? decodeURIComponent(pathParts[pathParts.length - 1]) : undefined;
+    if (isEdit) {
+      const contentId = decodeURIComponent(pathParts[pathParts.length - 1]);
+      new ContentEditor('edit', contentId);
+      return;
+    }
 
-    new ContentEditor(isEdit ? 'edit' : 'create', contentId);
+    new ContentEditor('create');
   });
 </script>

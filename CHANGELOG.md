@@ -5,6 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.4] - 2026-03-20
+
+### 🔒 安全与后台
+
+- **后台 API 保护**：`/api/content/*` 现已纳入后台登录保护，与 `/admin/*` 共用同一 Cookie 校验；相关响应统一改为 `Cache-Control: private, no-store`，避免草稿、统计与正文被公共缓存。
+- **内容管理可用性**：补齐 `create/update/delete` 的文件式实现，后台创建、编辑、删除会直接读写 `src/content/*` 下的 Markdown 文件；创建接口同时兼容旧版扁平 payload 与 `frontmatter` payload。
+- **前端注入修复**：搜索页、后台列表与后台预览对动态文本增加转义/安全链接处理，移除内容列表中的内联 `onclick`，改为 `data-*` + 事件委托。
+
+### 📄 文档
+
+- 新增 **`docs/content-management.md`**，说明后台内容读写、安全边界和使用约定。
+- 更新 **`README.md`**、**`docs/README.md`**、**`docs/ui-conventions.md`**、**`docs/ui-regression-checklist.md`**，同步后台 API 权限、文件写入策略与回归要点。
+
 ## [1.5.3] - 2026-03-19
 
 ### 🔧 质量与构建

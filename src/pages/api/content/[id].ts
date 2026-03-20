@@ -60,10 +60,11 @@ export const GET: APIRoute = async ({ params }) => {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': 'private, no-store',
       },
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('获取内容 API 错误:', error);
 
     return new Response(
@@ -99,7 +100,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
     const body = await request.json();
     const { frontmatter, content } = body;
 
-    if (!frontmatter || content === undefined) {
+    if (!frontmatter || typeof content === 'undefined') {
       return new Response(
         JSON.stringify({
           error: 'Frontmatter and content are required',
@@ -146,9 +147,13 @@ export const PUT: APIRoute = async ({ params, request }) => {
 
     return new Response(JSON.stringify(response), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'private, no-store',
+      },
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('更新内容 API 错误:', error);
 
     return new Response(
@@ -205,10 +210,14 @@ export const DELETE: APIRoute = async ({ params }) => {
       }),
       {
         status: 200,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'private, no-store',
+        },
       }
     );
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('删除内容 API 错误:', error);
 
     return new Response(

@@ -4,52 +4,18 @@
  * 显示内容列表，支持筛选和操作
  */
 export interface Props {
-  initialContent?: any[];
+  initialContent?: unknown[];
   showFilters?: boolean;
   showActions?: boolean;
   compact?: boolean;
 }
 
 const {
-  initialContent = [],
+  initialContent: _initialContent = [],
   showFilters = true,
   showActions = true,
   compact = false,
 } = Astro.props;
-
-// 获取集合显示名称
-function getCollectionDisplayName(collection: string): string {
-  const names: Record<string, string> = {
-    news: '动态资讯',
-    logs: '研究日志',
-    research: '研究报告',
-    reflections: '反思记录',
-    economics: '经济研究',
-    philosophy: '哲学研究',
-    internet: '互联网研究',
-    ai: 'AI研究',
-    future: '未来研究',
-    products: '产品发布',
-  };
-  return names[collection] || collection;
-}
-
-// 获取集合图标
-function getCollectionIcon(collection: string): string {
-  const icons: Record<string, string> = {
-    news: '📰',
-    logs: '📔',
-    research: '📊',
-    reflections: '💭',
-    economics: '💰',
-    philosophy: '🤔',
-    internet: '🌐',
-    ai: '🤖',
-    future: '🔮',
-    products: '🛠️',
-  };
-  return icons[collection] || '📄';
-}
 ---
 
 <div class={`content-list ${compact ? 'content-list--compact' : ''}`}>
@@ -552,9 +518,36 @@ function getCollectionIcon(collection: string): string {
 </style>
 
 <script>
+  interface ContentListItem {
+    id: string;
+    collection: string;
+    title: string;
+    description?: string;
+    author: string;
+    draft: boolean;
+    featured: boolean;
+    publishDate: string;
+    updateDate?: string;
+  }
+
+  interface ContentListPagination {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+  }
+
+  interface ContentListResponse {
+    content: ContentListItem[];
+    pagination: ContentListPagination;
+    error?: string;
+  }
+
   class ContentListManager {
     private currentPage = 1;
-    private currentFilters: Record<string, any> = {};
+    private currentFilters: Record<string, string> = {};
     private totalPages = 1;
 
     constructor() {
@@ -585,9 +578,51 @@ function getCollectionIcon(collection: string): string {
       // 分页事件
       const prevBtn = document.getElementById('prev-page');
       const nextBtn = document.getElementById('next-page');
+      const tbody = document.getElementById('content-table-body');
+      const pageNumbers = document.getElementById('page-numbers');
 
       prevBtn?.addEventListener('click', () => this.goToPage(this.currentPage - 1));
       nextBtn?.addEventListener('click', () => this.goToPage(this.currentPage + 1));
+      tbody?.addEventListener('click', e => this.handleTableClick(e));
+      pageNumbers?.addEventListener('click', e => this.handlePaginationClick(e));
+    }
+
+    private escapeHtml(value: string): string {
+      return value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    private handleTableClick(event: Event) {
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('[data-action][data-id]');
+      if (!button) return;
+
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+
+      if (!id) return;
+
+      if (action === 'edit') {
+        this.editContent(id);
+      } else if (action === 'delete') {
+        this.deleteContent(id).catch(error => {
+          this.showError('删除失败: ' + error);
+        });
+      }
+    }
+
+    private handlePaginationClick(event: Event) {
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('[data-page]');
+      const page = button?.dataset.page;
+
+      if (!page) return;
+
+      this.goToPage(Number(page));
     }
 
     private async loadContent(page = 1) {
@@ -599,7 +634,7 @@ function getCollectionIcon(collection: string): string {
         });
 
         const response = await fetch(`/api/content/list?${params}`);
-        const data = await response.json();
+        const data = (await response.json()) as ContentListResponse;
 
         if (response.ok) {
           this.renderContent(data.content);
@@ -613,7 +648,7 @@ function getCollectionIcon(collection: string): string {
       }
     }
 
-    private renderContent(content: any[]) {
+    private renderContent(content: ContentListItem[]) {
       const tbody = document.getElementById('content-table-body');
       if (!tbody) return;
 
@@ -628,37 +663,37 @@ function getCollectionIcon(collection: string): string {
         return;
       }
 
-      tbody.innerHTML = content
+      const rowsHtml = content
         .map(
           item => `
-        <tr data-id="${item.id}">
+        <tr data-id="${this.escapeHtml(item.id)}">
           <td class="col-title">
             <div>
-              <div class="content-row-title">${item.title}</div>
-              ${item.description ? `<div class="content-row-desc">${item.description}</div>` : ''}
+              <div class="content-row-title">${this.escapeHtml(item.title)}</div>
+              ${item.description ? `<div class="content-row-desc">${this.escapeHtml(item.description)}</div>` : ''}
             </div>
           </td>
           <td class="col-collection">
             <span class="collection-badge">
-              ${this.getCollectionIcon(item.collection)}
-              ${this.getCollectionDisplayName(item.collection)}
+              ${this.escapeHtml(this.getCollectionIcon(item.collection))}
+              ${this.escapeHtml(this.getCollectionDisplayName(item.collection))}
             </span>
           </td>
           <td class="col-status">
             ${this.renderStatusBadge(item)}
           </td>
-          <td class="col-author">${item.author}</td>
+          <td class="col-author">${this.escapeHtml(item.author)}</td>
           <td class="col-date">
             <div class="text-sm">
-              ${this.formatDate(item.updateDate || item.publishDate)}
+              ${this.escapeHtml(this.formatDate(item.updateDate || item.publishDate))}
             </div>
           </td>
           <td class="col-actions">
             <div class="action-cell-inner">
-              <button type="button" onclick="window.__contentListManager.editContent('${item.id}')" class="btn btn--secondary btn--sm" title="编辑">
+              <button type="button" data-action="edit" data-id="${this.escapeHtml(item.id)}" class="btn btn--secondary btn--sm" title="编辑">
                 ✏️
               </button>
-              <button type="button" onclick="window.__contentListManager.deleteContent('${item.id}')" class="btn btn--danger btn--sm" title="删除">
+              <button type="button" data-action="delete" data-id="${this.escapeHtml(item.id)}" class="btn btn--danger btn--sm" title="删除">
                 🗑️
               </button>
             </div>
@@ -667,9 +702,11 @@ function getCollectionIcon(collection: string): string {
       `
         )
         .join('');
+
+      tbody.innerHTML = rowsHtml;
     }
 
-    private renderStatusBadge(item: any): string {
+    private renderStatusBadge(item: ContentListItem): string {
       if (item.featured) {
         return '<span class="status-badge status-badge--featured">⭐ 特色</span>';
       } else if (item.draft) {
@@ -679,7 +716,7 @@ function getCollectionIcon(collection: string): string {
       }
     }
 
-    private renderPagination(pagination: any) {
+    private renderPagination(pagination: ContentListPagination) {
       const container = document.getElementById('pagination-container');
       const infoText = document.getElementById('pagination-info-text');
       const pageNumbers = document.getElementById('page-numbers');
@@ -711,7 +748,7 @@ function getCollectionIcon(collection: string): string {
           <button 
             type="button"
             class="page-number ${page === pagination.page ? 'active' : ''}"
-            onclick="window.__contentListManager.goToPage(${page})"
+            data-page="${page}"
           >
             ${page}
           </button>
@@ -861,35 +898,57 @@ function getCollectionIcon(collection: string): string {
     }
 
     private getCollectionDisplayName(collection: string): string {
-      const names: Record<string, string> = {
-        news: '动态资讯',
-        logs: '研究日志',
-        research: '研究报告',
-        reflections: '反思记录',
-        economics: '经济研究',
-        philosophy: '哲学研究',
-        internet: '互联网研究',
-        ai: 'AI研究',
-        future: '未来研究',
-        products: '产品发布',
-      };
-      return names[collection] || collection;
+      switch (collection) {
+        case 'news':
+          return '动态资讯';
+        case 'logs':
+          return '研究日志';
+        case 'research':
+          return '研究报告';
+        case 'reflections':
+          return '反思记录';
+        case 'economics':
+          return '经济研究';
+        case 'philosophy':
+          return '哲学研究';
+        case 'internet':
+          return '互联网研究';
+        case 'ai':
+          return 'AI研究';
+        case 'future':
+          return '未来研究';
+        case 'products':
+          return '产品发布';
+        default:
+          return collection;
+      }
     }
 
     private getCollectionIcon(collection: string): string {
-      const icons: Record<string, string> = {
-        news: '📰',
-        logs: '📔',
-        research: '📊',
-        reflections: '💭',
-        economics: '💰',
-        philosophy: '🤔',
-        internet: '🌐',
-        ai: '🤖',
-        future: '🔮',
-        products: '🛠️',
-      };
-      return icons[collection] || '📄';
+      switch (collection) {
+        case 'news':
+          return '📰';
+        case 'logs':
+          return '📔';
+        case 'research':
+          return '📊';
+        case 'reflections':
+          return '💭';
+        case 'economics':
+          return '💰';
+        case 'philosophy':
+          return '🤔';
+        case 'internet':
+          return '🌐';
+        case 'ai':
+          return '🤖';
+        case 'future':
+          return '🔮';
+        case 'products':
+          return '🛠️';
+        default:
+          return '📄';
+      }
     }
   }
 

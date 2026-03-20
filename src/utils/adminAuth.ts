@@ -87,3 +87,16 @@ export function adminSessionCookieMaxAgeSec(): number {
 export function isAdminAuthExemptPath(pathname: string): boolean {
   return pathname === '/api/admin/login' || pathname === '/api/admin/logout';
 }
+
+/** 需要后台登录保护的路径 */
+export function isAdminProtectedPath(pathname: string): boolean {
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return true;
+  }
+
+  if (pathname === '/api/content' || pathname.startsWith('/api/content/')) {
+    return true;
+  }
+
+  return false;
+}

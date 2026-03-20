@@ -5,7 +5,12 @@
  * 注意：在 SSR 环境下，此模块不使用单例模式，
  * 每次请求应直接调用函数，避免跨请求状态污染。
  */
+/* eslint-disable no-undefined */
+/* eslint-disable security/detect-non-literal-fs-filename */
 import { getCollection } from 'astro:content';
+import matter from 'gray-matter';
+import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 
 export interface ContentItem {
   id: string;
@@ -66,6 +71,266 @@ const ALL_COLLECTIONS = [
 ] as const;
 
 type CollectionName = (typeof ALL_COLLECTIONS)[number];
+
+const CONTENT_ROOT = path.resolve(process.cwd(), 'src', 'content');
+type FrontmatterData = Record<string, unknown>;
+
+function isCollectionName(value: string): value is CollectionName {
+  return ALL_COLLECTIONS.includes(value as CollectionName);
+}
+
+function safeCollectionDir(collection: CollectionName): string {
+  const target = path.resolve(CONTENT_ROOT, collection);
+  if (!target.startsWith(CONTENT_ROOT)) {
+    throw new Error('Invalid collection path');
+  }
+  return target;
+}
+
+function safeContentFilePath(collection: CollectionName, slug: string): string {
+  const normalized = slug.replace(/\\/g, '/');
+  const target = path.resolve(safeCollectionDir(collection), `${normalized}.md`);
+  const collectionDir = safeCollectionDir(collection);
+
+  if (!target.startsWith(collectionDir)) {
+    throw new Error('Invalid content path');
+  }
+
+  return target;
+}
+
+function asString(value: unknown, fallback = ''): string {
+  return typeof value === 'string' ? value : fallback;
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+function buildLocalizedField(
+  value: unknown,
+  fallback = '',
+  existing?: Record<string, unknown>
+): { zh: string; en?: string } {
+  if (typeof value === 'object' && value !== null) {
+    const record = value as Record<string, unknown>;
+    const zh = asString(record.zh, fallback);
+    const en = asString(record.en);
+    return en ? { zh, en } : { zh };
+  }
+
+  const zh = asString(value, fallback);
+  const en = existing ? asString(existing.en) : '';
+  return en ? { zh, en } : { zh };
+}
+
+function pickDefined<T extends FrontmatterData>(value: T): T {
+  return Object.fromEntries(
+    Object.entries(value).filter(([, item]) => item !== undefined)
+  ) as T;
+}
+
+function normalizeSharedFrontmatter(
+  collection: CollectionName,
+  input: FrontmatterData,
+  existing: FrontmatterData,
+  nowIso: string,
+  isUpdate: boolean
+): FrontmatterData {
+  const titleValue = input.title ?? existing.title ?? '';
+  const descriptionValue = input.description ?? existing.description ?? '';
+  const base = {
+    title: buildLocalizedField(
+      titleValue,
+      extractTitle({ title: titleValue }),
+      typeof existing.title === 'object' && existing.title !== null
+        ? (existing.title as Record<string, unknown>)
+        : undefined
+    ),
+    description: buildLocalizedField(
+      descriptionValue,
+      extractDescription({ description: descriptionValue }) ?? '',
+      typeof existing.description === 'object' && existing.description !== null
+        ? (existing.description as Record<string, unknown>)
+        : undefined
+    ),
+    publishDate: asString(existing.publishDate, asString(existing.date, nowIso)),
+    updateDate: isUpdate ? nowIso : asString(existing.updateDate) || undefined,
+    draft: typeof input.draft === 'boolean' ? input.draft : Boolean(existing.draft),
+    featured: typeof input.featured === 'boolean' ? input.featured : Boolean(existing.featured),
+    tags: asStringArray(input.tags).length > 0 ? asStringArray(input.tags) : asStringArray(existing.tags),
+    author: asString(input.author, asString(existing.author, 'Pennfly')),
+    readingTime:
+      typeof input.readingTime === 'number'
+        ? input.readingTime
+        : typeof existing.readingTime === 'number'
+          ? existing.readingTime
+          : undefined,
+    relatedContent:
+      asStringArray(input.relatedContent).length > 0
+        ? asStringArray(input.relatedContent)
+        : asStringArray(existing.relatedContent),
+    summary: asString(input.summary, asString(existing.summary)),
+  };
+
+  if (collection === 'news' || collection === 'research' || collection === 'reflections') {
+    return pickDefined({
+      ...existing,
+      ...base,
+      type: asString(input.type, asString(existing.type, 'research')),
+      relatedInstitute:
+        asStringArray(input.relatedInstitute).length > 0
+          ? asStringArray(input.relatedInstitute)
+          : asStringArray(existing.relatedInstitute),
+      category: asString(input.category, asString(existing.category)) || undefined,
+      mood: asString(input.mood, asString(existing.mood)) || undefined,
+      seo:
+        typeof input.seo === 'object' && input.seo !== null
+          ? input.seo
+          : typeof existing.seo === 'object' && existing.seo !== null
+            ? existing.seo
+            : undefined,
+    });
+  }
+
+  return pickDefined({
+    ...existing,
+    ...base,
+  });
+}
+
+function normalizeFrontmatter(
+  collection: CollectionName,
+  input: FrontmatterData,
+  existing: FrontmatterData = {},
+  isUpdate = false
+): FrontmatterData {
+  const nowIso = new Date().toISOString();
+
+  if (collection === 'logs') {
+    return pickDefined({
+      ...existing,
+      date: asString(input.date, asString(existing.date, nowIso)),
+      title: asString(input.title, asString(existing.title, 'Untitled')),
+      tags: asStringArray(input.tags).length > 0 ? asStringArray(input.tags) : asStringArray(existing.tags),
+      mood: asString(input.mood, asString(existing.mood)) || undefined,
+      relatedInstitute:
+        asStringArray(input.relatedInstitute).length > 0
+          ? asStringArray(input.relatedInstitute)
+          : asStringArray(existing.relatedInstitute),
+      draft: typeof input.draft === 'boolean' ? input.draft : Boolean(existing.draft),
+    });
+  }
+
+  const shared = normalizeSharedFrontmatter(collection, input, existing, nowIso, isUpdate);
+
+  switch (collection) {
+    case 'economics':
+      return pickDefined({
+        ...shared,
+        analysisType: asString(input.analysisType, asString(existing.analysisType)) || undefined,
+        dataSource: asString(input.dataSource, asString(existing.dataSource)) || undefined,
+      });
+    case 'philosophy':
+      return pickDefined({
+        ...shared,
+        philosophyBranch:
+          asString(input.philosophyBranch, asString(existing.philosophyBranch)) || undefined,
+        thinkers:
+          asStringArray(input.thinkers).length > 0
+            ? asStringArray(input.thinkers)
+            : asStringArray(existing.thinkers),
+      });
+    case 'internet':
+      return pickDefined({
+        ...shared,
+        industry: asString(input.industry, asString(existing.industry)) || undefined,
+        companies:
+          asStringArray(input.companies).length > 0
+            ? asStringArray(input.companies)
+            : asStringArray(existing.companies),
+      });
+    case 'ai':
+      return pickDefined({
+        ...shared,
+        aiField: asString(input.aiField, asString(existing.aiField)) || undefined,
+        techStack:
+          asStringArray(input.techStack).length > 0
+            ? asStringArray(input.techStack)
+            : asStringArray(existing.techStack),
+        models:
+          asStringArray(input.models).length > 0
+            ? asStringArray(input.models)
+            : asStringArray(existing.models),
+      });
+    case 'future':
+      return pickDefined({
+        ...shared,
+        timeHorizon: asString(input.timeHorizon, asString(existing.timeHorizon)) || undefined,
+        domains:
+          asStringArray(input.domains).length > 0
+            ? asStringArray(input.domains)
+            : asStringArray(existing.domains),
+        confidence: asString(input.confidence, asString(existing.confidence)) || undefined,
+      });
+    case 'products':
+      return pickDefined({
+        ...shared,
+        demo: asString(input.demo, asString(existing.demo)) || undefined,
+      });
+    default:
+      return shared;
+  }
+}
+
+function frontmatterToContentItem(
+  collection: CollectionName,
+  slug: string,
+  frontmatter: FrontmatterData,
+  body: string
+): ContentItemWithBody {
+  const rawPublishDate = frontmatter.publishDate ?? frontmatter.date;
+  const rawUpdateDate = frontmatter.updateDate;
+
+  return {
+    id: `${collection}/${slug}`,
+    collection,
+    slug,
+    title:
+      collection === 'logs'
+        ? asString(frontmatter.title, 'Untitled')
+        : extractTitle(frontmatter),
+    description:
+      collection === 'logs'
+        ? null
+        : extractDescription(frontmatter),
+    publishDate: rawPublishDate ? new Date(rawPublishDate as string | number | Date) : new Date(),
+    updateDate: rawUpdateDate ? new Date(rawUpdateDate as string | number | Date) : undefined,
+    draft: Boolean(frontmatter.draft),
+    featured: Boolean(frontmatter.featured),
+    tags: asStringArray(frontmatter.tags),
+    author: asString(frontmatter.author, 'Pennfly'),
+    filePath: `src/content/${collection}/${slug}.md`,
+    content: body,
+  };
+}
+
+async function readFrontmatterFile(collection: CollectionName, slug: string): Promise<{
+  data: FrontmatterData;
+  content: string;
+} | null> {
+  try {
+    const file = safeContentFilePath(collection, slug);
+    const source = await readFile(file, 'utf8');
+    const parsed = matter(source);
+    return {
+      data: (parsed.data as FrontmatterData) ?? {},
+      content: parsed.content,
+    };
+  } catch {
+    return null;
+  }
+}
 
 /**
  * 提取标题（处理多语言格式）
@@ -288,33 +553,76 @@ export async function searchContent(query: string): Promise<ContentItem[]> {
  * 创建内容（占位：当前为静态站点，不支持运行时写入）
  */
 export async function createContent(
-  _collection: string,
-  _slug: string,
-  _frontmatter: Record<string, unknown>,
-  _content: string
+  collection: string,
+  slug: string,
+  frontmatter: Record<string, unknown>,
+  content: string
 ): Promise<ContentItemWithBody | null> {
-  const msg = 'Content creation is not supported in static/SSR mode. Use file-based editing.';
-  throw new Error(msg);
+  if (!isCollectionName(collection)) {
+    throw new Error(`Unsupported collection: ${collection}`);
+  }
+
+  const file = safeContentFilePath(collection, slug);
+  const existing = await readFrontmatterFile(collection, slug);
+  if (existing) {
+    throw new Error(`Content already exists: ${collection}/${slug}`);
+  }
+
+  await mkdir(path.dirname(file), { recursive: true });
+  const normalized = normalizeFrontmatter(collection, frontmatter, {}, false);
+  const serialized = matter.stringify(content, normalized);
+  await writeFile(file, serialized, 'utf8');
+
+  return frontmatterToContentItem(collection, slug, normalized, content);
 }
 
 /**
  * 更新内容（占位：当前为静态站点，不支持运行时写入）
  */
 export async function updateContent(
-  _id: string,
-  _frontmatter: Record<string, unknown>,
-  _content: string
+  id: string,
+  frontmatter: Record<string, unknown>,
+  content: string
 ): Promise<ContentItemWithBody | null> {
-  const msg = 'Content update is not supported in static/SSR mode. Use file-based editing.';
-  throw new Error(msg);
+  const [collection, ...slugParts] = id.split('/');
+  const slug = slugParts.join('/');
+  if (!collection || !slug || !isCollectionName(collection)) {
+    throw new Error(`Invalid content id: ${id}`);
+  }
+
+  const existing = await readFrontmatterFile(collection, slug);
+  if (!existing) {
+    return null;
+  }
+
+  const normalized = normalizeFrontmatter(collection, frontmatter, existing.data, true);
+  const file = safeContentFilePath(collection, slug);
+  const serialized = matter.stringify(content, normalized);
+  await writeFile(file, serialized, 'utf8');
+
+  return frontmatterToContentItem(collection, slug, normalized, content);
 }
 
 /**
  * 删除内容（占位：当前为静态站点，不支持运行时写入）
  */
-export async function deleteContent(_id: string): Promise<boolean> {
-  const msg = 'Content deletion is not supported in static/SSR mode. Use file-based editing.';
-  throw new Error(msg);
+export async function deleteContent(id: string): Promise<boolean> {
+  const [collection, ...slugParts] = id.split('/');
+  const slug = slugParts.join('/');
+  if (!collection || !slug || !isCollectionName(collection)) {
+    throw new Error(`Invalid content id: ${id}`);
+  }
+
+  const file = safeContentFilePath(collection, slug);
+
+  try {
+    await stat(file);
+  } catch {
+    return false;
+  }
+
+  await rm(file, { force: true });
+  return true;
 }
 
 /**

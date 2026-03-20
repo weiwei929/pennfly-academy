@@ -7,12 +7,12 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC.svg)](https://tailwindcss.com/)
 [![Security](https://img.shields.io/badge/Security-A+-green.svg)](./src/utils/security.ts)
-[![Version](https://img.shields.io/badge/Version-1.5.3-brightgreen.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.4-brightgreen.svg)](./CHANGELOG.md)
 [![Build Status](https://img.shields.io/badge/Build-Passing-success.svg)](./package.json)
 
-## 🎉 当前版本 1.5.3
+## 🎉 当前版本 1.5.4
 
-**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：1.5.1 后台口令仅 `.env`；1.5.2 精简检查脚本；**1.5.3** 消除 ESLint error，**`npm run build`**（含 prebuild lint）与 **`npm run test:run`** 可通过。
+**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：1.5.1 后台口令仅 `.env`；1.5.2 精简检查脚本；1.5.3 清理 ESLint error；**1.5.4** 收紧 `/api/content/*` 权限、修复后台内容读写链路，并补强搜索/后台动态渲染的转义处理。
 
 ### ✅ 核心能力（延续 1.x）
 
@@ -69,6 +69,8 @@
 - **后台**：浏览器打开 **`/admin`** → 未登录跳转 **`/admin/login`**；侧栏
   **「后台管理」** 同址。须在 **`.env`** 中设置 **`ADMIN_PASSWORD`**（及建议
   **`ADMIN_SESSION_SECRET`**），代码中**不包含**默认口令。
+- **后台 API**：**`/api/content/*`** 与后台页面共用同一登录态；草稿、内容统计与原始正文不再向匿名用户开放。
+- **内容写入**：后台创建/编辑/删除会直接更新 **`src/content/*/*.md`** 文件，适合当前基于 Markdown 的内容管理方式。
 - **本地开发**：尽量固定使用 `http://localhost:4321` 或 `http://127.0.0.1:4321`
   之一，避免 Cookie 跨主机不共享。
 

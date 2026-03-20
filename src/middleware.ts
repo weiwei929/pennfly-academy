@@ -9,6 +9,7 @@ import { applySecurityHeaders, validateRequestSecurity } from './middleware/secu
 import {
   ADMIN_SESSION_COOKIE,
   isAdminAuthExemptPath,
+  isAdminProtectedPath,
   verifyAdminSessionValue,
 } from './utils/adminAuth.js';
 
@@ -57,6 +58,7 @@ const loggingMiddleware: MiddlewareHandler = async (context, next) => {
     const response = await next();
     const duration = Date.now() - start;
 
+    // eslint-disable-next-line no-console
     console.log(`${request.method} ${request.url} - ${response.status} (${duration}ms)`);
 
     return response;
@@ -86,8 +88,7 @@ const adminAuthMiddleware: MiddlewareHandler = async (context, next) => {
     return next();
   }
 
-  const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin/');
-  if (!isAdminPage) {
+  if (!isAdminProtectedPath(pathname)) {
     return next();
   }
 

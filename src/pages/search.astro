@@ -83,6 +83,27 @@ const query = Astro.url.searchParams.get('q') ?? '';
     products: '产品发布',
   };
 
+  function escapeHtml(value: string) {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function getSafeUrl(value: string) {
+    if (
+      value.startsWith('/') &&
+      !value.startsWith('//') &&
+      !value.toLowerCase().startsWith('/javascript:')
+    ) {
+      return value;
+    }
+
+    return '/search';
+  }
+
   async function runSearch(query: string) {
     const container = document.getElementById('search-results-page');
     if (!container) return;
@@ -119,7 +140,7 @@ const query = Astro.url.searchParams.get('q') ?? '';
           <svg class="mx-auto mb-4 h-12 w-12 text-theme-fg-tertiary opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
           </svg>
-          <p class="font-medium text-theme-fg-secondary">未找到与 "${query}" 相关的内容</p>
+          <p class="font-medium text-theme-fg-secondary">未找到与 "${escapeHtml(query)}" 相关的内容</p>
           <p class="mt-1 text-sm">尝试使用不同的关键词</p>
         </div>`;
       return;
@@ -133,17 +154,17 @@ const query = Astro.url.searchParams.get('q') ?? '';
           .slice(0, 3)
           .map(
             t =>
-              `<span class="inline-block rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-secondary">${t}</span>`
+              `<span class="inline-block rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-secondary">${escapeHtml(t)}</span>`
           )
           .join('');
 
         return `
-        <a href="${item.url}" class="group block rounded-xl border border-theme-border-subtle bg-theme-bg-elevated p-5 shadow-theme-sm transition hover:border-theme-border-strong hover:shadow-theme-md">
+        <a href="${getSafeUrl(item.url)}" class="group block rounded-xl border border-theme-border-subtle bg-theme-bg-elevated p-5 shadow-theme-sm transition hover:border-theme-border-strong hover:shadow-theme-md">
           <div class="mb-1 flex items-center gap-2">
-            <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2.5 py-0.5 text-xs font-medium text-theme-fg-secondary">${label}</span>
+            <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2.5 py-0.5 text-xs font-medium text-theme-fg-secondary">${escapeHtml(label)}</span>
           </div>
-          <h2 class="mb-1 text-base font-semibold text-theme-fg-primary group-hover:opacity-90">${item.title}</h2>
-          ${item.description ? `<p class="mb-3 text-sm text-theme-fg-secondary line-clamp-2">${item.description}</p>` : ''}
+          <h2 class="mb-1 text-base font-semibold text-theme-fg-primary group-hover:opacity-90">${escapeHtml(item.title)}</h2>
+          ${item.description ? `<p class="mb-3 text-sm text-theme-fg-secondary line-clamp-2">${escapeHtml(item.description)}</p>` : ''}
           ${tagsHtml ? `<div class="flex flex-wrap gap-1">${tagsHtml}</div>` : ''}
         </a>`;
       })
