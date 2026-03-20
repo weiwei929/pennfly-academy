@@ -39,6 +39,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,js,md,json}\" --ignore-path .prettierignore",
     "format:astro": "prettier --write \"src/**/*.astro\" --ignore-path .prettierignore",
     "type-check": "tsc --noEmit",
+    "astro:check": "astro check",
+    "astro:check:heap": "cross-env NODE_OPTIONS=--max-old-space-size=16384 astro check",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
@@ -95,6 +97,7 @@
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.8",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
     "@eslint/js": "^9.33.0",

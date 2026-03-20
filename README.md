@@ -168,7 +168,9 @@ npm run preview
 | :------------------- | :---------------------------------- |
 | `npm run lint`       | 检查并修复代码质量问题              |
 | `npm run format`     | 使用 Prettier 格式化代码            |
-| `npm run type-check` | TypeScript 类型检查                 |
+| `npm run type-check` | TypeScript 类型检查（`tsc`）       |
+| `npm run astro:check` | Astro 官方检查（`.astro` + 内容层；需 `@astrojs/check`） |
+| `npm run astro:check:heap` | 同上，增大 Node 堆内存（OOM 时再试） |
 | `npm run check`      | 运行所有检查 (lint + format + type) |
 
 ### 测试命令

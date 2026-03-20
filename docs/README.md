@@ -17,6 +17,12 @@
 - **`.env.example`** — 站点与 **后台登录**（`ADMIN_*`）等环境变量模板  
 - **`CONTENT_CREATION_GUIDE.md`** / **`TAG_STANDARDS.md`** — 内容与标签规范（若使用）
 
+## Astro 类型检查（`astro check`）
+
+- 依赖 **`@astrojs/check`**（已在 `devDependencies`）。勿仅用 `npx astro check` 触发「是否安装」交互；请用：
+  - **`npm run astro:check`** — 与 `tsc` 不同，会检查 `.astro` 与内容集合等。
+- 若出现 **JavaScript heap out of memory**，可改用 **`npm run astro:check:heap`**（将堆上限提高到约 16GB），或在本机设置 `NODE_OPTIONS=--max-old-space-size=16384` 后再执行 `astro check`。
+
 ## 后台与本地开发（摘要）
 
 - 访问 **`/admin`** → 未登录会跳转 **`/admin/login`**。  
