@@ -7,12 +7,14 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC.svg)](https://tailwindcss.com/)
 [![Security](https://img.shields.io/badge/Security-A+-green.svg)](./src/utils/security.ts)
-[![Version](https://img.shields.io/badge/Version-1.5.1-brightgreen.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.2-brightgreen.svg)](./CHANGELOG.md)
 [![Build Status](https://img.shields.io/badge/Build-Passing-success.svg)](./package.json)
 
-## 🎉 当前版本 1.5.1
+## 🎉 当前版本 1.5.2
 
-**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：在 1.5.0 主题壳 / 标签 / 后台基础上，**管理员密码仅通过 `.env` 的 `ADMIN_PASSWORD` 配置**（仓库内无默认口令）；首次使用请复制 `.env.example` 为 `.env` 并填写后重启 `npm run dev`。
+**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：1.5.1 起后台口令仅来自
+`.env`；1.5.2 起默认不再提供 **`type-check` / `astro:check`** 脚本，日常
+**`npm run dev`**、**`npm run build`**、按需 **`npm run lint:check`** 即可。
 
 ### ✅ 核心能力（延续 1.x）
 
@@ -59,15 +61,18 @@
 
 ## 📚 文档与后台入口
 
-| 资源 | 说明 |
-|------|------|
-| [`docs/README.md`](./docs/README.md) | **文档索引**（UI 约定、回归清单、环境变量摘要） |
-| [`docs/ui-conventions.md`](./docs/ui-conventions.md) | 主题与 Layout 约定、后台登录说明 |
-| [`docs/ui-regression-checklist.md`](./docs/ui-regression-checklist.md) | 发版前手工回归项 |
-| [`.env.example`](./.env.example) | 含 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` |
+| 资源                                                                   | 说明                                                            |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [`docs/README.md`](./docs/README.md)                                   | **文档索引**（UI 约定、回归清单、环境变量摘要）                 |
+| [`docs/ui-conventions.md`](./docs/ui-conventions.md)                   | 主题与 Layout 约定、后台登录说明                                |
+| [`docs/ui-regression-checklist.md`](./docs/ui-regression-checklist.md) | 发版前手工回归项                                                |
+| [`.env.example`](./.env.example)                                       | 含 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` |
 
-- **后台**：浏览器打开 **`/admin`** → 未登录跳转 **`/admin/login`**；侧栏 **「后台管理」** 同址。须在 **`.env`** 中设置 **`ADMIN_PASSWORD`**（及建议 **`ADMIN_SESSION_SECRET`**），代码中**不包含**默认口令。
-- **本地开发**：尽量固定使用 `http://localhost:4321` 或 `http://127.0.0.1:4321` 之一，避免 Cookie 跨主机不共享。
+- **后台**：浏览器打开 **`/admin`** → 未登录跳转 **`/admin/login`**；侧栏
+  **「后台管理」** 同址。须在 **`.env`** 中设置 **`ADMIN_PASSWORD`**（及建议
+  **`ADMIN_SESSION_SECRET`**），代码中**不包含**默认口令。
+- **本地开发**：尽量固定使用 `http://localhost:4321` 或 `http://127.0.0.1:4321`
+  之一，避免 Cookie 跨主机不共享。
 
 ## 🚀 项目结构
 
@@ -164,14 +169,12 @@ npm run preview
 
 ### 代码质量
 
-| 命令                 | 说明                                |
-| :------------------- | :---------------------------------- |
-| `npm run lint`       | 检查并修复代码质量问题              |
-| `npm run format`     | 使用 Prettier 格式化代码            |
-| `npm run type-check` | TypeScript 类型检查（`tsc`）       |
-| `npm run astro:check` | Astro 官方检查（`.astro` + 内容层；需 `@astrojs/check`） |
-| `npm run astro:check:heap` | 同上，增大 Node 堆内存（OOM 时再试） |
-| `npm run check`      | 运行所有检查 (lint + format + type) |
+| 命令                  | 说明                          |
+| :-------------------- | :---------------------------- |
+| `npm run lint`        | 检查并修复代码质量问题        |
+| `npm run format`      | 使用 Prettier 格式化代码      |
+| `npm run check`       | ESLint 检查（`lint:check`）   |
+| `npm run check:basic` | ESLint + Prettier（不含 tsc） |
 
 ### 测试命令
 

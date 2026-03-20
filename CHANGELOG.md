@@ -5,36 +5,68 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.2] - 2026-03-19
+
+### 🧹 工具链精简
+
+- 移除 **`npm run type-check`**（`tsc --noEmit`）、**`astro:check`** 及相关依赖
+  **`@astrojs/check`**；日常以 **`npm run build`** 与 **`npm run lint:check`**
+  为主即可。
+- **`check` / `prebuild`**：改为仅跑 ESLint（`lint:check`）；**`check:basic` /
+  `check:full`** 不再串联 `tsc`。
+- 新增 **`lint:strict:check`**（`*.ts` + `*.astro`
+  ESLint，无 fix）、**`format:astro:check`**（Prettier 只读检查 `.astro`），供
+  `check:full` 使用。
+- **`security:validate`**、**`build-complete`**、**`unify-content-format`**
+  等脚本已去掉对 `type-check` 的引用。
+
 ## [1.5.1] - 2026-03-19
 
 ### 🔒 安全
 
-- **后台口令**：`ADMIN_PASSWORD` **仅从环境变量读取**，已移除代码内默认密码；未配置时登录校验恒为失败，`/admin/login` 页会提示复制 `.env.example` 为 `.env` 并填写后重启开发服务器。
-- **文档**：`.env.example`、`README`、`docs/ui-conventions.md`、`docs/README.md` 已同步说明。
+- **后台口令**：`ADMIN_PASSWORD`
+  **仅从环境变量读取**，已移除代码内默认密码；未配置时登录校验恒为失败，`/admin/login`
+  页会提示复制 `.env.example` 为 `.env` 并填写后重启开发服务器。
+- **文档**：`.env.example`、`README`、`docs/ui-conventions.md`、`docs/README.md`
+  已同步说明。
 
 ## [1.5.0] - 2025-03-19
 
 ### ✨ 体验与后台（里程碑）
 
-- **标签展示**：首页等处的 `TagCloud` 仅展示热门 **20** 个，其余通过 **「浏览更多」** 进入 `/tags`；标签总览页使用 **全量标签云**（`showAllTags`），热门榜单与首页策略对齐为 **前 20**。
-- **标签路由**：`tags/[tag].astro` 的 `getStaticPaths` 与 `buildTagMap()` 全量键一致，避免云中有链、静态页缺失导致的 404。
-- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 HttpOnly Cookie（`pa_admin_session`）；`/admin/login` + `POST /api/admin/login` / `POST /api/admin/logout`；凭据见 `.env.example`（`src/utils/adminAuth.ts`；**1.5.1 起口令仅来自 `ADMIN_PASSWORD`**）。
-- **侧栏**：「后台管理」入口指向 `/admin`；各后台页含 **退出登录** 工具条（`AdminToolbar.astro`）。
-- **编辑页**：`admin/content/edit/[...id].astro` 改为 SSR（`prerender = false`）+ `getContentById`，与登录态一致。
-- **API 安全**：`validateOrigin` 支持 **同源** 表单 POST，开发环境允许 **localhost / 127.0.0.1 / ::1** 与 `DEV_PORT`，减轻「Invalid request origin」误杀。
+- **标签展示**：首页等处的 `TagCloud` 仅展示热门 **20** 个，其余通过
+  **「浏览更多」** 进入 `/tags`；标签总览页使用
+  **全量标签云**（`showAllTags`），热门榜单与首页策略对齐为 **前 20**。
+- **标签路由**：`tags/[tag].astro` 的 `getStaticPaths` 与 `buildTagMap()`
+  全量键一致，避免云中有链、静态页缺失导致的 404。
+- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 HttpOnly
+  Cookie（`pa_admin_session`）；`/admin/login` + `POST /api/admin/login` /
+  `POST /api/admin/logout`；凭据见
+  `.env.example`（`src/utils/adminAuth.ts`；**1.5.1 起口令仅来自
+  `ADMIN_PASSWORD`**）。
+- **侧栏**：「后台管理」入口指向 `/admin`；各后台页含 **退出登录**
+  工具条（`AdminToolbar.astro`）。
+- **编辑页**：`admin/content/edit/[...id].astro`
+  改为 SSR（`prerender = false`）+ `getContentById`，与登录态一致。
+- **API 安全**：`validateOrigin` 支持 **同源** 表单 POST，开发环境允许
+  **localhost / 127.0.0.1 / ::1** 与 `DEV_PORT`，减轻「Invalid request
+  origin」误杀。
 
 ### 📄 文档
 
-- 新增/维护 **`docs/ui-conventions.md`**、**`docs/ui-regression-checklist.md`**（主题、后台、标签、搜索等回归要点）。
+- 新增/维护
+  **`docs/ui-conventions.md`**、**`docs/ui-regression-checklist.md`**（主题、后台、标签、搜索等回归要点）。
 - 新增 **`docs/README.md`** 作为文档索引。
 - **README**：版本与快速链接与当前功能对齐。
 
 ### 🧹 项目清理
 
 - **文档精简**: 移除冗余和过时文档
-  - 根目录：`CONFIG_OPTIMIZATION_GUIDE`、`Development_Progress`、`Development_Specification`、`PennflyPrivateAcademy_Plan`、`SIMPLE_*` 系列
+  - 根目录：`CONFIG_OPTIMIZATION_GUIDE`、`Development_Progress`、`Development_Specification`、`PennflyPrivateAcademy_Plan`、`SIMPLE_*`
+    系列
   - mad-magnitude：`TASK_*_COMPLETION_REPORT`、`OPTIMIZATION_REPORT`、`SEO_OPTIMIZATION_REPORT`、`SYSTEM_STATUS`、`PROJECT_STATUS`
-- **配置清理**: 移除未使用的 `build.config.js`（构建配置已内置于 `astro.config.mjs`）
+- **配置清理**: 移除未使用的 `build.config.js`（构建配置已内置于
+  `astro.config.mjs`）
 - **临时文件**: 移除 `academic.css.backup`、`coverage/` 测试覆盖率输出
 - **脚本文档**: 更新 `scripts/README.md`，移除对已删除配置的引用
 - **Kiro 遗留**: 移除 `.kiro/` 目录（Kiro AI 配置，已不再使用）

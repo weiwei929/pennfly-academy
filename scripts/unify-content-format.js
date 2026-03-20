@@ -298,7 +298,7 @@ function main() {
 
   console.log('\n🎉 内容格式统一完成！');
   console.log('\n📋 建议执行以下命令验证：');
-  console.log('npm run type-check');
+  console.log('npm run lint:check');
   console.log('npm run build');
 }
 

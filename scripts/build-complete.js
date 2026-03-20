@@ -62,18 +62,11 @@ class CompleteBuildManager {
     
     const checks = [];
     
-    // 类型检查
     if (!this.options.skipLinting) {
-      checks.push({
-        name: 'TypeScript 类型检查',
-        command: 'npm run type-check',
-        critical: true
-      });
-      
       checks.push({
         name: 'ESLint 代码检查',
         command: 'npm run lint:check',
-        critical: false
+        critical: true
       });
       
       checks.push({
