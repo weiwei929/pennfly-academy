@@ -1,0 +1,158 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleList from './ArticleList.astro';
+
+import Breadcrumb from '../navigation/Breadcrumb.astro';
+import InstituteNavigation from '../navigation/InstituteNavigation.astro';
+
+interface Article {
+  slug: string;
+  body: string;
+  data: {
+    title: { zh: string; en?: string } | string;
+    description?: { zh: string; en?: string } | string;
+    publishDate: Date;
+    updateDate?: Date;
+    featured?: boolean;
+    tags?: string[];
+    [key: string]: unknown;
+  };
+}
+
+interface InstituteField {
+  name: string;
+  description: string;
+}
+
+interface InstituteConfig {
+  name: string;
+  nameEn: string;
+  description: string;
+  icon: string;
+  gradientFrom: string;
+  gradientTo: string;
+  fields?: InstituteField[];
+}
+
+export interface Props {
+  articles: Article[];
+  collection: string;
+  instituteConfig: InstituteConfig;
+  showStats?: boolean;
+  showFields?: boolean;
+}
+
+const { articles, collection, instituteConfig, showStats = true, showFields = true } = Astro.props;
+
+const breadcrumbItems = [
+  { label: '研究所', href: '/institutes', icon: '🏛️' },
+  { label: instituteConfig.name, icon: instituteConfig.icon },
+];
+
+const stats = {
+  total: articles.length,
+  featured: articles.filter(article => article.data.featured).length,
+  tags: new Set(articles.flatMap(article => article.data.tags || [])).size,
+};
+---
+
+<Layout
+  title={`${instituteConfig.name} - Pennfly Private Academy`}
+  description={instituteConfig.description}
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <!-- 与首页一致的编辑型页头（克制色条代替整屏渐变） -->
+    <header class="mb-12 mt-2 border-b border-theme-border-subtle pb-10 pt-4">
+      <div class="mb-6 flex flex-wrap items-center gap-4">
+        <span class="text-4xl leading-none" aria-hidden="true">{instituteConfig.icon}</span>
+        <div class="h-px w-12 shrink-0 bg-theme-border-strong"></div>
+        <span class="font-sans text-xs uppercase tracking-[0.25em] text-theme-fg-tertiary">
+          {instituteConfig.nameEn}
+        </span>
+      </div>
+      <div
+        class={`mb-6 h-1 w-20 rounded-full bg-gradient-to-r ${instituteConfig.gradientFrom} ${instituteConfig.gradientTo}`}
+        aria-hidden="true"
+      >
+      </div>
+      <h1 class="font-serif text-4xl font-bold leading-tight tracking-tight text-theme-fg-primary md:text-5xl">
+        {instituteConfig.name}
+      </h1>
+      <p class="mt-4 max-w-3xl font-serif text-lg italic leading-relaxed text-theme-fg-secondary md:text-xl">
+        {instituteConfig.description}
+      </p>
+    </header>
+
+    <div class="mb-8">
+      <Breadcrumb items={breadcrumbItems} />
+    </div>
+
+    <div class="mb-12">
+      <InstituteNavigation
+        currentInstitute={collection}
+        variant="horizontal"
+        showDescription={false}
+      />
+    </div>
+
+    {
+      showFields && instituteConfig.fields && (
+        <section class="mb-12">
+          <h2 class="mb-6 font-serif text-2xl font-bold text-theme-fg-primary">研究领域</h2>
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {instituteConfig.fields.map((field: InstituteField) => (
+              <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 shadow-theme-sm transition-shadow hover:shadow-theme-md">
+                <h3 class="mb-2 font-semibold text-theme-fg-primary">{field.name}</h3>
+                <p class="text-sm leading-relaxed text-theme-fg-secondary">{field.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      showStats && (
+        <section class="mb-12">
+          <div class="grid gap-6 md:grid-cols-3">
+            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm">
+              <div class="mb-2 font-serif text-3xl font-bold tabular-nums text-theme-fg-primary">{stats.total}</div>
+              <div class="text-sm text-theme-fg-secondary">研究文章</div>
+            </div>
+            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm">
+              <div class="mb-2 font-serif text-3xl font-bold tabular-nums text-theme-fg-primary">{stats.featured}</div>
+              <div class="text-sm text-theme-fg-secondary">精选文章</div>
+            </div>
+            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm">
+              <div class="mb-2 font-serif text-3xl font-bold tabular-nums text-theme-fg-primary">{stats.tags}</div>
+              <div class="text-sm text-theme-fg-secondary">研究标签</div>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="mb-12">
+      <ArticleList
+        articles={articles}
+        collection={collection}
+        title="研究文章"
+        showSearch={true}
+        showSort={true}
+        showFilters={true}
+        variant="default"
+        emptyMessage={`${instituteConfig.name}正在筹备中，敬请期待精彩的研究内容`}
+        emptyIcon={instituteConfig.icon}
+      />
+    </section>
+
+    <div class="pb-8 text-center">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center bg-theme-brand-primary px-8 py-3 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-inverse transition-opacity hover:opacity-90"
+      >
+        ← 返回研究院首页
+      </a>
+    </div>
+  </div>
+</Layout>

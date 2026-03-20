@@ -1,0 +1,434 @@
+﻿---
+/**
+ * 侧边导航组件
+ * 用于文章页面的目录导航和相关链接
+ */
+
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
+  children?: TocItem[];
+}
+
+interface NavSection {
+  title: string;
+  items: Array<{
+    label: string;
+    href: string;
+    icon?: string;
+    badge?: string;
+  }>;
+}
+
+interface Props {
+  toc?: TocItem[];
+  sections?: NavSection[];
+  className?: string;
+  sticky?: boolean;
+}
+
+const { toc = [], sections = [], className = '', sticky = true } = Astro.props;
+
+// 默认的导航部分
+const defaultSections: NavSection[] = [
+  {
+    title: '快速导航',
+    items: [
+      { label: '返回顶部', href: '#top', icon: '⬆️' },
+      { label: '分享文章', href: '#share', icon: '📤' },
+      { label: '打印页面', href: '#print', icon: '🖨️' },
+    ],
+  },
+];
+
+const allSections = sections.length > 0 ? sections : defaultSections;
+---
+
+<aside class={`side-navigation ${className} ${sticky ? 'sticky' : ''}`} role="complementary">
+  <div class="side-nav-content">
+    <!-- 目录 -->
+    {
+      toc.length > 0 && (
+        <nav class="toc-section" aria-labelledby="toc-heading">
+          <h3 id="toc-heading" class="section-title">
+            <span class="title-icon">📋</span>
+            <span class="title-text">目录</span>
+          </h3>
+          <div class="toc-container">
+            <ul class="toc-list">
+              {toc.map(item => (
+                <li class={`toc-item level-${item.level}`} key={item.id}>
+                  <a href={`#${item.id}`} class="toc-link" data-target={item.id} title={item.text}>
+                    <span class="toc-text">{item.text}</span>
+                  </a>
+                  {item.children && item.children.length > 0 && (
+                    <ul class="toc-sublist">
+                      {item.children.map(child => (
+                        <li class={`toc-item level-${child.level}`} key={child.id}>
+                          <a
+                            href={`#${child.id}`}
+                            class="toc-link"
+                            data-target={child.id}
+                            title={child.text}
+                          >
+                            <span class="toc-text">{child.text}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )
+    }
+
+    <!-- 其他导航部分 -->
+    {
+      allSections.map(section => (
+        <nav class="nav-section" key={section.title}>
+          <h3 class="section-title">
+            <span class="title-text">{section.title}</span>
+          </h3>
+          <ul class="nav-list">
+            {section.items.map(item => (
+              <li class="nav-item" key={item.href}>
+                <a href={item.href} class="nav-link" title={item.label}>
+                  {item.icon && <span class="nav-icon">{item.icon}</span>}
+                  <span class="nav-text">{item.label}</span>
+                  {item.badge && <span class="nav-badge">{item.badge}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+
+    <!-- 阅读进度 -->
+    <div class="reading-progress">
+      <div class="progress-title">
+        <span class="progress-icon">📖</span>
+        <span class="progress-text">阅读进度</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="progress-info">
+        <span class="progress-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .side-navigation {
+    width: 280px;
+    background: #fafafa;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .side-navigation.sticky {
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+  }
+
+  .side-nav-content {
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: 100%;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .toc-section {
+    margin-bottom: 2rem;
+  }
+
+  .toc-container {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .toc-list,
+  .toc-sublist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: #64748b;
+    text-decoration: none;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+  }
+
+  .toc-link:hover {
+    color: #3b82f6;
+    background-color: #f8fafc;
+    border-left-color: #3b82f6;
+  }
+
+  .toc-link.active {
+    color: #3b82f6;
+    background-color: #dbeafe;
+    border-left-color: #3b82f6;
+    font-weight: 500;
+  }
+
+  .nav-section {
+    margin-bottom: 2rem;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    color: #64748b;
+    text-decoration: none;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: #3b82f6;
+    background-color: #f8fafc;
+  }
+
+  .reading-progress {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+
+  .progress-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 0.5rem;
+    background: #e2e8f0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+    border-radius: 0.25rem;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  @media (max-width: 1024px) {
+    .side-navigation {
+      display: none;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .side-navigation {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    .section-title {
+      color: #f1f5f9;
+      border-bottom-color: #334155;
+    }
+
+    .toc-link {
+      color: #94a3b8;
+    }
+
+    .toc-link:hover {
+      color: #60a5fa;
+      background-color: #334155;
+      border-left-color: #60a5fa;
+    }
+
+    .toc-link.active {
+      color: #60a5fa;
+      background-color: #1e3a8a;
+      border-left-color: #60a5fa;
+    }
+
+    .nav-link {
+      color: #94a3b8;
+    }
+
+    .nav-link:hover {
+      color: #60a5fa;
+      background-color: #334155;
+    }
+
+    .reading-progress {
+      background: #334155;
+      border-color: #475569;
+    }
+
+    .progress-title {
+      color: #f1f5f9;
+    }
+
+    .progress-bar {
+      background: #475569;
+    }
+
+    .progress-info {
+      color: #94a3b8;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    function updateActiveTocItem() {
+      let activeId = '';
+      const scrollTop = window.scrollY;
+
+      for (let i = headings.length - 1; i >= 0; i--) {
+        const heading = headings[i] as HTMLElement;
+        if (heading.offsetTop <= scrollTop + 100) {
+          activeId = heading.id;
+          break;
+        }
+      }
+
+      tocLinks.forEach(link => {
+        const target = link.getAttribute('data-target');
+        if (target === activeId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    function updateReadingProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = Math.min(Math.max(scrollTop / docHeight, 0), 1);
+
+      const progressFill = document.querySelector('.progress-fill') as HTMLElement;
+      const progressPercentage = document.querySelector('.progress-percentage');
+
+      if (progressFill) {
+        progressFill.style.width = `${progress * 100}%`;
+      }
+
+      if (progressPercentage) {
+        progressPercentage.textContent = `${Math.round(progress * 100)}%`;
+      }
+    }
+
+    let ticking = false;
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateActiveTocItem();
+          updateReadingProgress();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll);
+
+    updateActiveTocItem();
+    updateReadingProgress();
+
+    tocLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = link.getAttribute('data-target');
+        const targetElement = document.getElementById(targetId || '');
+
+        if (targetElement) {
+          const offsetTop = targetElement.offsetTop - 80;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth',
+          });
+        }
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+
+      if (href === '#top') {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      } else if (href === '#share') {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          if (navigator.share) {
+            navigator.share({
+              title: document.title,
+              url: window.location.href,
+            });
+          }
+        });
+      } else if (href === '#print') {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          window.print();
+        });
+      }
+    });
+  });
+</script>

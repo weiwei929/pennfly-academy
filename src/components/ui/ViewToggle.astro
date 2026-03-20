@@ -1,0 +1,101 @@
+---
+export interface Props {
+  currentView?: 'list' | 'grid';
+  onViewChange?: (view: 'list' | 'grid') => void;
+}
+
+const { currentView = 'list' } = Astro.props;
+---
+
+<div class="flex items-center space-x-2 rounded-lg bg-theme-bg-secondary p-1">
+  <button
+    type="button"
+    id="list-view-btn"
+    class:list={[
+      'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+      currentView === 'list'
+        ? 'bg-theme-bg-elevated text-theme-fg-primary shadow-theme-sm'
+        : 'text-theme-fg-tertiary hover:text-theme-fg-primary',
+    ]}
+    data-view="list"
+  >
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+    </svg>
+    <span class="sr-only">列表视图</span>
+  </button>
+
+  <button
+    type="button"
+    id="grid-view-btn"
+    class:list={[
+      'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+      currentView === 'grid'
+        ? 'bg-theme-bg-elevated text-theme-fg-primary shadow-theme-sm'
+        : 'text-theme-fg-tertiary hover:text-theme-fg-primary',
+    ]}
+    data-view="grid"
+  >
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+      ></path>
+    </svg>
+    <span class="sr-only">网格视图</span>
+  </button>
+</div>
+
+<script>
+  const listBtn = document.getElementById('list-view-btn');
+  const gridBtn = document.getElementById('grid-view-btn');
+
+  function updateViewButtons(activeView) {
+    const buttons = [listBtn, gridBtn];
+
+    buttons.forEach(btn => {
+      if (btn) {
+        const isActive = btn.dataset.view === activeView;
+        btn.className = `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+          isActive
+            ? 'bg-theme-bg-elevated text-theme-fg-primary shadow-theme-sm'
+            : 'text-theme-fg-tertiary hover:text-theme-fg-primary'
+        }`;
+      }
+    });
+  }
+
+  [listBtn, gridBtn].forEach(btn => {
+    btn?.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      if (view !== 'list' && view !== 'grid') return;
+      updateViewButtons(view);
+
+      window.dispatchEvent(
+        new CustomEvent('viewChange', {
+          detail: { view },
+        })
+      );
+
+      localStorage.setItem('articleView', view);
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const raw = localStorage.getItem('articleView');
+    const savedView = raw === 'grid' || raw === 'list' ? raw : 'list';
+    updateViewButtons(savedView);
+
+    window.dispatchEvent(
+      new CustomEvent('viewChange', {
+        detail: { view: savedView },
+      })
+    );
+  });
+</script>

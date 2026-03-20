@@ -1,4 +1,6 @@
 ---
+export const prerender = true;
+
 import Layout from '@/layouts/Layout.astro';
 import { calculateReadingTime } from '@/utils/content';
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -34,6 +36,11 @@ interface Props {
 }
 
 const { post, readingTime, relatedPosts } = Astro.props as Props;
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+
 const { Content } = await post.render();
 ---
 

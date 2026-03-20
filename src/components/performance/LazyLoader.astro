@@ -1,0 +1,190 @@
+---
+// 懒加载组件
+---
+
+<script>
+  // 懒加载实现
+  class LazyLoader {
+    constructor() {
+      this.init();
+    }
+
+    init() {
+      // 图片懒加载
+      this.setupImageLazyLoading();
+
+      // 非关键CSS懒加载
+      this.loadNonCriticalCSS();
+
+      // 第三方脚本懒加载
+      this.loadThirdPartyScripts();
+    }
+
+    // 图片懒加载
+    setupImageLazyLoading() {
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const img = entry.target as HTMLImageElement;
+
+                // 加载图片
+                if (img.dataset.src) {
+                  img.src = img.dataset.src;
+                  img.removeAttribute('data-src');
+                }
+
+                // 加载srcset
+                if (img.dataset.srcset) {
+                  img.srcset = img.dataset.srcset;
+                  img.removeAttribute('data-srcset');
+                }
+
+                // 移除加载类
+                img.classList.remove('lazy-loading');
+                img.classList.add('lazy-loaded');
+
+                observer.unobserve(img);
+              }
+            });
+          },
+          {
+            rootMargin: '50px 0px',
+            threshold: 0.01,
+          }
+        );
+
+        // 观察所有懒加载图片
+        document.querySelectorAll('img[data-src]').forEach(img => {
+          img.classList.add('lazy-loading');
+          imageObserver.observe(img);
+        });
+      } else {
+        // 回退：立即加载所有图片
+        document.querySelectorAll('img[data-src]').forEach(img => {
+          const imgElement = img as HTMLImageElement;
+          if (imgElement.dataset.src) {
+            imgElement.src = imgElement.dataset.src;
+          }
+          if (imgElement.dataset.srcset) {
+            imgElement.srcset = imgElement.dataset.srcset;
+          }
+        });
+      }
+    }
+
+    // 非关键CSS懒加载
+    loadNonCriticalCSS() {
+      const _loadCSS = (href: string) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.media = 'print';
+        link.onload = () => {
+          link.media = 'all';
+        };
+        document.head.appendChild(link);
+      };
+
+      // 延迟加载非关键CSS
+      requestIdleCallback(() => {
+        // 这里可以添加非关键的CSS文件
+        // loadCSS('/styles/non-critical.css');
+      });
+    }
+
+    // 第三方脚本懒加载
+    loadThirdPartyScripts() {
+      // 用户交互后加载第三方脚本
+      const loadOnInteraction = () => {
+        // 这里可以添加第三方脚本
+        // 例如：分析脚本、聊天工具等
+
+        // 移除事件监听器
+        document.removeEventListener('scroll', loadOnInteraction);
+        document.removeEventListener('mousemove', loadOnInteraction);
+        document.removeEventListener('touchstart', loadOnInteraction);
+        document.removeEventListener('click', loadOnInteraction);
+      };
+
+      // 监听用户交互
+      document.addEventListener('scroll', loadOnInteraction, { once: true, passive: true });
+      document.addEventListener('mousemove', loadOnInteraction, { once: true, passive: true });
+      document.addEventListener('touchstart', loadOnInteraction, { once: true, passive: true });
+      document.addEventListener('click', loadOnInteraction, { once: true, passive: true });
+
+      // 3秒后自动加载（如果用户没有交互）
+      setTimeout(loadOnInteraction, 3000);
+    }
+  }
+
+  // 页面加载完成后初始化懒加载
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      new LazyLoader();
+    });
+  } else {
+    new LazyLoader();
+  }
+
+  // 支持requestIdleCallback的polyfill
+  if (!window.requestIdleCallback) {
+    (window as any).requestIdleCallback = function (
+      callback: IdleRequestCallback,
+      options?: IdleRequestOptions
+    ): number {
+      const start = Date.now();
+      const timeout = options?.timeout || 50;
+
+      const timeoutId = setTimeout(() => {
+        callback({
+          didTimeout: false,
+          timeRemaining() {
+            return Math.max(0, timeout - (Date.now() - start));
+          },
+        });
+      }, 1);
+
+      return timeoutId as unknown as number;
+    };
+
+    (window as any).cancelIdleCallback = function (id: number) {
+      clearTimeout(id);
+    };
+  }
+</script>
+
+<style>
+  /* 懒加载图片样式 */
+  .lazy-loading {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .lazy-loaded {
+    opacity: 1;
+  }
+
+  /* 加载占位符 */
+  img[data-src] {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* 暗色主题下的占位符 */
+  .dark img[data-src] {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200% 100%;
+  }
+</style>

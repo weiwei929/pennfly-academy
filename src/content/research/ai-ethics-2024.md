@@ -1,26 +1,40 @@
 ---
 title:
-  zh: '人工智能伦理研究：技术发展的道德边界'
+  zh: 人工智能伦理研究：技术发展的道德边界
   en: 'AI Ethics Research: Moral Boundaries of Technological Development'
 description:
-  zh: '深入探讨人工智能技术发展过程中面临的伦理挑战，分析技术进步与人文关怀的平衡点'
-  en:
-    'An in-depth exploration of ethical challenges in AI development and the
-    balance between technological progress and humanistic care'
-publishDate: 2024-12-01
-updateDate: 2024-12-15
+  zh: 深入探讨人工智能技术发展过程中面临的伦理挑战，分析技术进步与人文关怀的平衡点
+  en: >-
+    An in-depth exploration of ethical challenges in AI development and the
+    balance between technological progress and humanistic care
+publishDate: 2024-12-01T00:00:00.000Z
+updateDate: 2024-12-15T00:00:00.000Z
 draft: false
 featured: true
-tags: ['人工智能', '伦理学', '技术哲学', '社会责任']
-type: 'research'
-relatedInstitute: ['ai', 'philosophy']
-category: 'ai'
-author: 'Pennfly'
-summary: '深入探讨人工智能技术发展过程中面临的伦理挑战，从算法偏见、隐私保护到透明度问题，分析技术进步与人文关怀的平衡点，提出构建负责任AI生态系统的实践路径。'
-relatedContent: ['ai/ai-ethics-framework', 'philosophy/technology-ethics']
+tags:
+  - 人工智能
+  - 哲学思辨
+  - 技术哲学
+  - 社会责任
+  - 产品介绍
+type: research
+relatedInstitute:
+  - ai
+  - philosophy
+category: ai
+author: Pennfly
+summary: 深入探讨人工智能技术发展过程中面临的伦理挑战，从算法偏见、隐私保护到透明度问题，分析技术进步与人文关怀的平衡点，提出构建负责任AI生态系统的实践路径。
+relatedContent:
+  - ai/ai-ethics-framework
+  - philosophy/technology-ethics
 seo:
-  keywords: ['人工智能伦理', 'AI道德', '技术哲学', '算法偏见']
+  keywords:
+    - 人工智能伦理
+    - AI道德
+    - 技术哲学
+    - 算法偏见
   canonical: 'https://pennfly.com/research/ai-ethics-2024'
+readingTime: 4
 ---
 
 # 人工智能伦理研究：技术发展的道德边界

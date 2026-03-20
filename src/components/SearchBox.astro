@@ -1,16 +1,37 @@
 ---
-
+export interface Props {
+  variant?: 'dark' | 'light';
+  /** 侧栏紧凑：更小输入框、英文占位，与主题按钮同一行 */
+  compact?: boolean;
+  placeholder?: string;
+}
+const { variant = 'dark', compact = false, placeholder } = Astro.props;
+const isLight = variant === 'light';
+const placeholderText = placeholder ?? (compact ? 'Search...' : '搜索文章...');
+const labelText = compact ? 'Search' : '搜索文章';
 ---
 
-<div class="search-container" role="search">
-  <label for="search-input" class="sr-only">搜索文章</label>
+<div class="search-container relative" role="search">
+  <label for="search-input" class="sr-only">{labelText}</label>
   <div class="relative">
     <input
       type="search"
       id="search-input"
-      placeholder="搜索文章..."
-      class="w-full rounded-lg border border-gray-300 px-4 py-2 pr-4 pl-10 focus:border-transparent focus:ring-2 focus:ring-blue-500"
-      aria-label="搜索文章"
+      placeholder={placeholderText}
+      class:list={[
+        'w-full transition-all duration-200 focus:ring-2 focus:outline-none',
+        compact
+          ? isLight
+            ? 'rounded-md border border-theme-border-default bg-theme-bg-elevated py-1.5 pr-2 pl-7 text-xs text-theme-fg-primary placeholder:text-theme-fg-tertiary focus:border-theme-border-strong focus:ring-theme-border-interactive/25'
+            : 'rounded-md border border-white/20 bg-white/10 py-1.5 pr-2 pl-7 text-xs text-white placeholder:text-white/60 focus:border-white/40 focus:ring-white/20'
+            : [
+              'rounded-lg border px-4 py-2 pr-4 pl-10',
+              isLight
+                ? 'border-theme-border-default bg-theme-bg-secondary text-theme-fg-primary placeholder:text-theme-fg-tertiary focus:border-theme-border-strong focus:ring-zinc-400/30 dark:focus:ring-zinc-500/40'
+                : 'border-white/20 bg-white/10 text-white placeholder-white/70 backdrop-blur-sm focus:border-white/40 focus:bg-white/20 focus:ring-white/30',
+            ],
+      ]}
+      aria-label={labelText}
       aria-describedby="search-help"
       aria-expanded="false"
       aria-autocomplete="list"
@@ -18,7 +39,14 @@
       autocomplete="off"
     />
     <svg
-      class="absolute top-2.5 left-3 h-5 w-5 text-gray-400"
+      class:list={[
+        'absolute stroke-current',
+        compact
+          ? isLight
+            ? 'top-1 left-1.5 h-3.5 w-3.5 text-theme-fg-tertiary'
+            : 'top-1 left-1.5 h-3.5 w-3.5 text-white/70'
+          : ['top-2.5 left-3 h-4 w-4', isLight ? 'text-theme-fg-tertiary' : 'text-white/70'],
+      ]}
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
@@ -36,8 +64,15 @@
     输入至少2个字符开始搜索。使用上下箭头键导航结果，按回车键选择。
   </div>
 
-  <div id="search-results" class="mt-4 hidden" role="listbox" aria-label="搜索结果">
-    <div class="max-h-96 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg">
+  <div
+    id="search-results"
+    class="absolute top-full right-0 left-0 z-50 mt-2 hidden"
+    role="listbox"
+    aria-label="搜索结果"
+  >
+    <div
+      class="max-h-96 overflow-y-auto rounded-2xl border border-theme-border-default bg-theme-bg-elevated/95 shadow-theme-lg backdrop-blur-sm dark:bg-theme-bg-elevated/98"
+    >
       <!-- 搜索结果将在这里显示 -->
     </div>
   </div>
@@ -97,8 +132,15 @@
     if (!resultsContainer || !resultsContent) return;
 
     if (results.length === 0) {
-      resultsContent.innerHTML =
-        '<div class="p-4 text-gray-500" role="option">未找到相关内容</div>';
+      resultsContent.innerHTML = `
+        <div class="flex flex-col items-center justify-center p-8 text-theme-fg-tertiary" role="option">
+          <svg class="h-12 w-12 mb-3 text-theme-fg-tertiary opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <p class="text-sm font-medium text-theme-fg-secondary">未找到相关内容</p>
+          <p class="text-xs text-theme-fg-tertiary mt-1">尝试使用不同的关键词</p>
+        </div>
+      `;
       if (searchStatus) searchStatus.textContent = '未找到搜索结果';
     } else {
       resultsContent.innerHTML = results
@@ -106,21 +148,30 @@
           const item = result.item;
           return `
           <a href="${item.url}" 
-             class="block p-4 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 focus:bg-blue-50 focus:outline-none" 
+             class="group block border-b border-theme-border-subtle p-5 transition-all duration-200 last:border-b-0 hover:bg-theme-bg-secondary focus:bg-theme-bg-secondary focus:outline-none focus:ring-2 focus:ring-zinc-400/30 dark:focus:ring-zinc-500/40" 
              role="option"
              aria-selected="false"
              data-index="${index}">
-            <h3 class="font-semibold text-gray-900 mb-1">${highlightMatches(item.title, result.matches)}</h3>
-            <p class="text-sm text-gray-600 mb-2">${highlightMatches(item.description, result.matches)}</p>
-            <div class="flex items-center text-xs text-gray-500">
-              <span class="bg-gray-100 px-2 py-1 rounded">${item.category}</span>
-              ${item.tags
-                .slice(0, 2)
-                .map(
-                  (tag: string) =>
-                    `<span class="ml-2 bg-blue-100 text-blue-800 px-2 py-1 rounded">${tag}</span>`
-                )
-                .join('')}
+            <div class="flex items-start space-x-3">
+              <div class="mt-1 shrink-0">
+                <div class="h-2 w-2 rounded-full bg-theme-fg-tertiary opacity-60 transition-opacity group-hover:opacity-100"></div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="mb-2 line-clamp-1 font-semibold text-theme-fg-primary transition-opacity group-hover:opacity-90">${highlightMatches(item.title, result.matches)}</h3>
+                <p class="mb-3 line-clamp-2 text-sm leading-relaxed text-theme-fg-secondary">${highlightMatches(item.description, result.matches)}</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2.5 py-1 text-xs font-medium text-theme-fg-secondary transition-colors group-hover:border-theme-border-default">
+                    ${item.category}
+                  </span>
+                  ${item.tags
+                    .slice(0, 2)
+                    .map(
+                      (tag: string) =>
+                        `<span class="inline-flex items-center rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-secondary">${tag}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
             </div>
           </a>
         `;
@@ -145,7 +196,7 @@
           const matchedText = text.substring(start, end + 1);
           highlightedText = highlightedText.replace(
             matchedText,
-            `<mark class="bg-yellow-200">${matchedText}</mark>`
+            `<mark class="search-highlight">${matchedText}</mark>`
           );
         });
       }
@@ -235,3 +286,53 @@
     });
   });
 </script>
+
+<style>
+  /* 搜索结果样式优化 */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 搜索结果动画 */
+  #search-results {
+    animation: searchFadeIn 0.2s ease-out;
+  }
+
+  @keyframes searchFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+</style>
+
+<style is:global>
+  /* 脚本注入的 <mark> 无 scoped 属性，需全局选择器 */
+  mark.search-highlight {
+    background-color: color-mix(in srgb, var(--color-semantic-warning) 28%, var(--color-background-secondary));
+    color: var(--color-foreground-primary);
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+  }
+
+  html.dark mark.search-highlight {
+    background-color: color-mix(in srgb, var(--color-semantic-warning) 35%, transparent);
+    color: var(--color-foreground-primary);
+  }
+</style>

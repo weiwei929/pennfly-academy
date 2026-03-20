@@ -1,0 +1,442 @@
+﻿---
+/**
+ * 研究所间导航组件
+ * 提供研究所之间的快速切换导航
+ */
+
+import { getInstituteConfig } from '../../utils/instituteConfig';
+
+export interface Props {
+  currentInstitute?: string;
+  className?: string;
+  variant?: 'horizontal' | 'vertical' | 'grid';
+  showDescription?: boolean;
+  showStats?: boolean;
+}
+
+const {
+  currentInstitute,
+  className = '',
+  variant = 'horizontal',
+  showDescription = false,
+  showStats = false,
+} = Astro.props;
+
+// 研究所配置
+const institutes = [
+  { key: 'ai', path: '/ai' },
+  { key: 'economics', path: '/economics' },
+  { key: 'philosophy', path: '/philosophy' },
+  { key: 'internet', path: '/internet' },
+  { key: 'future', path: '/future' },
+];
+
+// 获取每个研究所的配置信息
+const instituteData = institutes.map(institute => ({
+  ...institute,
+  config: getInstituteConfig(institute.key)!,
+}));
+---
+
+<nav
+  class={`institute-navigation institute-navigation--${variant} ${className}`}
+  aria-label="研究所导航"
+  role="navigation"
+>
+  <div class="institute-navigation__container">
+    {
+      variant === 'horizontal' && (
+        <div class="institute-navigation__title">
+          <span class="institute-navigation__title-icon">🏛️</span>
+          <span class="institute-navigation__title-text">研究所</span>
+        </div>
+      )
+    }
+
+    <ul class="institute-navigation__list">
+      {
+        instituteData.map(({ key, path, config }) => {
+          const isCurrent = currentInstitute === key;
+
+          return (
+            <li class="institute-navigation__item" key={key}>
+              <a
+                href={path}
+                class={`institute-navigation__link ${
+                  isCurrent ? 'institute-navigation__link--current' : ''
+                }`}
+                aria-current={isCurrent ? 'page' : undefined}
+                title={`访问${config.name}`}
+              >
+                <div class="institute-navigation__content">
+                  <div class="institute-navigation__header">
+                    <span class="institute-navigation__icon" aria-hidden="true">
+                      {config.icon}
+                    </span>
+                    <div class="institute-navigation__info">
+                      <span class="institute-navigation__name">{config.name}</span>
+                      {variant !== 'horizontal' && (
+                        <span class="institute-navigation__name-en">{config.nameEn}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {showDescription && (
+                    <p class="institute-navigation__description">{config.description}</p>
+                  )}
+
+                  {showStats && (
+                    <div class="institute-navigation__stats">
+                      <span class="institute-navigation__stat">
+                        <span class="institute-navigation__stat-icon">📄</span>
+                        <span class="institute-navigation__stat-text">5 篇文章</span>
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {isCurrent && (
+                  <div class="institute-navigation__indicator" aria-hidden="true">
+                    <span class="institute-navigation__indicator-dot" />
+                  </div>
+                )}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .institute-navigation {
+    width: 100%;
+  }
+
+  .institute-navigation__container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .institute-navigation__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 1rem;
+  }
+
+  .institute-navigation__title-icon {
+    font-size: 1.25rem;
+  }
+
+  .institute-navigation__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .institute-navigation__item {
+    flex: 1;
+  }
+
+  .institute-navigation__link {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .institute-navigation__link:hover {
+    color: #3b82f6;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .institute-navigation__link:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  .institute-navigation__link--current {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-color: #3b82f6;
+    font-weight: 600;
+  }
+
+  .institute-navigation__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .institute-navigation__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .institute-navigation__icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .institute-navigation__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .institute-navigation__name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .institute-navigation__name-en {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    line-height: 1.2;
+  }
+
+  .institute-navigation__description {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .institute-navigation__stats {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .institute-navigation__stat {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  .institute-navigation__stat-icon {
+    font-size: 0.875rem;
+  }
+
+  .institute-navigation__indicator {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .institute-navigation__indicator-dot {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: #3b82f6;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* 垂直布局 */
+  .institute-navigation--vertical .institute-navigation__list {
+    flex-direction: column;
+  }
+
+  .institute-navigation--vertical .institute-navigation__item {
+    flex: none;
+  }
+
+  .institute-navigation--vertical .institute-navigation__link {
+    padding: 1rem;
+  }
+
+  .institute-navigation--vertical .institute-navigation__header {
+    gap: 1rem;
+  }
+
+  .institute-navigation--vertical .institute-navigation__icon {
+    font-size: 2rem;
+  }
+
+  .institute-navigation--vertical .institute-navigation__name {
+    font-size: 1rem;
+  }
+
+  .institute-navigation--vertical .institute-navigation__name-en {
+    font-size: 0.875rem;
+  }
+
+  /* 网格布局 */
+  .institute-navigation--grid .institute-navigation__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .institute-navigation--grid .institute-navigation__link {
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .institute-navigation--grid .institute-navigation__header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .institute-navigation--grid .institute-navigation__icon {
+    font-size: 2.5rem;
+  }
+
+  .institute-navigation--grid .institute-navigation__name {
+    font-size: 1.125rem;
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .institute-navigation--horizontal .institute-navigation__list {
+      flex-direction: column;
+    }
+
+    .institute-navigation--horizontal .institute-navigation__link {
+      padding: 0.75rem;
+    }
+
+    .institute-navigation--horizontal .institute-navigation__header {
+      gap: 0.5rem;
+    }
+
+    .institute-navigation--horizontal .institute-navigation__icon {
+      font-size: 1.25rem;
+    }
+
+    .institute-navigation--horizontal .institute-navigation__name {
+      font-size: 0.875rem;
+    }
+
+    .institute-navigation--grid .institute-navigation__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .institute-navigation__title {
+      font-size: 0.875rem;
+    }
+
+    .institute-navigation__link {
+      padding: 0.5rem 0.75rem;
+    }
+
+    .institute-navigation__icon {
+      font-size: 1.125rem;
+    }
+
+    .institute-navigation__name {
+      font-size: 0.75rem;
+    }
+
+    .institute-navigation__name-en {
+      font-size: 0.625rem;
+    }
+  }
+
+  /* 动画 */
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  /* 高对比度模式 */
+  @media (prefers-contrast: high) {
+    .institute-navigation__link {
+      border: 2px solid #000;
+      color: #000;
+    }
+
+    .institute-navigation__link:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .institute-navigation__link--current {
+      background: #000;
+      color: #fff;
+    }
+  }
+
+  /* 减少动画偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    .institute-navigation__link {
+      transition: none;
+    }
+
+    .institute-navigation__indicator-dot {
+      animation: none;
+    }
+  }
+
+  /* 打印样式 */
+  @media print {
+    .institute-navigation {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('.institute-navigation__link');
+
+    // 键盘导航支持
+    links.forEach((link, index) => {
+      link.addEventListener('keydown', (e: KeyboardEvent) => {
+        let targetIndex = -1;
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'ArrowDown':
+            e.preventDefault();
+            targetIndex = (index + 1) % links.length;
+            break;
+          case 'ArrowLeft':
+          case 'ArrowUp':
+            e.preventDefault();
+            targetIndex = (index - 1 + links.length) % links.length;
+            break;
+          case 'Home':
+            e.preventDefault();
+            targetIndex = 0;
+            break;
+          case 'End':
+            e.preventDefault();
+            targetIndex = links.length - 1;
+            break;
+        }
+
+        if (targetIndex >= 0) {
+          (links[targetIndex] as HTMLElement).focus();
+        }
+      });
+    });
+  });
+</script>"

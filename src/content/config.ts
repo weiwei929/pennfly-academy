@@ -140,30 +140,18 @@ const resourcesCollection = defineCollection({
   }),
 });
 
-// 10. 模板集合 (用于页面模板和组件示例)
-const templatesCollection = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    category: z.enum(['layout', 'component', 'page', 'example']),
-    tags: z.array(z.string()).default([]),
-    updateDate: z.date(),
-    draft: z.boolean().default(false),
-  }),
-});
+// 模板文件已移至项目根目录的 templates/ 文件夹
 
 export const collections = {
-  // 核心板块 - 现有内容迁移到这里
-  news: newsCollection, // 动态资讯 (包含现有的 research、reflections 内容)
+  // 核心板块
+  news: newsCollection, // 动态资讯
   logs: logsCollection, // 研究日志
 
-  // 保持现有集合的兼容性 (逐步迁移到 news)
-  research: newsCollection, // 兼容现有研究内容，类型设为 'research'
-  reflections: newsCollection, // 兼容现有反思内容，类型设为 'reflection'
-  collections: resourcesCollection, // 兼容现有资源集合
+  // 保持现有集合的兼容性
+  research: newsCollection, // 兼容现有研究内容
+  reflections: newsCollection, // 兼容现有反思内容
 
-  // 研究所 (新架构，暂时保留定义)
+  // 研究所
   economics: economicsCollection, // 经济研究所
   philosophy: philosophyCollection, // 哲学研究所
   internet: internetCollection, // 互联网研究所
@@ -172,6 +160,7 @@ export const collections = {
 
   // 功能中心
   products: productsCollection, // 产品发布中心
-  resources: resourcesCollection, // 数字资源中心 (后期)
-  templates: templatesCollection, // 模板集合
+
+  // 数字资源数据（YAML 放在 src/content/collections/）
+  collections: resourcesCollection,
 };

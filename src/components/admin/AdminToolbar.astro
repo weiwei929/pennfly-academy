@@ -1,0 +1,16 @@
+---
+/**
+ * 已登录后台时顶栏：退出
+ */
+---
+
+<div class="mb-6 flex flex-wrap items-center justify-end gap-3 border-b border-theme-border-subtle pb-4 text-sm">
+  <form method="POST" action="/api/admin/logout" class="inline">
+    <button
+      type="submit"
+      class="rounded-sm border border-theme-border-default bg-theme-bg-secondary px-3 py-1.5 font-medium text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+    >
+      退出登录
+    </button>
+  </form>
+</div>

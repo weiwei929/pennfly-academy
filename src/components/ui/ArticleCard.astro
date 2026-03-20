@@ -1,0 +1,257 @@
+---
+interface Article {
+  slug: string;
+  body: string;
+  data: {
+    title: { zh: string; en?: string } | string;
+    description?: { zh: string; en?: string } | string;
+    publishDate: Date;
+    updateDate?: Date;
+    featured?: boolean;
+    tags?: string[];
+    readingTime?: number;
+    aiField?: 'ml' | 'nlp' | 'cv' | 'ethics' | 'agi' | 'robotics';
+    techStack?: string[];
+    models?: string[];
+    economicsField?: 'macro' | 'micro' | 'digital' | 'behavioral' | 'development';
+    demo?: string;
+    github?: string;
+  };
+}
+
+export interface Props {
+  article: Article;
+  collection: string;
+  showExcerpt?: boolean;
+  showTags?: boolean;
+  showMetadata?: boolean;
+  variant?: 'default' | 'compact' | 'featured';
+}
+
+const {
+  article,
+  collection,
+  showExcerpt = true,
+  showTags = true,
+  showMetadata = true,
+  variant = 'default',
+} = Astro.props;
+
+const formatDate = (date: Date) => {
+  return date.toLocaleDateString('zh-CN', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+};
+
+const getArticleLink = () => {
+  if (collection === 'research') {
+    return `/research/${article.slug}`;
+  }
+  return `/${collection}/${article.slug}`;
+};
+
+const getReadingTime = () => {
+  if (article.data.readingTime) {
+    return `${article.data.readingTime} 分钟`;
+  }
+  const content = article.body || '';
+  const wordCount = content.length;
+  const readingTime = Math.ceil(wordCount / 250);
+  return `约 ${readingTime} 分钟`;
+};
+
+const getFieldDisplay = () => {
+  if (collection === 'ai' && article.data.aiField) {
+    const fieldMap = {
+      ml: '机器学习',
+      nlp: '自然语言处理',
+      cv: '计算机视觉',
+      ethics: 'AI伦理',
+      agi: '通用AI',
+      robotics: '机器人学',
+    };
+    return fieldMap[article.data.aiField] || article.data.aiField;
+  }
+
+  if (collection === 'economics' && article.data.economicsField) {
+    const fieldMap = {
+      macro: '宏观经济',
+      micro: '微观经济',
+      digital: '数字经济',
+      behavioral: '行为经济学',
+      development: '发展经济学',
+    };
+    return fieldMap[article.data.economicsField] || article.data.economicsField;
+  }
+
+  return null;
+};
+
+const fieldDisplay = getFieldDisplay();
+---
+
+<article
+  class:list={[
+    'article-card rounded-sm border border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-theme-md',
+    variant === 'compact' ? 'p-4' : 'p-6',
+    variant === 'featured' ? 'ring-1 ring-theme-border-strong' : '',
+  ]}
+  data-tags={article.data.tags?.join(',')}
+  data-featured={article.data.featured ? 'true' : 'false'}
+>
+  <div class:list={[variant === 'compact' ? 'space-y-3' : 'space-y-4']}>
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <h3
+          class:list={[
+            'font-semibold leading-tight text-theme-fg-primary',
+            variant === 'compact' ? 'text-lg' : 'text-xl',
+          ]}
+        >
+          <a href={getArticleLink()} class="transition-opacity hover:opacity-80">
+            {typeof article.data.title === 'object' ? article.data.title.zh : article.data.title}
+          </a>
+        </h3>
+
+        {
+          typeof article.data.title === 'object' &&
+            article.data.title.en &&
+            variant !== 'compact' && (
+              <p class="mt-1 text-sm italic text-theme-fg-tertiary">{article.data.title.en}</p>
+            )
+        }
+      </div>
+
+      {
+        article.data.featured && (
+          <span class="shrink-0 rounded-full border border-amber-200/80 bg-amber-50 px-2 py-1 text-xs font-medium text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+            ⭐ 精选
+          </span>
+        )
+      }
+    </div>
+
+    {
+      showExcerpt && article.data.description && (
+        <p class:list={['leading-relaxed text-theme-fg-secondary', variant === 'compact' ? 'text-sm' : '']}>
+          {typeof article.data.description === 'object'
+            ? article.data.description.zh
+            : article.data.description}
+        </p>
+      )
+    }
+
+    {
+      showMetadata && (
+        <div class="flex flex-wrap items-center gap-4 text-sm text-theme-fg-tertiary">
+          <span class="flex items-center gap-1">
+            <span aria-hidden="true">📅</span>
+            {formatDate(article.data.publishDate)}
+          </span>
+
+          <span class="flex items-center gap-1">
+            <span aria-hidden="true">⏱️</span>
+            {getReadingTime()}
+          </span>
+
+          {fieldDisplay && (
+            <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs font-medium text-theme-fg-secondary">
+              {fieldDisplay}
+            </span>
+          )}
+
+          {article.data.updateDate && (
+            <span class="text-xs text-theme-fg-tertiary/80">
+              更新于 {formatDate(article.data.updateDate)}
+            </span>
+          )}
+        </div>
+      )
+    }
+
+    {
+      collection === 'ai' && article.data.techStack && article.data.techStack.length > 0 && (
+        <div class="space-y-2">
+          <div class="text-xs text-theme-fg-tertiary">技术栈</div>
+          <div class="flex flex-wrap gap-1">
+            {article.data.techStack.map((tech: string) => (
+              <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-secondary">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      collection === 'ai' && article.data.models && article.data.models.length > 0 && (
+        <div class="space-y-2">
+          <div class="text-xs text-theme-fg-tertiary">相关模型</div>
+          <div class="flex flex-wrap gap-1">
+            {article.data.models.map((model: string) => (
+              <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-secondary">
+                {model}
+              </span>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      collection === 'products' && (
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-4">
+            {article.data.demo && (
+              <a
+                href={article.data.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-medium text-theme-fg-primary underline-offset-4 transition-opacity hover:opacity-80"
+              >
+                🚀 在线体验
+              </a>
+            )}
+
+            {article.data.github && (
+              <a
+                href={article.data.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-medium text-theme-fg-secondary underline-offset-4 transition-opacity hover:text-theme-fg-primary"
+              >
+                📦 源码
+              </a>
+            )}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      showTags && article.data.tags && article.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 border-t border-theme-border-subtle pt-3">
+          {article.data.tags.map((tag: string) => (
+            <a
+              href={`/tags/${encodeURIComponent(tag)}`}
+              class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs text-theme-fg-secondary transition-colors hover:border-theme-border-strong hover:text-theme-fg-primary"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .article-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+</style>

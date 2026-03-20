@@ -1,0 +1,709 @@
+---
+import EnhancedLayout from '../layouts/EnhancedLayout.astro';
+
+// 示例内容用于生成目录
+const sampleContent = `
+# 导航系统演示
+
+这是一个展示新导航系统功能的演示页面。
+
+## 主要功能
+
+### 桌面端导航
+
+桌面端导航包含以下特性：
+- 响应式设计
+- 下拉菜单
+- 主题切换
+- 搜索功能
+
+### 移动端导航
+
+移动端导航专门优化：
+- 全屏菜单
+- 触摸友好
+- 搜索集成
+- 主题切换
+
+### 面包屑导航
+
+面包屑导航帮助用户：
+- 了解当前位置
+- 快速返回上级
+- 移动端自适应
+
+### 侧边导航
+
+侧边导航提供：
+- 文章目录
+- 阅读进度
+- 快速操作
+- 相关链接
+
+## 技术特性
+
+### 可访问性
+
+- 键盘导航支持
+- 屏幕阅读器友好
+- 高对比度模式
+- 焦点管理
+
+### 性能优化
+
+- 懒加载
+- 预加载
+- 代码分割
+- 缓存策略
+
+### 响应式设计
+
+- 移动端优先
+- 断点适配
+- 触摸优化
+- 视觉一致性
+
+## 使用指南
+
+### 基本使用
+
+1. 导入布局组件
+2. 配置导航选项
+3. 传递内容数据
+4. 自定义样式
+
+### 高级配置
+
+- 自定义面包屑
+- 侧边导航配置
+- 主题定制
+- 搜索集成
+`;
+
+// 侧边导航配置
+const sideNavSections = [
+  {
+    title: '相关页面',
+    items: [
+      { label: 'AI研究所', href: '/ai', icon: '🤖' },
+      { label: '经济研究所', href: '/economics', icon: '📊' },
+      { label: '哲学研究所', href: '/philosophy', icon: '🤔' },
+    ],
+  },
+  {
+    title: '工具链接',
+    items: [
+      { label: '搜索内容', href: '/search', icon: '🔍' },
+      { label: '标签索引', href: '/tags', icon: '🏷️' },
+      { label: '关于我们', href: '/about', icon: 'ℹ️' },
+    ],
+  },
+];
+
+// SEO 优化：添加结构化数据
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '导航系统演示 - Pennfly Private Academy',
+  description:
+    '展示 Pennfly Private Academy 新导航系统的功能和特性，包括桌面端导航、移动端导航、面包屑导航和侧边导航的详细介绍。',
+  url: 'https://pennfly.com/navigation-demo',
+  mainEntity: {
+    '@type': 'Article',
+    headline: '导航系统演示',
+    description: '全面展示 Pennfly Private Academy 导航系统的设计理念、功能特性和使用方法。',
+    author: {
+      '@type': 'Organization',
+      name: 'Pennfly Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Pennfly Private Academy',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://pennfly.com/images/logo.png',
+      },
+    },
+    datePublished: new Date().toISOString(),
+    dateModified: new Date().toISOString(),
+    inLanguage: 'zh-CN',
+    about: [
+      {
+        '@type': 'Thing',
+        name: '用户体验设计',
+      },
+      {
+        '@type': 'Thing',
+        name: '网站导航',
+      },
+      {
+        '@type': 'Thing',
+        name: '响应式设计',
+      },
+    ],
+  },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: '首页',
+        item: 'https://pennfly.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: '导航系统演示',
+        item: 'https://pennfly.com/navigation-demo',
+      },
+    ],
+  },
+};
+---
+
+<EnhancedLayout
+  title="导航系统演示"
+  description="展示 Pennfly Private Academy 新导航系统的功能和特性，包括桌面端导航、移动端导航、面包屑导航和侧边导航的完整介绍。"
+  canonicalUrl="https://pennfly.com/navigation-demo"
+  ogType="article"
+  ogImage="https://pennfly.com/images/navigation-demo-og.jpg"
+  noindex={true}
+  showBreadcrumb={true}
+  showSideNav={true}
+  content={sampleContent}
+  sideNavSections={sideNavSections}
+  keywords={['导航系统', '用户体验', 'UI/UX', '响应式设计', '可访问性', '网站导航']}
+  author="Pennfly Team"
+  publishDate={new Date()}
+  updateDate={new Date()}
+  structuredData={structuredData}
+>
+  <article class="prose prose-lg max-w-none" itemscope itemtype="https://schema.org/Article">
+    <p class="demo-banner" role="note">
+      <strong>演示页面</strong>：本页使用独立 <code>EnhancedLayout</code>，与主站 <code>Layout.astro</code> 三栏 + 主题体系不一致。仅供导航组件演练；UI 回归与主题验收请以主站路由为准。
+    </p>
+    <header class="article-header">
+      <h1 class="article-title" itemprop="headline">
+        <span class="title-icon">🧭</span>
+        <span class="title-text">导航系统演示</span>
+      </h1>
+      <p class="article-subtitle" itemprop="description">
+        体验 Pennfly Private Academy 全新的导航系统设计
+      </p>
+      <div class="article-meta">
+        <time class="meta-date" datetime={new Date().toISOString()} itemprop="datePublished">
+          {
+            new Date().toLocaleDateString('zh-CN', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })
+          }
+        </time>
+        <span class="meta-separator">·</span>
+        <span
+          class="meta-author"
+          itemprop="author"
+          itemscope
+          itemtype="https://schema.org/Organization"
+        >
+          <span itemprop="name">Pennfly Team</span>
+        </span>
+        <span class="meta-separator">·</span>
+        <span class="meta-category">用户体验</span>
+      </div>
+    </header>
+
+    <div class="article-content" itemprop="articleBody">
+      <section class="content-section">
+        <h2 id="overview">概述</h2>
+        <p>
+          我们全新设计的导航系统旨在提供更好的用户体验，无论是在桌面端还是移动端。
+          这个演示页面展示了所有主要的导航功能和特性。
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🖥️</div>
+            <h3 class="feature-title">桌面端导航</h3>
+            <p class="feature-description">响应式设计，支持下拉菜单、主题切换和搜索功能</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3 class="feature-title">移动端导航</h3>
+            <p class="feature-description">全屏菜单设计，触摸友好，专为移动设备优化</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🍞</div>
+            <h3 class="feature-title">面包屑导航</h3>
+            <p class="feature-description">帮助用户了解当前位置，支持快速返回上级页面</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3 class="feature-title">侧边导航</h3>
+            <p class="feature-description">文章目录、阅读进度和相关链接的集成展示</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="desktop-navigation">桌面端导航</h2>
+        <p>
+          桌面端导航采用水平布局，包含品牌标识、主导航菜单、搜索功能和主题切换。
+          导航菜单支持多级下拉，每个研究所都有独立的子菜单。
+        </p>
+
+        <div class="demo-box">
+          <h4>主要特性：</h4>
+          <ul>
+            <li><strong>响应式设计</strong> - 自动适配不同屏幕尺寸</li>
+            <li><strong>下拉菜单</strong> - 研究所分类清晰展示</li>
+            <li><strong>主题切换</strong> - 支持深色/浅色模式</li>
+            <li><strong>搜索集成</strong> - 快速访问搜索功能</li>
+            <li><strong>键盘导航</strong> - 完整的键盘操作支持</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="mobile-navigation">移动端导航</h2>
+        <p>
+          移动端采用汉堡菜单设计，点击后展开全屏导航。菜单内集成了搜索功能、
+          主题切换和完整的导航结构。
+        </p>
+
+        <div class="demo-box">
+          <h4>移动端优化：</h4>
+          <ul>
+            <li><strong>全屏菜单</strong> - 充分利用屏幕空间</li>
+            <li><strong>触摸友好</strong> - 大按钮和合适的间距</li>
+            <li><strong>搜索集成</strong> - 菜单内置搜索框</li>
+            <li><strong>手势支持</strong> - 滑动和点击操作</li>
+            <li><strong>性能优化</strong> - 流畅的动画效果</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="breadcrumb-navigation">面包屑导航</h2>
+        <p>
+          面包屑导航显示用户当前在网站中的位置，支持快速返回上级页面。
+          在移动端会自动简化显示，只保留关键路径。
+        </p>
+
+        <div class="demo-box">
+          <h4>面包屑特性：</h4>
+          <ul>
+            <li><strong>路径显示</strong> - 清晰的层级结构</li>
+            <li><strong>图标支持</strong> - 每个层级都有对应图标</li>
+            <li><strong>响应式</strong> - 移动端自动简化</li>
+            <li><strong>可访问性</strong> - 屏幕阅读器友好</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="side-navigation">侧边导航</h2>
+        <p>
+          侧边导航主要用于文章页面，提供文章目录、阅读进度指示器和相关链接。
+          在大屏幕上固定显示，小屏幕上自动隐藏。
+        </p>
+
+        <div class="demo-box">
+          <h4>侧边导航功能：</h4>
+          <ul>
+            <li><strong>文章目录</strong> - 自动生成的标题导航</li>
+            <li><strong>阅读进度</strong> - 实时显示阅读进度</li>
+            <li><strong>快速操作</strong> - 返回顶部、分享、打印</li>
+            <li><strong>相关链接</strong> - 可配置的相关内容</li>
+            <li><strong>滚动同步</strong> - 目录高亮跟随滚动</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="accessibility">可访问性特性</h2>
+        <p>我们的导航系统严格遵循 WCAG 2.1 AA 标准，确保所有用户都能顺畅使用。</p>
+
+        <div class="demo-box">
+          <h4>可访问性支持：</h4>
+          <ul>
+            <li><strong>键盘导航</strong> - 完整的键盘操作支持</li>
+            <li><strong>屏幕阅读器</strong> - 语义化标记和 ARIA 属性</li>
+            <li><strong>高对比度</strong> - 支持高对比度模式</li>
+            <li><strong>焦点管理</strong> - 清晰的焦点指示器</li>
+            <li><strong>跳转链接</strong> - 快速跳转到主要内容</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="performance">性能优化</h2>
+        <p>导航系统采用多种性能优化技术，确保快速加载和流畅交互。</p>
+
+        <div class="demo-box">
+          <h4>性能优化措施：</h4>
+          <ul>
+            <li><strong>代码分割</strong> - 按需加载导航组件</li>
+            <li><strong>懒加载</strong> - 图片和非关键资源懒加载</li>
+            <li><strong>预加载</strong> - 预加载可能访问的页面</li>
+            <li><strong>缓存策略</strong> - 合理的缓存配置</li>
+            <li><strong>压缩优化</strong> - CSS 和 JavaScript 压缩</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 id="usage-guide">使用指南</h2>
+        <p>开发者可以轻松集成和自定义导航系统。以下是基本的使用方法：</p>
+
+        <div class="code-example">
+          <h4>基本使用：</h4>
+          <pre><code>{`/* Astro 组件 frontmatter 以三个短横线开始和结束 */
+import EnhancedLayout from '../layouts/EnhancedLayout.astro';
+
+const sideNavSections = [
+  {
+    title: '相关页面',
+    items: [
+      { label: 'AI研究所', href: '/ai', icon: '🤖' }
+    ]
+  }
+];
+
+<EnhancedLayout
+  title="页面标题"
+  showBreadcrumb={true}
+  showSideNav={true}
+  sideNavSections={sideNavSections}
+>
+  <!-- 页面内容 -->
+</EnhancedLayout>`}</code></pre>
+        </div>
+      </section>
+
+      <!-- 相关内容推荐 -->
+      <section class="content-section">
+        <h2 id="related-content">相关内容</h2>
+        <div class="related-links">
+          <a href="/ai" class="related-link">
+            <span class="related-icon">🤖</span>
+            <span class="related-text">AI研究所 - 探索人工智能前沿</span>
+          </a>
+          <a href="/economics" class="related-link">
+            <span class="related-icon">📊</span>
+            <span class="related-text">经济研究所 - 经济理论与实践</span>
+          </a>
+          <a href="/philosophy" class="related-link">
+            <span class="related-icon">🤔</span>
+            <span class="related-text">哲学研究所 - 思辨与智慧</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+</EnhancedLayout>
+
+<style>
+  .demo-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-foreground-secondary);
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-default);
+    border-radius: 0.5rem;
+  }
+
+  .demo-banner code {
+    font-size: 0.8125em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--color-background-tertiary);
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .article-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+  }
+
+  .title-icon {
+    font-size: 3rem;
+  }
+
+  .article-subtitle {
+    font-size: 1.25rem;
+    color: #64748b;
+    margin: 0 0 1.5rem 0;
+    line-height: 1.5;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #94a3b8;
+  }
+
+  .meta-separator {
+    color: #cbd5e1;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+  }
+
+  .content-section h2 {
+    color: #1e293b;
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #3b82f6;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .feature-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .feature-card:hover {
+    background: #f1f5f9;
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .feature-description {
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .demo-box {
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .demo-box h4 {
+    color: #1e40af;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+  }
+
+  .demo-box ul {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .demo-box li {
+    color: #1e40af;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .demo-box strong {
+    font-weight: 600;
+  }
+
+  .code-example {
+    background: #1e293b;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .code-example h4 {
+    color: #f1f5f9;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+  }
+
+  .code-example pre {
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  .code-example code {
+    color: #e2e8f0;
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* 相关内容样式 */
+  .related-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .related-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: #1e293b;
+    transition: all 0.2s ease;
+  }
+
+  .related-link:hover {
+    background: #f1f5f9;
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+  }
+
+  .related-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .related-text {
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .article-title {
+      font-size: 2rem;
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .title-icon {
+      font-size: 2.5rem;
+    }
+
+    .article-subtitle {
+      font-size: 1.125rem;
+      text-align: center;
+    }
+
+    .article-meta {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .related-links {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* 深色模式 */
+  @media (prefers-color-scheme: dark) {
+    .article-title {
+      color: #f1f5f9;
+    }
+
+    .article-subtitle {
+      color: #94a3b8;
+    }
+
+    .content-section h2 {
+      color: #f1f5f9;
+    }
+
+    .feature-card {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    .feature-card:hover {
+      background: #334155;
+      border-color: #60a5fa;
+    }
+
+    .feature-title {
+      color: #f1f5f9;
+    }
+
+    .feature-description {
+      color: #94a3b8;
+    }
+
+    .demo-box {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+    }
+
+    .demo-box h4 {
+      color: #dbeafe;
+    }
+
+    .demo-box li {
+      color: #dbeafe;
+    }
+
+    .related-link {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    .related-link:hover {
+      background: #334155;
+      border-color: #60a5fa;
+    }
+  }
+</style>

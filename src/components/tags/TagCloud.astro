@@ -1,0 +1,119 @@
+---
+/**
+ * 标签云组件
+ * 用于展示所有标签及其使用频率
+ */
+
+import { buildTagMap } from '../../utils/tagManager';
+
+interface Props {
+  /** 展示的标签条数上限；与 showAllTags 互斥 */
+  maxTags?: number;
+  showCount?: boolean;
+  className?: string;
+  /** 为 true 时展示全部标签（用于 /tags 总览） */
+  showAllTags?: boolean;
+  /** 为 true 且存在未展示的剩余标签时，显示「浏览更多」链到 browseMoreHref */
+  showBrowseMore?: boolean;
+  browseMoreHref?: string;
+  browseMoreLabel?: string;
+}
+
+const {
+  maxTags = 50,
+  showCount = true,
+  className = '',
+  showAllTags = false,
+  showBrowseMore = false,
+  browseMoreHref = '/tags',
+  browseMoreLabel = '浏览更多',
+} = Astro.props;
+
+const tagMap = await buildTagMap();
+const sortedAll = [...tagMap.values()].sort((a, b) => b.count - a.count);
+const sortedTags = showAllTags ? sortedAll : sortedAll.slice(0, maxTags);
+const hiddenTagCount = showAllTags ? 0 : Math.max(0, sortedAll.length - maxTags);
+const showMoreLink = showBrowseMore && hiddenTagCount > 0;
+
+const maxFrequency = sortedTags[0]?.count ?? 1;
+
+// 标签大小（基于频率）
+function getTagSize(count: number): string {
+  const ratio = count / maxFrequency;
+  if (ratio >= 0.8) return 'text-xl font-bold';
+  if (ratio >= 0.6) return 'text-lg font-semibold';
+  if (ratio >= 0.4) return 'text-base font-medium';
+  if (ratio >= 0.2) return 'text-sm';
+  return 'text-xs';
+}
+
+// 标签统一使用雅致灰颜色体系
+const baseTagStyle =
+  'bg-theme-bg-elevated text-theme-fg-secondary border border-theme-border-subtle hover:bg-theme-bg-tertiary hover:text-theme-fg-primary hover:border-theme-border-strong shadow-theme-sm';
+
+const COLOR_MAP = new Map([
+  ['technology', baseTagStyle],
+  ['economics', baseTagStyle],
+  ['philosophy', baseTagStyle],
+  ['society', baseTagStyle],
+  ['research', baseTagStyle],
+  ['tools', baseTagStyle],
+  ['general', baseTagStyle],
+]);
+
+function getTagColor(category: string): string {
+  return COLOR_MAP.get(category) ?? baseTagStyle;
+}
+---
+
+<div class={`tag-cloud ${className}`}>
+  <div class="flex flex-wrap items-center gap-2">
+    {
+      sortedTags.map(({ name: tag, count, category }) => {
+        const sizeClass = getTagSize(count);
+        const colorClass = getTagColor(category);
+
+        return (
+          <a
+            href={`/tags/${encodeURIComponent(tag)}`}
+            class={`inline-flex items-center rounded-full px-3 py-1 transition-colors duration-200 ${colorClass} ${sizeClass}`}
+            title={`${tag} (${count} 篇文章)`}
+          >
+            <span>{tag}</span>
+            {showCount && <span class="ml-1 text-xs opacity-75">{count}</span>}
+          </a>
+        );
+      })
+    }
+    {
+      showMoreLink && (
+        <a
+          href={browseMoreHref}
+          class="tag-cloud__more inline-flex items-center rounded-full border border-dashed border-theme-border-strong bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-secondary transition-colors hover:border-theme-border-default hover:bg-theme-bg-tertiary hover:text-theme-fg-primary"
+        >
+          {browseMoreLabel}
+          <span class="ml-1 tabular-nums opacity-75">+{hiddenTagCount}</span>
+        </a>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .tag-cloud {
+    width: 100%;
+  }
+
+  .tag-cloud a {
+    text-decoration: none;
+  }
+
+  .tag-cloud a:hover {
+    transform: scale(1.05);
+  }
+
+  .tag-cloud__more {
+    text-decoration: none;
+    align-self: center;
+  }
+</style>

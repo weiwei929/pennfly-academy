@@ -1,21 +1,27 @@
 ---
 title:
-  zh: 'AI 研究助手'
-  en: 'AI Research Assistant'
+  zh: AI 研究助手
+  en: AI Research Assistant
 description:
-  zh: '基于大语言模型的智能研究助手，为学者提供文献检索、内容分析和学术写作的全方位支持'
-  en:
-    'An intelligent research assistant based on large language models, providing
+  zh: 基于大语言模型的智能研究助手，为学者提供文献检索、内容分析和学术写作的全方位支持
+  en: >-
+    An intelligent research assistant based on large language models, providing
     comprehensive support for literature search, content analysis, and academic
-    writing'
-publishDate: 2024-10-15
-updateDate: 2025-01-10
+    writing
+publishDate: 2024-10-15T00:00:00.000Z
+updateDate: 2025-01-10T00:00:00.000Z
 draft: false
 featured: true
-tags: ['AI工具', '研究助手', '学术写作', '文献分析']
-author: 'Pennfly'
-summary: '集成多种AI能力的研究助手工具，显著提升学术研究效率和质量'
+tags:
+  - AI工具
+  - 研究助手
+  - 学术写作
+  - 文献分析
+  - 产品介绍
+author: Pennfly
+summary: 集成多种AI能力的研究助手工具，显著提升学术研究效率和质量
 demo: 'https://ai-assistant.pennfly.dev'
+readingTime: 4
 ---
 
 ## 产品简介

@@ -1,0 +1,38 @@
+---
+/**
+ * 创建内容页面
+ * 提供内容创建界面
+ */
+export const prerender = false;
+
+import ContentEditor from '../../../components/admin/ContentEditor.astro';
+import AdminToolbar from '../../../components/admin/AdminToolbar.astro';
+import Layout from '../../../layouts/Layout.astro';
+
+// 页面元数据
+const title = '创建内容 - Pennfly Private Academy';
+const description = '创建新的学院内容';
+---
+
+<Layout title={title} description={description} hideRightSidebar>
+  <main class="create-content-page">
+    <div class="mx-auto max-w-6xl px-4">
+      <AdminToolbar />
+    </div>
+    <ContentEditor mode="create" />
+  </main>
+</Layout>
+
+<style>
+  .create-content-page {
+    min-height: 100vh;
+    background: var(--color-background-primary);
+    padding: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .create-content-page {
+      padding: 0.5rem;
+    }
+  }
+</style>

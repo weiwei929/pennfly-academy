@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = false;
+
+const err = Astro.url.searchParams.get('error');
+const loggedOut = Astro.url.searchParams.get('loggedout');
+let next = Astro.url.searchParams.get('next') || '/admin';
+if (!next.startsWith('/') || next.startsWith('//')) next = '/admin';
+
+const title = '后台登录 - Pennfly Private Academy';
+---
+
+<Layout title={title} description="管理后台登录" hideRightSidebar>
+  <main class="mx-auto w-full max-w-md px-4 py-16">
+    <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
+      <h1 class="font-serif text-2xl font-bold text-theme-fg-primary">管理后台登录</h1>
+      <p class="mt-2 text-sm text-theme-fg-secondary">请输入账号密码以继续。</p>
+
+      {
+        err && (
+          <p class="mt-4 rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200">
+            用户名或密码错误，请重试。
+          </p>
+        )
+      }
+      {
+        loggedOut && (
+          <p class="mt-4 rounded-sm border border-theme-border-subtle bg-theme-bg-secondary px-3 py-2 text-sm text-theme-fg-secondary">
+            已退出登录。
+          </p>
+        )
+      }
+
+      <form class="mt-6 space-y-4" method="POST" action="/api/admin/login" autocomplete="on">
+        <input type="hidden" name="next" value={next} />
+        <div>
+          <label for="username" class="mb-1 block text-xs font-bold uppercase tracking-wider text-theme-fg-tertiary">
+            用户名
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            autoComplete="username"
+            class="w-full rounded-sm border border-theme-border-default bg-theme-bg-primary px-3 py-2 text-theme-fg-primary outline-none ring-theme-fg-tertiary focus:ring-2"
+          />
+        </div>
+        <div>
+          <label for="password" class="mb-1 block text-xs font-bold uppercase tracking-wider text-theme-fg-tertiary">
+            密码
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autoComplete="current-password"
+            class="w-full rounded-sm border border-theme-border-default bg-theme-bg-primary px-3 py-2 text-theme-fg-primary outline-none ring-theme-fg-tertiary focus:ring-2"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full rounded-sm border border-theme-border-strong bg-theme-fg-primary px-4 py-2.5 text-sm font-semibold text-theme-bg-primary transition-opacity hover:opacity-90"
+        >
+          登录
+        </button>
+      </form>
+
+      <p class="mt-6 text-xs text-theme-fg-tertiary">
+        生产环境请通过环境变量设置 <code class="rounded bg-theme-bg-secondary px-1">ADMIN_USERNAME</code>、
+        <code class="rounded bg-theme-bg-secondary px-1">ADMIN_PASSWORD</code>、
+        <code class="rounded bg-theme-bg-secondary px-1">ADMIN_SESSION_SECRET</code>。
+      </p>
+    </div>
+  </main>
+</Layout>

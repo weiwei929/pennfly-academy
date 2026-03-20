@@ -1,17 +1,24 @@
 ---
-import { getCollection } from 'astro:content';
+export const prerender = false;
+
+import { getCollection, getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate } from '../../utils/dateUtils';
 
-export async function getStaticPaths() {
-  const newsEntries = await getCollection('news');
-  return newsEntries.map(entry => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+// 在服务器端渲染模式下，直接从 URL 参数获取内容
+const { slug } = Astro.params;
+
+if (!slug) {
+  return Astro.redirect('/news');
 }
 
-const { entry } = Astro.props;
+// 获取新闻内容
+const entry = await getEntry('news', slug);
+
+if (!entry) {
+  return Astro.redirect('/404');
+}
+
 const { Content } = await entry.render();
 
 // 获取相关动态（同类型或相关研究所）
@@ -39,10 +46,10 @@ const breadcrumbs = [
 
 // 类型映射
 const typeConfig = {
-  research: { icon: '🔬', label: '研究动态', color: 'blue' },
-  announcement: { icon: '📢', label: '重要公告', color: 'purple' },
-  reflection: { icon: '💭', label: '个人思考', color: 'orange' },
-  milestone: { icon: '🎯', label: '里程碑', color: 'green' },
+  research: { icon: '🔬', label: '研究动态' },
+  announcement: { icon: '📢', label: '重要公告' },
+  reflection: { icon: '💭', label: '个人思考' },
+  milestone: { icon: '🎯', label: '里程碑' },
 };
 
 const currentType = typeConfig[entry.data.type] || typeConfig.research;
@@ -52,19 +59,19 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
   title={`${entry.data.title.zh} - 动态资讯 - Pennfly Private Academy`}
   description={entry.data.description.zh}
 >
-  <article class="min-h-screen bg-gray-50">
+  <article class="mx-auto w-full max-w-4xl">
     <!-- 面包屑导航 -->
-    <nav class="border-b border-gray-200 bg-white py-4">
-      <div class="container mx-auto px-6">
-        <ol class="flex items-center space-x-2 text-sm text-gray-600">
+    <nav class="border-b border-theme-border-subtle bg-theme-bg-elevated py-4">
+      <div class="px-4 sm:px-0">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-theme-fg-secondary">
           {
             breadcrumbs.map((crumb, index) => (
               <li class="flex items-center">
-                {index > 0 && <span class="mr-2 text-gray-400">/</span>}
+                {index > 0 && <span class="mr-2 text-theme-fg-tertiary">/</span>}
                 {index === breadcrumbs.length - 1 ? (
-                  <span class="font-medium text-gray-800">{crumb.label}</span>
+                  <span class="font-medium text-theme-fg-primary">{crumb.label}</span>
                 ) : (
-                  <a href={crumb.href} class="transition-colors hover:text-blue-600">
+                  <a href={crumb.href} class="transition-opacity hover:opacity-80">
                     {crumb.label}
                   </a>
                 )}
@@ -76,21 +83,19 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     </nav>
 
     <!-- 文章头部 -->
-    <header class="bg-white py-12">
-      <div class="container mx-auto px-6">
+    <header class="border-b border-theme-border-subtle bg-theme-bg-elevated py-12">
+      <div class="px-4 sm:px-0">
         <div class="mx-auto max-w-4xl">
           <!-- 类型标签 -->
-          <div class="mb-6 flex items-center space-x-4">
-            <span
-              class={`inline-flex items-center space-x-2 rounded-lg px-3 py-1 text-sm font-medium bg-${currentType.color}-100 text-${currentType.color}-800`}
-            >
+          <div class="mb-6 flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center space-x-2 rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-secondary">
               <span>{currentType.icon}</span>
               <span>{currentType.label}</span>
             </span>
 
             {
               entry.data.featured && (
-                <span class="inline-flex items-center space-x-1 rounded-lg bg-red-100 px-3 py-1 text-sm font-medium text-red-800">
+                <span class="inline-flex items-center space-x-1 rounded-lg border border-theme-border-strong bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-primary">
                   <span>📌</span>
                   <span>置顶</span>
                 </span>
@@ -99,12 +104,12 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
 
             {
               entry.data.relatedInstitute && entry.data.relatedInstitute.length > 0 && (
-                <div class="flex items-center space-x-2">
-                  <span class="text-sm text-gray-600">相关研究所:</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm text-theme-fg-secondary">相关研究所:</span>
                   {entry.data.relatedInstitute.map(institute => (
                     <a
                       href={`/${institute}`}
-                      class="inline-flex items-center space-x-1 rounded bg-gray-100 px-2 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
+                      class="inline-flex items-center space-x-1 rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary"
                     >
                       <span>
                         {institute === 'economics'
@@ -136,20 +141,20 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
           </div>
 
           <!-- 标题 -->
-          <h1 class="mb-6 text-4xl leading-tight font-bold text-gray-800">
+          <h1 class="mb-6 font-serif text-4xl leading-tight font-bold text-theme-fg-primary">
             {entry.data.title.zh}
           </h1>
 
           <!-- 摘要 -->
           {
             entry.data.summary && (
-              <p class="mb-6 text-xl leading-relaxed text-gray-600">{entry.data.summary}</p>
+              <p class="mb-6 text-xl leading-relaxed text-theme-fg-secondary">{entry.data.summary}</p>
             )
           }
 
           <!-- 元信息 -->
           <div
-            class="flex flex-wrap items-center gap-6 border-t border-gray-200 pt-6 text-sm text-gray-600"
+            class="flex flex-wrap items-center gap-6 border-t border-theme-border-subtle pt-6 text-sm text-theme-fg-secondary"
           >
             <div class="flex items-center space-x-2">
               <span>📅</span>
@@ -189,9 +194,9 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
 
     <!-- 文章内容 -->
     <main class="py-12">
-      <div class="container mx-auto px-6">
+      <div class="px-4 sm:px-0">
         <div class="mx-auto max-w-4xl">
-          <div class="prose prose-lg prose-gray max-w-none">
+          <div class="prose prose-lg prose-zinc max-w-none dark:prose-invert">
             <Content />
           </div>
         </div>
@@ -201,13 +206,13 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     <!-- 标签 -->
     {
       entry.data.tags && entry.data.tags.length > 0 && (
-        <section class="bg-white py-8">
-          <div class="container mx-auto px-6">
+        <section class="border-t border-theme-border-subtle bg-theme-bg-elevated py-8">
+          <div class="px-4 sm:px-0">
             <div class="mx-auto max-w-4xl">
-              <h3 class="mb-4 text-lg font-semibold text-gray-800">相关标签</h3>
+              <h3 class="mb-4 text-lg font-semibold text-theme-fg-primary">相关标签</h3>
               <div class="flex flex-wrap gap-2">
                 {entry.data.tags.map(tag => (
-                  <span class="cursor-pointer rounded-full bg-gray-100 px-4 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-200">
+                  <span class="cursor-pointer rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-4 py-2 text-sm text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary">
                     #{tag}
                   </span>
                 ))}
@@ -221,13 +226,13 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     <!-- 相关动态 -->
     {
       relatedNews.length > 0 && (
-        <section class="bg-gray-50 py-12">
-          <div class="container mx-auto px-6">
+        <section class="border-t border-theme-border-subtle bg-theme-bg-secondary py-12">
+          <div class="px-4 sm:px-0">
             <div class="mx-auto max-w-4xl">
-              <h3 class="mb-8 text-2xl font-bold text-gray-800">相关动态</h3>
+              <h3 class="mb-8 font-serif text-2xl font-bold text-theme-fg-primary">相关动态</h3>
               <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {relatedNews.map(news => (
-                  <article class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                  <article class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-shadow hover:shadow-theme-md">
                     <div class="mb-3 flex items-center">
                       <span class="mr-2 text-lg">
                         {news.data.type === 'research'
@@ -238,16 +243,16 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
                               ? '🎯'
                               : '💭'}
                       </span>
-                      <span class="text-xs text-gray-600">{formatDate(news.data.publishDate)}</span>
+                      <span class="text-xs text-theme-fg-tertiary">{formatDate(news.data.publishDate)}</span>
                     </div>
 
-                    <h4 class="mb-2 line-clamp-2 font-semibold text-gray-800">
-                      <a href={`/news/${news.slug}`} class="transition-colors hover:text-blue-600">
+                    <h4 class="mb-2 line-clamp-2 font-semibold text-theme-fg-primary">
+                      <a href={`/news/${news.slug}`} class="transition-opacity hover:opacity-80">
                         {news.data.title.zh}
                       </a>
                     </h4>
 
-                    <p class="line-clamp-3 text-sm text-gray-600">{news.data.description.zh}</p>
+                    <p class="line-clamp-3 text-sm text-theme-fg-secondary">{news.data.description.zh}</p>
                   </article>
                 ))}
               </div>
@@ -258,12 +263,12 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     }
 
     <!-- 导航按钮 -->
-    <section class="border-t border-gray-200 bg-white py-8">
-      <div class="container mx-auto px-6">
-        <div class="mx-auto flex max-w-4xl items-center justify-between">
+    <section class="border-t border-theme-border-subtle bg-theme-bg-elevated py-8">
+      <div class="px-4 sm:px-0">
+        <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
           <a
             href="/news"
-            class="inline-flex items-center space-x-2 rounded-lg bg-gray-600 px-6 py-3 text-white transition-colors hover:bg-gray-700"
+            class="inline-flex items-center space-x-2 rounded-sm border border-theme-border-strong bg-theme-bg-secondary px-6 py-3 text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
           >
             <span>←</span>
             <span>返回动态列表</span>
@@ -271,8 +276,9 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
 
           <div class="flex items-center space-x-4">
             <button
+              type="button"
               onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-              class="rounded-lg bg-blue-600 px-6 py-3 text-white transition-colors hover:bg-blue-700"
+              class="rounded-sm border border-theme-border-strong bg-theme-fg-primary px-6 py-3 text-theme-bg-primary transition-opacity hover:opacity-90"
             >
               回到顶部 ↑
             </button>
@@ -298,9 +304,9 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     overflow: hidden;
   }
 
-  /* 自定义 prose 样式 */
+  /* 自定义 prose 样式（与 themes.css 变量同步，亮/暗一致） */
   .prose {
-    color: #374151;
+    color: var(--color-foreground-secondary);
     line-height: 1.75;
   }
 
@@ -310,7 +316,7 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
   .prose h4,
   .prose h5,
   .prose h6 {
-    color: #111827;
+    color: var(--color-foreground-primary);
     font-weight: 600;
     margin-top: 2rem;
     margin-bottom: 1rem;
@@ -334,21 +340,21 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
   }
 
   .prose a {
-    color: #2563eb;
-    text-decoration: none;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .prose a:hover {
-    color: #1d4ed8;
-    text-decoration: underline;
+    color: var(--color-link-hover);
   }
 
   .prose blockquote {
-    border-left: 4px solid #e5e7eb;
+    border-left: 4px solid var(--color-border-strong);
     padding-left: 1rem;
     margin: 1.5rem 0;
     font-style: italic;
-    color: #6b7280;
+    color: var(--color-foreground-tertiary);
   }
 
   .prose ul,
@@ -362,15 +368,15 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
   }
 
   .prose code {
-    background-color: #f3f4f6;
+    background-color: var(--color-background-tertiary);
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
     font-size: 0.875rem;
   }
 
   .prose pre {
-    background-color: #1f2937;
-    color: #f9fafb;
+    background-color: var(--color-background-secondary);
+    color: var(--color-foreground-primary);
     padding: 1rem;
     border-radius: 0.5rem;
     overflow-x: auto;

@@ -1,0 +1,63 @@
+---
+/**
+ * 编辑内容页面（SSR，便于登录态与中间件保护）
+ */
+export const prerender = false;
+
+import ContentEditor from '../../../../components/admin/ContentEditor.astro';
+import AdminToolbar from '../../../../components/admin/AdminToolbar.astro';
+import Layout from '../../../../layouts/Layout.astro';
+import { contentManager } from '../../../../utils/contentManager';
+
+const paramId = Astro.params.id;
+const id = Array.isArray(paramId) ? paramId.join('/') : paramId;
+if (!id) {
+  return Astro.redirect('/404');
+}
+
+const content = await contentManager.getContentById(id);
+if (!content) {
+  return Astro.redirect('/404');
+}
+
+// 页面元数据
+const title = `编辑: ${content.title} - Pennfly Private Academy`;
+const description = `编辑内容: ${content.title}`;
+
+// 准备编辑器初始数据
+const initialContent = {
+  id: content.id,
+  collection: content.collection,
+  slug: content.slug,
+  title: content.title,
+  description: content.description || '',
+  draft: content.draft,
+  featured: content.featured,
+  tags: content.tags,
+  author: content.author,
+  content: content.content,
+};
+---
+
+<Layout title={title} description={description} hideRightSidebar>
+  <main class="edit-content-page">
+    <div class="mx-auto max-w-6xl px-4">
+      <AdminToolbar />
+    </div>
+    <ContentEditor mode="edit" initialContent={initialContent} />
+  </main>
+</Layout>
+
+<style>
+  .edit-content-page {
+    min-height: 100vh;
+    background: var(--color-background-primary);
+    padding: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .edit-content-page {
+      padding: 0.5rem;
+    }
+  }
+</style>

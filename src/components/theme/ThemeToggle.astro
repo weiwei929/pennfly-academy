@@ -1,0 +1,135 @@
+---
+// 主题切换组件（支持侧栏 icon 尺寸，与搜索按钮对齐）
+export interface Props {
+  class?: string;
+  variant?: 'dark' | 'light';
+  /** icon：36×36，与侧栏搜索按钮一致 */
+  size?: 'default' | 'icon';
+}
+
+const { class: className = '', variant = 'dark', size = 'default' } = Astro.props;
+const isLight = variant === 'light';
+const isIcon = size === 'icon';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class:list={[
+    'group relative inline-flex items-center justify-center border transition-all duration-200',
+    isIcon
+      ? 'h-9 w-9 !min-h-9 max-h-9 shrink-0 rounded-md border border-zinc-300 bg-white p-0 shadow-sm text-zinc-600 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800'
+      : 'rounded-lg p-2.5',
+    !isIcon && isLight
+      ? 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+      : '',
+    !isIcon && !isLight
+      ? 'border-white/20 bg-white/10 text-white backdrop-blur-sm hover:border-white/30 hover:bg-white/20'
+      : '',
+    className,
+  ]}
+  aria-label="切换主题"
+  title="切换主题"
+>
+  <svg
+    data-theme-icon="sun"
+    class:list={[
+      'transition-all duration-200',
+      isIcon ? 'h-4 w-4' : 'h-5 w-5',
+    ]}
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+    ></path>
+  </svg>
+
+  <svg
+    data-theme-icon="moon"
+    class:list={[
+      'absolute transition-all duration-200 opacity-0',
+      isIcon ? 'h-4 w-4' : 'h-5 w-5',
+    ]}
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  function syncAllToggleIcons(theme) {
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      const sun = btn.querySelector('[data-theme-icon="sun"]');
+      const moon = btn.querySelector('[data-theme-icon="moon"]');
+      if (theme === 'dark') {
+        sun?.classList.add('opacity-0');
+        moon?.classList.remove('opacity-0');
+      } else {
+        sun?.classList.remove('opacity-0');
+        moon?.classList.add('opacity-0');
+      }
+    });
+  }
+
+  function setTheme(theme) {
+    const html = document.documentElement;
+    if (theme === 'dark') {
+      html.classList.add('dark');
+    } else {
+      html.classList.remove('dark');
+    }
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    syncAllToggleIcons(theme);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  function initThemeControls() {
+    if (window.__pennflyThemeControls) return;
+    window.__pennflyThemeControls = true;
+
+    const saved = localStorage.getItem('theme') || 'light';
+    setTheme(saved);
+
+    document.addEventListener('click', e => {
+      const el = e.target;
+      if (!el || typeof el.closest !== 'function') return;
+      const target = el.closest('[data-theme-toggle]');
+      if (!target) return;
+      e.preventDefault();
+      toggleTheme();
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ev => {
+      if (!localStorage.getItem('theme')) {
+        setTheme(ev.matches ? 'dark' : 'light');
+      }
+    });
+  }
+
+  function boot() {
+    initThemeControls();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+</script>

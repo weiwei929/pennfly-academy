@@ -1,22 +1,31 @@
 ---
 title:
-  zh: '数字时代的伦理思考'
-  en: 'Ethical Reflections in the Digital Age'
+  zh: 数字时代的伦理思考
+  en: Ethical Reflections in the Digital Age
 description:
-  zh: '探讨数字技术发展对传统伦理学的挑战，以及如何在新时代构建适应性的道德框架'
-  en:
-    'Exploring the challenges digital technology poses to traditional ethics and
-    how to build adaptive moral frameworks in the new era'
-publishDate: 2025-01-12
-updateDate: 2025-01-12
+  zh: 探讨数字技术发展对传统伦理学的挑战，以及如何在新时代构建适应性的道德框架
+  en: >-
+    Exploring the challenges digital technology poses to traditional ethics and
+    how to build adaptive moral frameworks in the new era
+publishDate: 2025-01-12T00:00:00.000Z
+updateDate: 2025-01-12T00:00:00.000Z
 draft: false
 featured: true
-tags: ['数字伦理', '技术哲学', '道德哲学', '人工智能伦理']
-author: 'Pennfly'
+tags:
+  - 数字伦理
+  - 技术哲学
+  - 哲学思辨
+  - 技术伦理
+  - 产品介绍
+author: Pennfly
 readingTime: 8
-philosophyBranch: 'ethics'
-thinkers: ['康德', '亚里士多德', '约翰·罗尔斯', '汉斯·约纳斯']
-summary: '在数字技术快速发展的今天，传统的伦理学框架面临着前所未有的挑战。本文探讨了数字时代的伦理问题，并尝试构建适应新时代的道德思考框架。'
+philosophyBranch: ethics
+thinkers:
+  - 康德
+  - 亚里士多德
+  - 约翰·罗尔斯
+  - 汉斯·约纳斯
+summary: 在数字技术快速发展的今天，传统的伦理学框架面临着前所未有的挑战。本文探讨了数字时代的伦理问题，并尝试构建适应新时代的道德思考框架。
 ---
 
 # 数字时代的伦理思考

@@ -1,0 +1,83 @@
+---
+// 资源预加载组件
+export interface Props {
+  criticalResources?: string[];
+  preloadFonts?: string[];
+  prefetchPages?: string[];
+}
+
+const { criticalResources = [], preloadFonts = [], prefetchPages = [] } = Astro.props;
+
+// 默认的关键资源
+const defaultCriticalResources = ['/favicon.svg', '/ppa-logo.PNG'];
+
+// 默认的字体预加载
+const defaultFonts = [
+  // 如果有自定义字体，在这里添加
+];
+
+// 默认的页面预取
+const defaultPrefetchPages = ['/news', '/research', '/about'];
+
+const allCriticalResources = [...defaultCriticalResources, ...criticalResources];
+const allFonts = [...defaultFonts, ...preloadFonts];
+const allPrefetchPages = [...defaultPrefetchPages, ...prefetchPages];
+---
+
+<!-- 关键资源预加载 -->{
+  allCriticalResources.map(resource => <link rel="preload" href={resource} as="image" />)
+}
+
+<!-- 字体预加载 -->
+{allFonts.map(font => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+
+<!-- 页面预取 -->
+{allPrefetchPages.map(page => <link rel="prefetch" href={page} />)}
+
+<!-- DNS预解析 -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com" />
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
+
+<!-- 预连接到重要的第三方域名 -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<script is:inline>
+  // 智能预加载脚本
+  (function () {
+    // 检测网络连接质量
+    const connection =
+      navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isSlowConnection =
+      connection && (connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g');
+
+    // 如果是慢速连接，减少预加载
+    if (isSlowConnection) {
+      // 移除非关键的预取链接
+      document.querySelectorAll('link[rel="prefetch"]').forEach(link => {
+        if (!link.href.includes('/news') && !link.href.includes('/research')) {
+          link.remove();
+        }
+      });
+    }
+
+    // 交互式预加载
+    let mouseoverTimer;
+    document.addEventListener('mouseover', function (e) {
+      const link = e.target.closest('a[href^="/"]');
+      if (link && !link.dataset.prefetched) {
+        mouseoverTimer = setTimeout(() => {
+          const prefetchLink = document.createElement('link');
+          prefetchLink.rel = 'prefetch';
+          prefetchLink.href = link.href;
+          document.head.appendChild(prefetchLink);
+          link.dataset.prefetched = 'true';
+        }, 100);
+      }
+    });
+
+    document.addEventListener('mouseout', function () {
+      clearTimeout(mouseoverTimer);
+    });
+  })();
+</script>

@@ -5,8 +5,12 @@
  * 分析项目中的图片文件并提供优化建议
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 class ImageOptimizer {
   constructor() {

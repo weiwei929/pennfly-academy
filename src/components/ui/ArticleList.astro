@@ -1,0 +1,410 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import ArticleGrid from './ArticleGrid.astro';
+import ViewToggle from './ViewToggle.astro';
+
+interface Article {
+  slug: string;
+  body: string;
+  data: {
+    title: { zh: string; en?: string } | string;
+    description?: { zh: string; en?: string } | string;
+    publishDate: Date;
+    updateDate?: Date;
+    featured?: boolean;
+    tags?: string[];
+    readingTime?: number;
+    [key: string]: unknown; // For collection-specific fields
+  };
+}
+
+export interface Props {
+  articles: Article[];
+  collection: string;
+  title?: string;
+  showSearch?: boolean;
+  showSort?: boolean;
+  showFilters?: boolean;
+  showViewToggle?: boolean;
+  variant?: 'default' | 'compact' | 'grid';
+  emptyMessage?: string;
+  emptyIcon?: string;
+}
+
+const { 
+  articles, 
+  collection,
+  title = '文章列表',
+  showSearch = true,
+  showSort = true, 
+  showFilters = true,
+  showViewToggle = true,
+  variant = 'default',
+  emptyMessage = '暂无文章',
+  emptyIcon = '📝'
+} = Astro.props;
+
+// 获取所有标签用于筛选
+const allTags = [...new Set(articles.flatMap(article => article.data.tags || []))];
+
+// 获取特定字段的选项
+const getFieldOptions = () => {
+  if (collection === 'ai') {
+    return [
+      { value: 'ml', label: '机器学习' },
+      { value: 'nlp', label: '自然语言处理' },
+      { value: 'cv', label: '计算机视觉' },
+      { value: 'ethics', label: 'AI伦理' },
+      { value: 'agi', label: '通用AI' },
+      { value: 'robotics', label: '机器人学' }
+    ];
+  }
+  
+  if (collection === 'economics') {
+    return [
+      { value: 'macro', label: '宏观经济' },
+      { value: 'micro', label: '微观经济' },
+      { value: 'digital', label: '数字经济' },
+      { value: 'behavioral', label: '行为经济学' },
+      { value: 'development', label: '发展经济学' }
+    ];
+  }
+  
+  return [];
+};
+
+const fieldOptions = getFieldOptions();
+---
+
+<div class="article-list-container">
+  <!-- 列表头部 -->
+  <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="mb-2 font-serif text-2xl font-bold text-theme-fg-primary">{title}</h2>
+      <p class="text-sm text-theme-fg-secondary">
+        共 <span class="font-medium tabular-nums text-theme-fg-primary">{articles.length}</span> 篇文章
+      </p>
+    </div>
+    
+    <div class="mt-4 flex items-center space-x-4 sm:mt-0">
+      {showViewToggle && (
+        <ViewToggle currentView="list" />
+      )}
+      
+      {showSort && (
+        <select 
+          id="sort-select" 
+          class="rounded-md border border-theme-border-default bg-theme-bg-elevated px-3 py-2 text-sm text-theme-fg-primary focus:outline-none focus:ring-2 focus:ring-zinc-400/40 dark:focus:ring-zinc-500/50"
+        >
+          <option value="date-desc">最新发布</option>
+          <option value="date-asc">最早发布</option>
+          <option value="title-asc">标题 A-Z</option>
+          <option value="title-desc">标题 Z-A</option>
+          {articles.some(a => a.data.featured) && (
+            <option value="featured">精选优先</option>
+          )}
+        </select>
+      )}
+    </div>
+  </div>
+
+  <!-- 搜索和筛选 -->
+  {(showSearch || showFilters) && (
+    <div class="mb-6 rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 shadow-theme-sm">
+      <div class="flex flex-col gap-4 lg:flex-row">
+        <!-- 搜索框 -->
+        {showSearch && (
+          <div class="flex-1">
+            <div class="relative">
+              <input
+                type="text"
+                id="article-search"
+                placeholder="搜索文章标题、描述或标签..."
+                class="w-full rounded-md border border-theme-border-default bg-theme-bg-primary py-2 pr-4 pl-10 text-sm text-theme-fg-primary placeholder:text-theme-fg-tertiary focus:outline-none focus:ring-2 focus:ring-zinc-400/40 dark:focus:ring-zinc-500/50"
+              />
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                <svg class="h-5 w-5 text-theme-fg-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <!-- 筛选器 -->
+        {showFilters && (
+          <div class="flex flex-wrap gap-3">
+            <!-- 特色文章筛选 -->
+            {articles.some(a => a.data.featured) && (
+              <select id="featured-filter" class="rounded-md border border-theme-border-default bg-theme-bg-elevated px-3 py-2 text-sm text-theme-fg-primary focus:outline-none focus:ring-2 focus:ring-zinc-400/40 dark:focus:ring-zinc-500/50">
+                <option value="all">全部文章</option>
+                <option value="featured">仅精选</option>
+                <option value="regular">非精选</option>
+              </select>
+            )}
+
+            <!-- 领域筛选 -->
+            {fieldOptions.length > 0 && (
+              <select id="field-filter" class="rounded-md border border-theme-border-default bg-theme-bg-elevated px-3 py-2 text-sm text-theme-fg-primary focus:outline-none focus:ring-2 focus:ring-zinc-400/40 dark:focus:ring-zinc-500/50">
+                <option value="all">全部领域</option>
+                {fieldOptions.map(option => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            )}
+
+            <!-- 标签筛选 -->
+            {allTags.length > 0 && (
+              <select id="tag-filter" class="rounded-md border border-theme-border-default bg-theme-bg-elevated px-3 py-2 text-sm text-theme-fg-primary focus:outline-none focus:ring-2 focus:ring-zinc-400/40 dark:focus:ring-zinc-500/50">
+                <option value="all">全部标签</option>
+                {allTags.slice(0, 10).map(tag => (
+                  <option value={tag}>{tag}</option>
+                ))}
+              </select>
+            )}
+
+            <!-- 清除筛选 -->
+            <button 
+              id="clear-filters"
+              type="button"
+              class="rounded-md border border-theme-border-default px-3 py-2 text-sm text-theme-fg-secondary transition-colors hover:border-theme-border-strong hover:bg-theme-bg-secondary hover:text-theme-fg-primary"
+            >
+              清除筛选
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )}
+
+  <!-- 文章列表 -->
+  <div id="articles-container">
+    {articles.length > 0 ? (
+      <>
+        <!-- 列表视图 -->
+        <div id="list-view" class="space-y-6">
+          {articles.map((article) => (
+            <ArticleCard 
+              article={article}
+              collection={collection}
+              variant="default"
+            />
+          ))}
+        </div>
+        
+        <!-- 网格视图 -->
+        <div id="grid-view" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" style="display: none;">
+          {articles.map((article) => (
+            <ArticleCard 
+              article={article}
+              collection={collection}
+              variant="compact"
+            />
+          ))}
+        </div>
+      </>
+      
+    ) : (
+      <div class="py-12 text-center">
+        <div class="mb-4 text-6xl">{emptyIcon}</div>
+        <h3 class="mb-2 text-xl font-semibold text-theme-fg-primary">{emptyMessage}</h3>
+        <p class="mb-6 text-theme-fg-secondary">
+          暂时没有找到相关文章，请稍后再来查看
+        </p>
+        <a
+          href="/admin"
+          class="inline-block bg-theme-brand-primary px-6 py-2 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-inverse transition-opacity hover:opacity-90"
+        >
+          发布文章
+        </a>
+      </div>
+    )}
+  </div>
+
+  <!-- 加载更多 (预留) -->
+  <div id="load-more-container" class="text-center mt-8" style="display: none;">
+    <button 
+      id="load-more-btn"
+      type="button"
+      class="rounded-md border border-theme-border-default bg-theme-bg-secondary px-6 py-2 text-sm font-medium text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+    >
+      加载更多文章
+    </button>
+  </div>
+</div>
+
+<script>
+  // 获取DOM元素
+  const searchInput = document.getElementById('article-search') as HTMLInputElement;
+  const sortSelect = document.getElementById('sort-select') as HTMLSelectElement;
+  const featuredFilter = document.getElementById('featured-filter') as HTMLSelectElement;
+  const fieldFilter = document.getElementById('field-filter') as HTMLSelectElement;
+  const tagFilter = document.getElementById('tag-filter') as HTMLSelectElement;
+  const clearFiltersBtn = document.getElementById('clear-filters') as HTMLButtonElement;
+  const articlesContainer = document.getElementById('articles-container') as HTMLElement;
+  const listView = document.getElementById('list-view') as HTMLElement;
+  const gridView = document.getElementById('grid-view') as HTMLElement;
+  
+  // 获取所有文章卡片
+  let allArticles = Array.from(document.querySelectorAll('.article-card')) as HTMLElement[];
+  
+  // 视图切换功能
+  function switchView(view: 'list' | 'grid') {
+    if (listView && gridView) {
+      if (view === 'list') {
+        listView.style.display = 'block';
+        gridView.style.display = 'none';
+      } else {
+        listView.style.display = 'none';
+        gridView.style.display = 'grid';
+      }
+    }
+  }
+  
+  // 监听视图切换事件
+  window.addEventListener('viewChange', (event: any) => {
+    switchView(event.detail.view);
+  });
+  
+  // 筛选和排序函数
+  function filterAndSortArticles() {
+    const searchQuery = searchInput?.value.toLowerCase() || '';
+    const sortValue = sortSelect?.value || 'date-desc';
+    const featuredValue = featuredFilter?.value || 'all';
+    const _fieldValue = fieldFilter?.value || 'all';
+    const tagValue = tagFilter?.value || 'all';
+    
+    // 筛选文章
+    const filteredArticles = allArticles.filter(card => {
+    // 搜索筛选
+    if (searchQuery) {
+      const title = card.querySelector('h3')?.textContent?.toLowerCase() || '';
+      const description = card.querySelector('p')?.textContent?.toLowerCase() || '';
+      const tags = card.dataset.tags?.toLowerCase() || '';
+      
+      if (!title.includes(searchQuery) && !description.includes(searchQuery) && !tags.includes(searchQuery)) {
+        return false;
+      }
+    }
+    
+    // 精选筛选
+    if (featuredValue !== 'all') {
+      const isFeatured = card.getAttribute('data-featured') === 'true';
+      if (featuredValue === 'featured' && !isFeatured) return false;
+      if (featuredValue === 'regular' && isFeatured) return false;
+    }
+    
+    // 标签筛选
+    if (tagValue !== 'all') {
+      const cardTags = card.dataset.tags || '';
+      if (!cardTags.includes(tagValue)) return false;
+    }
+    
+    return true;
+  });
+    
+    // 排序文章
+    filteredArticles.sort((a, b) => {
+      const getTitle = (card: HTMLElement) => card.querySelector('h3')?.textContent || '';
+      const getDate = (card: HTMLElement) => {
+        const dateText = card.querySelector('[class*="📅"]')?.textContent || '';
+        return new Date(dateText.replace('📅 ', ''));
+      };
+      
+      switch (sortValue) {
+        case 'date-asc':
+          return getDate(a).getTime() - getDate(b).getTime();
+        case 'date-desc':
+          return getDate(b).getTime() - getDate(a).getTime();
+        case 'title-asc':
+          return getTitle(a).localeCompare(getTitle(b));
+        case 'title-desc':
+          return getTitle(b).localeCompare(getTitle(a));
+        case 'featured': {
+          const aFeatured = a.getAttribute('data-featured') === 'true';
+          const bFeatured = b.getAttribute('data-featured') === 'true';
+          if (aFeatured && !bFeatured) return -1;
+          if (!aFeatured && bFeatured) return 1;
+          return getDate(b).getTime() - getDate(a).getTime();
+        }
+        default:
+          return 0;
+      }
+    });
+    
+    // 更新显示
+    const container = articlesContainer.querySelector('div');
+    if (container) {
+      // 隐藏所有文章
+      allArticles.forEach(card => card.style.display = 'none');
+      
+      // 显示筛选后的文章
+      filteredArticles.forEach(card => card.style.display = 'block');
+      
+      // 如果没有结果，显示空状态
+      if (filteredArticles.length === 0) {
+        if (!container.querySelector('.no-results')) {
+          const noResults = document.createElement('div');
+          noResults.className = 'no-results text-center py-12';
+          noResults.innerHTML = `
+            <div class="text-6xl mb-4">🔍</div>
+            <h3 class="text-xl font-semibold text-theme-fg-primary mb-2">未找到匹配的文章</h3>
+            <p class="text-theme-fg-secondary">请尝试调整搜索条件或筛选器</p>
+          `;
+          container.appendChild(noResults);
+        }
+      } else {
+        // 移除空状态
+        const noResults = container.querySelector('.no-results');
+        if (noResults) {
+          noResults.remove();
+        }
+      }
+    }
+  }
+  
+  // 清除所有筛选
+  function clearAllFilters() {
+    if (searchInput) searchInput.value = '';
+    if (sortSelect) sortSelect.value = 'date-desc';
+    if (featuredFilter) featuredFilter.value = 'all';
+    if (fieldFilter) fieldFilter.value = 'all';
+    if (tagFilter) tagFilter.value = 'all';
+    
+    filterAndSortArticles();
+  }
+  
+  // 绑定事件监听器
+  searchInput?.addEventListener('input', filterAndSortArticles);
+  sortSelect?.addEventListener('change', filterAndSortArticles);
+  featuredFilter?.addEventListener('change', filterAndSortArticles);
+  fieldFilter?.addEventListener('change', filterAndSortArticles);
+  tagFilter?.addEventListener('change', filterAndSortArticles);
+  clearFiltersBtn?.addEventListener('click', clearAllFilters);
+  
+  // 初始化
+  document.addEventListener('DOMContentLoaded', () => {
+    allArticles = Array.from(document.querySelectorAll('.article-card')) as HTMLElement[];
+  });
+</script>
+
+<style>
+  .article-list-container {
+    max-width: 100%;
+  }
+  
+  /* 响应式调整 */
+  @media (max-width: 640px) {
+    .article-list-container .flex.flex-col.lg\\:flex-row {
+      flex-direction: column;
+    }
+    
+    .article-list-container .flex.flex-wrap.gap-3 {
+      flex-direction: column;
+    }
+    
+    .article-list-container select {
+      width: 100%;
+    }
+  }
+</style>

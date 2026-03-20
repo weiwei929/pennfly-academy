@@ -6,6 +6,11 @@
 import type { MiddlewareHandler } from 'astro';
 import { sequence } from 'astro:middleware';
 import { applySecurityHeaders, validateRequestSecurity } from './middleware/security.js';
+import {
+  ADMIN_SESSION_COOKIE,
+  isAdminAuthExemptPath,
+  verifyAdminSessionValue,
+} from './utils/adminAuth.js';
 
 /**
  * Security middleware handler
@@ -60,9 +65,44 @@ const loggingMiddleware: MiddlewareHandler = async (context, next) => {
   return next();
 };
 
+/** 保护 /admin（除登录页）；API 登录/登出放行 */
+const adminAuthMiddleware: MiddlewareHandler = async (context, next) => {
+  const url = new URL(context.request.url);
+  const pathname = url.pathname;
+
+  if (isAdminAuthExemptPath(pathname)) {
+    return next();
+  }
+
+  if (pathname === '/admin/login') {
+    const token = context.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+    if (verifyAdminSessionValue(token)) {
+      let nextPath = url.searchParams.get('next') || '/admin';
+      if (!nextPath.startsWith('/') || nextPath.startsWith('//')) {
+        nextPath = '/admin';
+      }
+      return context.redirect(nextPath);
+    }
+    return next();
+  }
+
+  const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin/');
+  if (!isAdminPage) {
+    return next();
+  }
+
+  const token = context.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  if (!verifyAdminSessionValue(token)) {
+    const dest = encodeURIComponent(pathname + url.search);
+    return context.redirect(`/admin/login?next=${dest}`);
+  }
+
+  return next();
+};
+
 // Export the middleware sequence
 export const onRequest = sequence(
   securityMiddleware,
-  loggingMiddleware
-  // Add other middleware here as needed
+  loggingMiddleware,
+  adminAuthMiddleware
 );

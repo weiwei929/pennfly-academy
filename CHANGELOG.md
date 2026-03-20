@@ -5,6 +5,42 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.0] - 2025-03-19
+
+### ✨ 体验与后台（里程碑）
+
+- **标签展示**：首页等处的 `TagCloud` 仅展示热门 **20** 个，其余通过 **「浏览更多」** 进入 `/tags`；标签总览页使用 **全量标签云**（`showAllTags`），热门榜单与首页策略对齐为 **前 20**。
+- **标签路由**：`tags/[tag].astro` 的 `getStaticPaths` 与 `buildTagMap()` 全量键一致，避免云中有链、静态页缺失导致的 404。
+- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 HttpOnly Cookie（`pa_admin_session`）；`/admin/login` + `POST /api/admin/login` / `POST /api/admin/logout`；凭据与 `ADMIN_SESSION_SECRET` 见 `.env.example`（`src/utils/adminAuth.ts`）。
+- **侧栏**：「后台管理」入口指向 `/admin`；各后台页含 **退出登录** 工具条（`AdminToolbar.astro`）。
+- **编辑页**：`admin/content/edit/[...id].astro` 改为 SSR（`prerender = false`）+ `getContentById`，与登录态一致。
+- **API 安全**：`validateOrigin` 支持 **同源** 表单 POST，开发环境允许 **localhost / 127.0.0.1 / ::1** 与 `DEV_PORT`，减轻「Invalid request origin」误杀。
+
+### 📄 文档
+
+- 新增/维护 **`docs/ui-conventions.md`**、**`docs/ui-regression-checklist.md`**（主题、后台、标签、搜索等回归要点）。
+- 新增 **`docs/README.md`** 作为文档索引。
+- **README**：版本与快速链接与当前功能对齐。
+
+### 🧹 项目清理
+
+- **文档精简**: 移除冗余和过时文档
+  - 根目录：`CONFIG_OPTIMIZATION_GUIDE`、`Development_Progress`、`Development_Specification`、`PennflyPrivateAcademy_Plan`、`SIMPLE_*` 系列
+  - mad-magnitude：`TASK_*_COMPLETION_REPORT`、`OPTIMIZATION_REPORT`、`SEO_OPTIMIZATION_REPORT`、`SYSTEM_STATUS`、`PROJECT_STATUS`
+- **配置清理**: 移除未使用的 `build.config.js`（构建配置已内置于 `astro.config.mjs`）
+- **临时文件**: 移除 `academic.css.backup`、`coverage/` 测试覆盖率输出
+- **脚本文档**: 更新 `scripts/README.md`，移除对已删除配置的引用
+- **Kiro 遗留**: 移除 `.kiro/` 目录（Kiro AI 配置，已不再使用）
+
+### 🔧 技术修复（来自 1.0.x 维护）
+
+- 修复 TypeScript 语法错误（sitemap、contentValidation、content 等）
+- 完善 contentManager、tagManager 兼容层与 API
+- 修复 Astro 组件中的字符串/正则换行问题
+- 新增缺失的 `EnhancedNavigation` 组件
+
+---
+
 ## [1.0.0] - 2025-01-13
 
 ### 🎉 首个稳定版本发布
@@ -113,8 +149,7 @@ mad-magnitude/
 │   ├── utils/          # 工具函数 (10+ 工具模块)
 │   └── types/          # 类型定义
 ├── public/             # 静态资源
-├── scripts/            # 构建脚本
-└── .kiro/             # AI 开发配置
+└── scripts/            # 构建脚本
 ```
 
 ### 🚀 部署就绪

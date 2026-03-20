@@ -1,0 +1,304 @@
+---
+import SearchBox from '../SearchBox.astro';
+import ThemeToggle from '../theme/ThemeToggle.astro';
+
+// 简化的导航配置
+const navigationItems = [
+  { label: '首页', href: '/', icon: '🏠' },
+  { label: '动态资讯', href: '/news', icon: '📰' },
+  { label: '研究日志', href: '/logs', icon: '📔' },
+  {
+    label: '研究所',
+    icon: '🏛️',
+    children: [
+      { label: '经济研究所', href: '/economics', icon: '💰' },
+      { label: '哲学研究所', href: '/philosophy', icon: '🤔' },
+      { label: '互联网研究所', href: '/internet', icon: '🌐' },
+      { label: 'AI研究所', href: '/ai', icon: '🤖' },
+      { label: '未来研究所', href: '/future', icon: '🔮' },
+    ],
+  },
+  { label: '产品发布', href: '/products', icon: '🚀' },
+  { label: '关于', href: '/about', icon: '👤' },
+];
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="ppa-header sticky top-0 z-50 border-b border-white/10 shadow-sm">
+  <div class="container mx-auto px-4">
+    <div class="flex h-12 items-center gap-4">
+      <!-- Logo区域 - 严格控制尺寸，与顶栏协调 -->
+      <div class="flex shrink-0 items-center">
+        <a href="/" class="flex items-center gap-2 transition-all duration-200 hover:opacity-90">
+          <img
+            src="/ppa-logo.PNG?v=1"
+            alt="Pennfly Private Academy"
+            class="h-5 max-h-5 w-auto shrink-0 object-contain"
+            width="20"
+            height="20"
+            loading="eager"
+          />
+          <div class="hidden md:block">
+            <div class="text-sm leading-tight font-bold text-white">Pennfly Private Academy</div>
+            <div class="-mt-0.5 text-[10px] text-blue-100/90">私人研究院</div>
+          </div>
+          <div class="block md:hidden">
+            <div class="text-xs font-bold text-white">PPA</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 桌面端导航 - 紧凑横向布局 -->
+      <nav class="hidden flex-1 items-center justify-center gap-1 lg:flex">
+        {
+          navigationItems.map(item => (
+            <div class="group relative">
+              {item.children ? (
+                <div>
+                  <button class="flex items-center rounded-md border border-white/20 bg-white/10 px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-white backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:bg-white/20">
+                    <span class="mr-1 text-sm">{item.icon}</span>
+                    <span class="text-sm">{item.label}</span>
+                    <svg
+                      class="ml-2 h-4 w-4 transition-transform duration-200 group-hover:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  <div class="invisible absolute top-full left-1/2 mt-2 w-56 -translate-x-1/2 transform rounded-xl border border-slate-200 bg-white opacity-0 shadow-xl transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                    <div class="p-3">
+                      {item.children.map(child => (
+                        <a
+                          href={child.href}
+                          class={`flex items-center space-x-2 rounded-lg p-2.5 transition-all duration-200 ${
+                            isActive(child.href)
+                              ? 'bg-slate-100 text-[#2c5282]'
+                              : 'text-slate-700 hover:bg-slate-50 hover:text-[#2c5282]'
+                          }`}
+                        >
+                          <span class="text-base">{child.icon}</span>
+                          <span class="font-medium">{child.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <a
+                  href={item.href}
+                  class={`flex items-center rounded-md border px-2.5 py-1.5 text-sm font-medium whitespace-nowrap backdrop-blur-sm transition-all duration-200 ${
+                    isActive(item.href)
+                      ? 'border-amber-300/40 bg-amber-400/20 text-white'
+                      : 'border-white/20 bg-white/10 text-white hover:border-white/30 hover:bg-white/20'
+                  }`}
+                >
+                  <span class="mr-1 text-sm">{item.icon}</span>
+                  <span class="text-sm">{item.label}</span>
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </nav>
+
+      <!-- 右侧工具栏 -->
+      <div class="ml-auto flex items-center space-x-4">
+        <div class="hidden md:block">
+          <SearchBox />
+        </div>
+
+        <!-- 主题切换按钮 -->
+        <ThemeToggle />
+
+        <!-- 移动端菜单按钮 -->
+        <button
+          class="rounded-lg border border-white/20 bg-white/10 p-2.5 text-white backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:bg-white/20 hover:shadow-md lg:hidden"
+          id="mobile-menu-button"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端搜索 -->
+    <div id="mobile-search" class="hidden border-t border-white/20 bg-[#1e3a5f] p-4 md:hidden">
+      <SearchBox />
+    </div>
+  </div>
+
+  <!-- 移动端菜单 -->
+  <div id="mobile-menu" class="hidden border-t border-white/20 bg-[#1e3a5f] lg:hidden">
+    <div class="container mx-auto px-4 py-6">
+      <nav class="space-y-3">
+        {
+          navigationItems.map(item => (
+            <div>
+              {item.children ? (
+                <div>
+                  <button class="mobile-dropdown-btn flex w-full items-center justify-between rounded-lg border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/20 active:scale-95">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-base">{item.icon}</span>
+                      <span class="font-medium">{item.label}</span>
+                    </div>
+                    <svg
+                      class="mobile-dropdown-icon h-5 w-5 transition-transform duration-200"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  <div class="mobile-dropdown-content mt-2 ml-4 hidden space-y-1 overflow-hidden">
+                    {item.children.map(child => (
+                      <a
+                        href={child.href}
+                        class={`flex items-center space-x-2 rounded-lg p-2.5 transition-all duration-200 active:scale-95 ${
+                          isActive(child.href)
+                            ? 'bg-white/20 text-white'
+                            : 'text-white/90 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <span class="text-base">{child.icon}</span>
+                        <span class="font-medium">{child.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <a
+                  href={item.href}
+                  class={`flex items-center space-x-2 rounded-lg border border-white/20 bg-white/10 p-3 backdrop-blur-sm transition-all duration-200 hover:bg-white/20 active:scale-95 ${
+                    isActive(item.href) ? 'bg-white/25 text-white' : 'text-white hover:text-white'
+                  }`}
+                >
+                  <span class="text-base">{item.icon}</span>
+                  <span class="font-medium">{item.label}</span>
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* 顶栏始终使用学术深蓝，不受主题切换影响 */
+  .ppa-header {
+    background: #2c5282 !important;
+  }
+
+  /* Logo 严格限制尺寸，防止大图撑高顶栏 */
+  .ppa-header img[alt='Pennfly Private Academy'] {
+    max-height: 20px !important;
+    height: 20px !important;
+    width: auto !important;
+  }
+
+  /* 移动端菜单动画优化 */
+  #mobile-menu {
+    transition: all 0.3s ease-in-out;
+  }
+
+  #mobile-search {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .mobile-dropdown-content {
+    transition: all 0.2s ease-in-out;
+    transform-origin: top;
+  }
+
+  .mobile-dropdown-content.hidden {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  .mobile-dropdown-content:not(.hidden) {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  /* 触摸设备优化 */
+  @media (hover: none) and (pointer: coarse) {
+    .mobile-dropdown-btn:active,
+    .mobile-dropdown-content a:active {
+      transform: scale(0.98);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuBtn = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileSearch = document.getElementById('mobile-search');
+
+    // 移动端菜单切换
+    mobileMenuBtn?.addEventListener('click', () => {
+      const isHidden = mobileMenu?.classList.contains('hidden');
+
+      if (isHidden) {
+        mobileMenu?.classList.remove('hidden');
+        mobileSearch?.classList.remove('hidden');
+      } else {
+        mobileMenu?.classList.add('hidden');
+        mobileSearch?.classList.add('hidden');
+      }
+    });
+
+    // 移动端下拉菜单
+    document.querySelectorAll('.mobile-dropdown-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.mobile-dropdown-icon');
+        const isHidden = content?.classList.contains('hidden');
+
+        if (isHidden) {
+          content?.classList.remove('hidden');
+          icon?.classList.add('rotate-180');
+        } else {
+          content?.classList.add('hidden');
+          icon?.classList.remove('rotate-180');
+        }
+      });
+    });
+
+    // 点击外部关闭菜单
+    document.addEventListener('click', e => {
+      const target = e.target as HTMLElement;
+      if (!target?.closest('header')) {
+        mobileMenu?.classList.add('hidden');
+        mobileSearch?.classList.add('hidden');
+      }
+    });
+  });
+</script>

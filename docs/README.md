@@ -1,0 +1,24 @@
+# 项目文档索引（mad-magnitude）
+
+面向开发与验收的说明文档，与根目录 `README.md`、**`CHANGELOG.md`** 配合使用。
+
+| 文档 | 说明 |
+|------|------|
+| [**ui-conventions.md**](./ui-conventions.md) | Layout 三栏、主题色板、后台登录约定、已主题化页面清单 |
+| [**ui-regression-checklist.md**](./ui-regression-checklist.md) | 发版/大改后的手工回归清单（搜索、标签、后台列表脚本等） |
+| [color-scheme.md](./color-scheme.md) | 配色与方案（若存在） |
+| [content-management.md](./content-management.md) | 内容管理相关（若存在） |
+| [ui-frontend-optimization.md](./ui-frontend-optimization.md) | UI 优化规格（若存在） |
+
+## 相关根目录文档
+
+- **`README.md`** — 快速开始、结构概览、功能列表  
+- **`CHANGELOG.md`** — 版本与变更记录  
+- **`.env.example`** — 站点与 **后台登录**（`ADMIN_*`）等环境变量模板  
+- **`CONTENT_CREATION_GUIDE.md`** / **`TAG_STANDARDS.md`** — 内容与标签规范（若使用）
+
+## 后台与本地开发（摘要）
+
+- 访问 **`/admin`** → 未登录会跳转 **`/admin/login`**。  
+- 生产环境务必设置 **`ADMIN_PASSWORD`**、**`ADMIN_SESSION_SECRET`**，勿依赖代码内默认口令。  
+- 开发时请尽量固定使用 **`http://localhost:4321`** 或 **`http://127.0.0.1:4321`** 之一，避免 Cookie 跨主机不共享；API POST 的 Origin 校验已同时兼容常见本机地址。

@@ -1,0 +1,43 @@
+---
+import type { CardPadding, CardVariant } from '../../types/global';
+
+// 统一卡片组件
+export interface Props {
+  variant?: CardVariant;
+  padding?: CardPadding;
+  hover?: boolean;
+  class?: string;
+}
+
+const { variant = 'default', padding = 'md', hover = false, class: className = '' } = Astro.props;
+
+// 基础样式
+const baseStyles = 'rounded-xl transition-all duration-200';
+
+// 变体样式
+const variantStyles = {
+  default:
+    'bg-theme-bg-elevated/80 backdrop-blur-sm border border-theme-border-subtle shadow-theme-sm',
+  elevated: 'bg-theme-bg-elevated shadow-theme-md border border-theme-border-subtle',
+  outlined: 'bg-transparent border border-theme-border-strong',
+  glass:
+    'bg-white/10 dark:bg-black/10 backdrop-blur-md border border-white/20 dark:border-white/10',
+};
+
+// 内边距样式
+const paddingStyles = {
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
+};
+
+// 悬停效果
+const hoverStyles = hover ? 'hover:shadow-theme-lg hover:-translate-y-1 cursor-pointer' : '';
+
+const cardClasses = `${baseStyles} ${variantStyles[variant]} ${paddingStyles[padding]} ${hoverStyles} ${className}`;
+---
+
+<div class={cardClasses}>
+  <slot />
+</div>

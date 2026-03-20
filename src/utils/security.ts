@@ -250,7 +250,7 @@ class RateLimiter {
   
   constructor(
     private maxRequests: number = 100,
-    private windowMs: number = 15 * 60 * 1000 // 15 minutes
+    private windowMs: number = 15 * 60 * 1000, // 15 minutes
   ) {}
   
   isAllowed(identifier: string): boolean {
@@ -382,32 +382,69 @@ export function createSecurityMiddleware() {
     },
     
     /**
-     * Validate request origin
+     * Validate request origin（API POST 防 CSRF 粗筛）
+     * - 优先放行与 request.url 同源的 Origin / Referer（表单 POST 常见）
+     * - 开发环境额外允许 localhost / 127.0.0.1 / ::1 与 DEV_PORT（避免混用主机名导致登录失败）
      */
     validateOrigin: (request: Request): boolean => {
       const origin = request.headers.get('origin');
       const referer = request.headers.get('referer');
       const config = getEnvConfig();
-      
+
+      let requestOrigin = '';
+      try {
+        requestOrigin = new URL(request.url).origin;
+      } catch {
+        /* ignore */
+      }
+
+      if (requestOrigin) {
+        if (origin === requestOrigin) return true;
+        if (
+          referer &&
+          (referer.startsWith(`${requestOrigin}/`) || referer === requestOrigin)
+        ) {
+          return true;
+        }
+      }
+
       if (!origin && !referer) {
-        return false; // Require origin or referer
+        return false;
       }
-      
-      const allowedOrigins = [config.SITE_URL];
-      
-      if (config.NODE_ENV === 'development') {
-        allowedOrigins.push(`http://${config.DEV_HOST}:${config.DEV_PORT}`);
-        allowedOrigins.push('http://localhost:4321');
+
+      const allowedOrigins: string[] = [];
+      try {
+        allowedOrigins.push(new URL(config.SITE_URL).origin);
+      } catch {
+        allowedOrigins.push(config.SITE_URL.replace(/\/$/, ''));
       }
-      
-      if (origin) {
-        return allowedOrigins.some(allowed => origin.startsWith(allowed));
+
+      const isDev =
+        config.NODE_ENV === 'development' ||
+        (typeof import.meta !== 'undefined' && Boolean(import.meta.env?.DEV));
+
+      if (isDev) {
+        const p = config.DEV_PORT;
+        const h = config.DEV_HOST;
+        allowedOrigins.push(
+          `http://${h}:${p}`,
+          `http://localhost:${p}`,
+          `http://127.0.0.1:${p}`,
+          `http://[::1]:${p}`
+        );
       }
-      
-      if (referer) {
-        return allowedOrigins.some(allowed => referer.startsWith(allowed));
-      }
-      
+
+      const matches = (value: string) =>
+        allowedOrigins.some(allowed => {
+          try {
+            return value === new URL(allowed).origin || value.startsWith(allowed);
+          } catch {
+            return value.startsWith(allowed);
+          }
+        });
+
+      if (origin) return matches(origin);
+      if (referer) return matches(referer);
       return false;
     },
   };

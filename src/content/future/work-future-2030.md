@@ -1,25 +1,33 @@
 ---
 title:
-  zh: '专家洞见：未来AI的趋势与突破'
+  zh: 专家洞见：未来AI的趋势与突破
   en: 'Expert Insights: Future AI Trends and Breakthroughs'
 description:
-  zh: '2025世界人工智能大会主论坛精华：图灵奖得主辛顿等顶级专家深度探讨数字智能vs生物智能、AI安全治理与普惠发展'
-  en:
-    'Highlights from WAIC 2025: Turing Award winner Hinton and top experts
+  zh: 2025世界人工智能大会主论坛精华：图灵奖得主辛顿等顶级专家深度探讨数字智能vs生物智能、AI安全治理与普惠发展
+  en: >-
+    Highlights from WAIC 2025: Turing Award winner Hinton and top experts
     discuss digital vs biological intelligence, AI safety governance and
-    inclusive development'
-publishDate: 2025-01-12
-updateDate: 2025-01-12
+    inclusive development
+publishDate: 2025-01-12T00:00:00.000Z
+updateDate: 2025-01-12T00:00:00.000Z
 draft: false
 featured: true
 tags:
-  ['人工智能', 'AGI', 'AI安全', 'AI治理', '技术伦理', '未来预测', '专家观点']
-author: 'Pennfly'
+  - 人工智能
+  - AGI
+  - 安全
+  - 治理
+  - 技术伦理
+author: Pennfly
 readingTime: 8
-timeHorizon: 'medium'
-domains: ['人工智能', '科技政策', '国际合作', '技术伦理']
-confidence: 'high'
-summary: '汇聚图灵奖得主辛顿、姚期智院士等顶级专家观点，深度解析AI发展趋势、安全挑战与全球治理路径，探讨数字智能与生物智能的未来关系。'
+timeHorizon: medium
+domains:
+  - 人工智能
+  - 科技政策
+  - 国际合作
+  - 技术伦理
+confidence: high
+summary: 汇聚图灵奖得主辛顿、姚期智院士等顶级专家观点，深度解析AI发展趋势、安全挑战与全球治理路径，探讨数字智能与生物智能的未来关系。
 ---
 
 # 专家洞见：未来AI的趋势与突破

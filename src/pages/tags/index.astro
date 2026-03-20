@@ -1,0 +1,550 @@
+---
+/**
+ * 标签总览页面
+ * 展示所有标签的分类、统计和使用情况
+ */
+
+import { getCollection } from 'astro:content';
+import TagCategories from '../../components/tags/TagCategories.astro';
+import TagCloud from '../../components/tags/TagCloud.astro';
+import Layout from '../../layouts/Layout.astro';
+
+// 获取所有内容并统计标签
+const allContent = await Promise.all([
+  getCollection('news'),
+  getCollection('logs'),
+  getCollection('economics'),
+  getCollection('philosophy'),
+  getCollection('internet'),
+  getCollection('ai'),
+  getCollection('future'),
+  getCollection('products'),
+  getCollection('research'),
+  getCollection('reflections'),
+]);
+
+const tagStats: Record<string, { count: number; collections: Set<string> }> = {};
+let totalContent = 0;
+
+// 统计标签使用情况
+for (const collection of allContent) {
+  for (const entry of collection) {
+    totalContent++;
+    if (entry.data.tags) {
+      for (const tag of entry.data.tags) {
+        if (!tagStats[tag]) {
+          tagStats[tag] = { count: 0, collections: new Set() };
+        }
+        tagStats[tag].count++;
+        tagStats[tag].collections.add(entry.collection);
+      }
+    }
+  }
+}
+
+const totalTags = Object.keys(tagStats).length;
+const totalTagUsage = Object.values(tagStats).reduce((sum, stat) => sum + stat.count, 0);
+const avgTagsPerContent = totalTagUsage / totalContent;
+
+// 按使用频率排序
+const sortedTags = Object.entries(tagStats).sort(([, a], [, b]) => b.count - a.count);
+
+// 获取热门标签（与首页「热门 20」策略对齐，总览页可展示完整列表）
+const popularTags = sortedTags.slice(0, 20);
+
+// 页面元数据
+const pageTitle = '标签总览 - Pennfly Private Academy';
+const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含 ${totalTags} 个标签，覆盖人工智能、经济学、哲学等多个研究领域的 ${totalContent} 篇学术内容。`;
+---
+
+<Layout title={pageTitle} description={metaDescription} canonicalUrl={`${Astro.site}tags/`}>
+  <main class="tags-overview-page">
+    <!-- 页面头部 -->
+    <header class="page-header">
+      <div class="container">
+        <div class="header-content">
+          <nav class="breadcrumb">
+            <a href="/" class="breadcrumb-link">首页</a>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-current">标签</span>
+          </nav>
+
+          <div class="page-intro">
+            <h1 class="page-title">
+              <span class="title-icon">🏷️</span>
+              标签总览
+            </h1>
+            <p class="page-description">探索我们的知识体系，通过标签发现感兴趣的内容</p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-number">{totalTags}</div>
+                <div class="stat-label">个标签</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">{totalContent}</div>
+                <div class="stat-label">篇内容</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">{avgTagsPerContent.toFixed(1)}</div>
+                <div class="stat-label">平均标签数</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="content-sections">
+        <!-- 标签云 -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="title-icon">☁️</span>
+              标签云
+            </h2>
+            <p class="section-description">标签大小反映使用频率，颜色表示不同类别</p>
+          </div>
+          <div class="section-content">
+            <TagCloud showAllTags={true} showCount={true} />
+          </div>
+        </section>
+
+        <!-- 标签分类 -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="title-icon">📂</span>
+              标签分类
+            </h2>
+            <p class="section-description">按照标准分类体系组织的标签，便于快速定位</p>
+          </div>
+          <div class="section-content">
+            <TagCategories showEmpty={false} />
+          </div>
+        </section>
+
+        <!-- 热门标签 -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="title-icon">🔥</span>
+              热门标签
+            </h2>
+            <p class="section-description">使用频率最高的前 20 个标签，反映主要研究方向（完整列表见上方标签云）</p>
+          </div>
+          <div class="section-content">
+            <div class="popular-tags-grid">
+              {
+                popularTags.map(([tag, stats], index) => (
+                  <a
+                    href={`/tags/${encodeURIComponent(tag)}`}
+                    class="popular-tag-card"
+                    style={`--rank: ${index + 1}`}
+                  >
+                    <div class="tag-rank">#{index + 1}</div>
+                    <div class="tag-info">
+                      <h3 class="tag-name">{tag}</h3>
+                      <div class="tag-meta">
+                        <span class="tag-count">{stats.count} 篇内容</span>
+                        <span class="tag-collections">{stats.collections.size} 个分类</span>
+                      </div>
+                    </div>
+                    <div class="tag-arrow">→</div>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- 使用指南 -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="title-icon">📖</span>
+              标签使用指南
+            </h2>
+          </div>
+          <div class="section-content">
+            <div class="guide-grid">
+              <div class="guide-card">
+                <div class="guide-icon">🎯</div>
+                <h3 class="guide-title">如何选择标签</h3>
+                <ul class="guide-list">
+                  <li>选择与内容最相关的标签</li>
+                  <li>优先使用标准分类中的标签</li>
+                  <li>每篇内容建议使用3-5个标签</li>
+                  <li>避免使用过于宽泛的标签</li>
+                </ul>
+              </div>
+
+              <div class="guide-card">
+                <div class="guide-icon">🔍</div>
+                <h3 class="guide-title">如何浏览内容</h3>
+                <ul class="guide-list">
+                  <li>点击标签查看相关内容</li>
+                  <li>使用标签云快速发现热门话题</li>
+                  <li>通过分类浏览特定领域内容</li>
+                  <li>组合多个标签进行精确搜索</li>
+                </ul>
+              </div>
+
+              <div class="guide-card">
+                <div class="guide-icon">📊</div>
+                <h3 class="guide-title">标签统计说明</h3>
+                <ul class="guide-list">
+                  <li>数字表示使用该标签的内容数量</li>
+                  <li>标签大小反映使用频率</li>
+                  <li>颜色区分不同的主题类别</li>
+                  <li>定期更新以反映最新内容</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .tags-overview-page {
+    min-height: 100vh;
+    background: var(--color-background-primary);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .page-header {
+    background: var(--color-background-elevated);
+    color: var(--color-foreground-primary);
+    padding: 2rem 0 3rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .breadcrumb-link {
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--color-foreground-primary);
+  }
+
+  .breadcrumb-separator {
+    color: var(--color-foreground-tertiary);
+  }
+
+  .breadcrumb-current {
+    color: var(--color-foreground-primary);
+    font-weight: 500;
+  }
+
+  .page-intro {
+    text-align: center;
+  }
+
+  .page-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    color: var(--color-foreground-primary);
+  }
+
+  .title-icon {
+    font-size: 2rem;
+  }
+
+  .page-description {
+    font-size: 1.125rem;
+    color: var(--color-foreground-secondary);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 1rem;
+    background: var(--color-background-secondary);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-default);
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    color: var(--color-foreground-primary);
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-foreground-secondary);
+  }
+
+  .content-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .section {
+    background: var(--color-background-elevated);
+    border-radius: 1rem;
+    border: 1px solid var(--color-border-default);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    background: var(--color-background-secondary);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-foreground-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-description {
+    color: var(--color-foreground-secondary);
+    line-height: 1.6;
+  }
+
+  .section-content {
+    padding: 2rem;
+  }
+
+  .popular-tags-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .popular-tag-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-default);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .popular-tag-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--color-brand-primary);
+    opacity: calc(1 - (var(--rank) - 1) * 0.1);
+  }
+
+  .popular-tag-card:hover {
+    background: var(--color-background-tertiary);
+    border-color: var(--color-border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .tag-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-brand-primary);
+    color: var(--color-foreground-inverse);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  .tag-info {
+    flex: 1;
+  }
+
+  .tag-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-foreground-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .tag-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-foreground-secondary);
+  }
+
+  .tag-arrow {
+    font-size: 1.25rem;
+    color: var(--color-foreground-tertiary);
+    transition: transform 0.2s ease;
+  }
+
+  .popular-tag-card:hover .tag-arrow {
+    transform: translateX(4px);
+    color: var(--color-foreground-primary);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .guide-card {
+    padding: 1.5rem;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-default);
+    border-radius: 0.75rem;
+  }
+
+  .guide-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .guide-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-foreground-primary);
+    margin-bottom: 1rem;
+  }
+
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .guide-list li {
+    font-size: 0.875rem;
+    color: var(--color-foreground-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .guide-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--color-brand-accent);
+    font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+    .page-header {
+      padding: 1.5rem 0 2rem;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-card {
+      padding: 0.75rem;
+    }
+
+    .stat-number {
+      font-size: 1.5rem;
+    }
+
+    .section-header {
+      padding: 1.5rem 1rem 1rem;
+    }
+
+    .section-content {
+      padding: 1.5rem 1rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+    }
+
+    .popular-tags-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .popular-tag-card {
+      padding: 1rem;
+    }
+
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .container {
+      padding: 0 0.75rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .tag-meta {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+</style>

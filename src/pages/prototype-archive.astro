@@ -1,0 +1,174 @@
+---
+// 自动保存的 Stitch with Google UI 原型：The Archive (分类账簿档案馆)
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>The Archive Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style data-purpose="custom-fonts">
+    body {
+      background-color: #f2f2f2;
+      font-family: sans-serif;
+      color: #000;
+      margin: 0;
+    }
+    .font-serif-custom {
+      font-family: Georgia, serif;
+    }
+    .font-mono-custom {
+      font-family: 'Courier New', Courier, monospace;
+    }
+  </style>
+  <style data-purpose="brutalist-grid">
+    .brutalist-container {
+      border: 1px solid #000;
+      background-color: #f2f2f2;
+      max-width: 800px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .border-b-black {
+      border-bottom: 1px solid #000;
+    }
+    .border-r-black {
+      border-right: 1px solid #000;
+    }
+    .grid-row-standard {
+      display: grid;
+      grid-template-columns: 85px 1fr 100px 45px;
+      align-items: center;
+    }
+    .grid-row-image {
+      display: grid;
+      grid-template-columns: 85px 1fr 100px 45px;
+    }
+    .image-col {
+      grid-column: 1 / 3;
+      border-right: 1px solid #000;
+    }
+    .text-col {
+      grid-column: 3 / 5;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-8 bg-zinc-50">
+<!-- BEGIN: MainContainer -->
+<main class="brutalist-container flex flex-col w-full h-full relative bg-[#f2f2f2] shadow-2xl my-10">
+<!-- BEGIN: HeaderSection -->
+<header class="border-b-black pt-8 pb-6 px-4 text-center"><h1 class="font-serif-custom uppercase mb-2" style="font-weight: 900; letter-spacing: -1px; font-size: 3.5rem; margin: 0;">The Archive</h1>
+<p class="font-mono-custom text-sm sm:text-base uppercase" style="margin-top: 10px; letter-spacing: 1px;">1,204 Indexed Inquiries</p></header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: FilterSection -->
+<section class="border-t border-black border-b-black p-2 flex items-center overflow-x-auto whitespace-nowrap hide-scrollbar">
+<div class="flex gap-2 px-2"><button class="flex items-center gap-2 px-3 py-1 text-xs font-mono-custom uppercase tracking-wider" style="background-color: #d0d0d0; border: 1px solid #000; border-radius: 20px;">
+<span class="w-4 h-4 rounded-full border border-black bg-white inline-block"></span>
+          Epistemology
+        </button>
+<button class="flex items-center gap-2 px-3 py-1 bg-transparent text-xs font-mono-custom uppercase tracking-wider hover:bg-gray-200 transition-colors" style="border: 1px solid #000; border-radius: 20px;">
+<span class="w-4 h-4 rounded-full border border-black inline-block"></span>
+          Ethics
+        </button>
+<button class="flex items-center gap-2 px-3 py-1 bg-transparent text-xs font-mono-custom uppercase tracking-wider hover:bg-gray-200 transition-colors" style="border: 1px solid #000; border-radius: 20px;">
+<span class="w-4 h-4 rounded-full border border-black inline-block"></span>
+          AI Policy
+        </button></div>
+</section>
+<!-- END: FilterSection -->
+<!-- BEGIN: ArchiveList -->
+<section class="flex flex-col">
+<!-- Row 1 -->
+<article class="grid-row-standard border-b-black hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.24</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">The Ethics of Conscious Machines</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">Dr. A. Petrova</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+<!-- Row 2 -->
+<article class="grid-row-standard border-b-black bg-[#f2f2f2] hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.22</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">Free Will in Digital Systems</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">J. Lee</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+<!-- Row 3 -->
+<article class="grid-row-standard border-b-black hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.20</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">Utilitarianism and Global Policy</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">K. Sharma</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+<!-- Row 4: Image Row -->
+<article class="grid-row-image border-b-black min-h-[200px] hover:bg-zinc-100 transition-colors cursor-pointer group">
+<div class="image-col relative h-full">
+<img alt="Metaphysics of the void visual representation" class="w-full h-full object-cover block grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMaYeaC2Yaz3jqVQd8SxIA5rTZ1o0DPLrKw2uzuUXTiW7PabsfEvHg0TMlMq8sA59oUR7H47yBd_lFy6v15ojQ8Edf37GYDSNya6PGfgoEDDXfuiHQSLmwdQhGRtw12VMpo4kJOe7rqTRRZO4gYTCZPdLRrj99qEDBmnl-Kcgjfh11X6btKOD-oqLQzP_4Z31ON7X5QKbbkfk9-O_lbTMTviSQ3fX4f4y7dF5WpaGJR8j3LCtExKD73riUGCwytlCPrRT3TQ6mB6b"/>
+</div>
+<div class="text-col p-4 flex flex-col justify-center bg-[#f2f2f2] group-hover:bg-zinc-100 transition-colors">
+<h2 class="font-bold text-2xl leading-tight uppercase mb-2">Metaphysics of the Void</h2>
+<p class="text-sm">M. Dubois</p>
+</div>
+</article>
+<!-- Row 5 -->
+<article class="grid-row-standard border-b-black hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.17</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">Kantian Duty in AI Governance</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">R. Tan</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+<!-- Row 6 -->
+<article class="grid-row-standard border-b-black bg-[#f2f2f2] hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.15</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">Virtue Ethics Revisited</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">L. Rossi</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+<!-- Row 7 -->
+<article class="grid-row-standard border-b-black hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.12</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">Existential Risks</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">P. Chen</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+<!-- Row 8: Image Row -->
+<article class="grid-row-image border-b-black min-h-[200px] hover:bg-zinc-100 transition-colors cursor-pointer group">
+<div class="image-col relative h-full">
+<img alt="Aesthetics of the artificial visual representation" class="w-full h-full object-cover block grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMaYeaC2Yaz3jqVQd8SxIA5rTZ1o0DPLrKw2uzuUXTiW7PabsfEvHg0TMlMq8sA59oUR7H47yBd_lFy6v15ojQ8Edf37GYDSNya6PGfgoEDDXfuiHQSLmwdQhGRtw12VMpo4kJOe7rqTRRZO4gYTCZPdLRrj99qEDBmnl-Kcgjfh11X6btKOD-oqLQzP_4Z31ON7X5QKbbkfk9-O_lbTMTviSQ3fX4f4y7dF5WpaGJR8j3LCtExKD73riUGCwytlCPrRT3TQ6mB6b"/>
+</div>
+<div class="text-col p-4 flex flex-col justify-center bg-[#f2f2f2] group-hover:bg-zinc-100 transition-colors">
+<h2 class="font-bold text-2xl leading-tight uppercase mb-2">Aesthetics of the Artificial</h2>
+<p class="text-sm">S. Al-Fayed</p>
+</div>
+</article>
+<!-- Row 9 -->
+<article class="grid-row-standard border-b-black hover:bg-zinc-100 transition-colors cursor-pointer">
+<div class="border-r-black p-3 flex items-center justify-center font-mono-custom text-xs">2024.10.09</div>
+<div class="border-r-black p-3 flex items-center font-bold text-sm sm:text-base leading-tight uppercase">Logic and Belief Formation</div>
+<div class="border-r-black p-3 flex items-center text-xs sm:text-sm">T. Ng</div>
+<div class="p-3 flex items-center justify-center text-lg">→</div>
+</article>
+</section>
+<!-- END: ArchiveList -->
+<!-- BEGIN: Pagination -->
+<footer class="p-4 text-center font-serif-custom text-lg" style="font-family: Georgia, serif; font-size: 1.2rem; border-top: 1px solid #000; padding: 1rem;"><div class="flex justify-center items-center gap-4">
+<span class="cursor-pointer hover:underline">Prev</span>
+<span>|</span>
+<span class="font-bold border-b-2 border-black">1</span>
+<span class="cursor-pointer hover:underline">2</span>
+<span class="cursor-pointer hover:underline">3</span>
+<span>...</span>
+<span class="cursor-pointer hover:underline">99</span>
+<span>|</span>
+<span class="cursor-pointer hover:underline">Next</span>
+</div></footer>
+<!-- END: Pagination -->
+</main>
+<!-- END: MainContainer -->
+</body></html>

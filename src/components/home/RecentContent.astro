@@ -2,25 +2,20 @@
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../utils/dateUtils';
 
-// 获取最新的动态资讯
 const recentNews = await getCollection('news').then((items: any[]) =>
   items.filter((item: any) => !item.data.draft)
 );
 
-// 获取最新的研究日志
 const recentLogs = await getCollection('logs').then((items: any[]) =>
   items.filter((item: any) => !item.data.draft)
 );
 
-// 获取最新的研究内容
 const recentResearch = await getCollection('research').then((items: any[]) =>
   items.filter((item: any) => !item.data.draft)
 );
 
-// 内容类型定义
 type ContentType = 'news' | 'logs' | 'research';
 
-// 合并并排序所有内容，取最新的6条
 const allContent = [
   ...recentNews.map((item: any) => ({ ...item, type: 'news' as ContentType, collection: 'news' })),
   ...recentLogs.map((item: any) => ({ ...item, type: 'logs' as ContentType, collection: 'logs' })),
@@ -38,14 +33,12 @@ const allContent = [
   })
   .slice(0, 6);
 
-// 内容类型图标映射
 const typeIcons: Record<ContentType, string> = {
   news: '📰',
   logs: '📔',
   research: '🔬',
 };
 
-// 内容类型名称映射
 const typeNames: Record<ContentType, string> = {
   news: '动态资讯',
   logs: '研究日志',
@@ -53,8 +46,19 @@ const typeNames: Record<ContentType, string> = {
 };
 ---
 
-<section class="mb-16">
-  <h3 class="mb-8 text-center text-2xl font-bold text-slate-800">最新内容</h3>
+<section class="mb-12 scroll-mt-8" id="latest" aria-labelledby="latest-heading">
+  <div class="mb-10 flex flex-col gap-2 border-b border-theme-border-subtle pb-8 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-theme-fg-tertiary">
+        Feed · Latest
+      </p>
+      <h2 id="latest-heading" class="font-serif text-2xl font-bold text-theme-fg-primary md:text-3xl">
+        最新内容
+      </h2>
+    </div>
+    <p class="max-w-md text-sm text-theme-fg-secondary">跨资讯、日志与研究的统一时间线，按发布时间排序。</p>
+  </div>
+
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
       allContent.map((item: any) => {
@@ -68,42 +72,42 @@ const typeNames: Record<ContentType, string> = {
         const url = `/${item.collection}/${item.slug}`;
 
         return (
-          <article class="rounded-lg bg-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg">
-            <div class="mb-3 flex items-center justify-between">
-              <div class="flex items-center">
-                <span class="mr-2 text-lg">{typeIcons[item.type as ContentType]}</span>
-                <span class="text-sm font-medium text-blue-600">
-                  {typeNames[item.type as ContentType]}
-                </span>
-              </div>
+          <article class="group rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-all hover:-translate-y-0.5 hover:border-theme-border-strong hover:shadow-theme-md">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="text-xs text-theme-fg-tertiary">
+                {typeIcons[item.type as ContentType]} {typeNames[item.type as ContentType]}
+              </span>
               {publishDate && (
-                <time class="text-sm text-slate-500" datetime={publishDate.toISOString()}>
+                <time class="font-mono text-[10px] text-theme-fg-tertiary" datetime={publishDate.toISOString()}>
                   {formatDate(publishDate)}
                 </time>
               )}
             </div>
 
-            <h4 class="mb-3 line-clamp-2 text-lg font-semibold text-slate-800">
-              <a href={url} class="transition-colors hover:text-blue-600">
+            <h3 class="line-clamp-2 text-base font-semibold leading-snug">
+              <a
+                href={url}
+                class="text-theme-fg-primary transition-opacity hover:opacity-80"
+              >
                 {title}
               </a>
-            </h4>
+            </h3>
 
-            {description && <p class="mb-4 line-clamp-3 text-slate-600">{description}</p>}
+            {description && <p class="mt-2 line-clamp-3 text-sm text-theme-fg-secondary">{description}</p>}
 
-            <div class="flex items-center justify-between">
-              <div class="flex flex-wrap gap-1">
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
                 {item.data.tags?.slice(0, 2).map((tag: string) => (
-                  <span class="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">
+                  <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-tertiary">
                     {tag}
                   </span>
                 ))}
               </div>
               <a
                 href={url}
-                class="text-sm font-medium text-blue-600 transition-colors hover:text-blue-800"
+                class="shrink-0 text-xs font-semibold uppercase tracking-wider text-theme-fg-secondary underline-offset-4 transition-colors hover:text-theme-fg-primary hover:underline"
               >
-                阅读更多 →
+                阅读
               </a>
             </div>
           </article>
@@ -112,13 +116,12 @@ const typeNames: Record<ContentType, string> = {
     }
   </div>
 
-  <div class="mt-8 text-center">
+  <div class="mt-10 text-center">
     <a
       href="/search"
-      class="inline-flex items-center rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
+      class="inline-flex items-center gap-2 rounded-sm border border-theme-border-strong bg-theme-bg-elevated px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
     >
-      <span class="mr-2">🔍</span>
-      浏览所有内容
+      浏览全部内容
     </a>
   </div>
 </section>

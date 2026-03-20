@@ -1,20 +1,26 @@
 ---
 title:
-  zh: '知识图谱探索器'
-  en: 'Knowledge Graph Explorer'
+  zh: 知识图谱探索器
+  en: Knowledge Graph Explorer
 description:
-  zh: '交互式知识图谱可视化工具，帮助研究者直观地探索和发现概念间的复杂关联'
-  en:
-    'Interactive knowledge graph visualization tool that helps researchers
-    intuitively explore and discover complex relationships between concepts'
-publishDate: 2024-08-20
-updateDate: 2024-12-15
+  zh: 交互式知识图谱可视化工具，帮助研究者直观地探索和发现概念间的复杂关联
+  en: >-
+    Interactive knowledge graph visualization tool that helps researchers
+    intuitively explore and discover complex relationships between concepts
+publishDate: 2024-08-20T00:00:00.000Z
+updateDate: 2024-12-15T00:00:00.000Z
 draft: false
 featured: false
-tags: ['知识图谱', '数据可视化', '知识发现', '概念关联']
-author: 'Pennfly'
-summary: '强大的知识图谱可视化和探索工具，让复杂的知识网络变得直观易懂'
+tags:
+  - 知识管理
+  - 数据可视化
+  - 知识发现
+  - 概念关联
+  - 产品介绍
+author: Pennfly
+summary: 强大的知识图谱可视化和探索工具，让复杂的知识网络变得直观易懂
 demo: 'https://kg-explorer.pennfly.dev'
+readingTime: 5
 ---
 
 ## 产品简介

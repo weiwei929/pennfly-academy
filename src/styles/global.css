@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+/*
+ * Tailwind v4 默认用 prefers-color-scheme 驱动 dark:，与 ThemeToggle（html.dark）不一致，
+ * 会导致「去掉 dark 类仍像暗色」。改为仅当祖先存在 .dark 时启用 dark: 工具类。
+ * @see https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* 基础样式重置和优化 */
 *,
 *::before,
@@ -51,7 +58,7 @@ select {
 }
 
 :focus-visible {
-  outline: 3px solid #3b82f6;
+  outline: 2px solid var(--color-focus, #71717a);
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -71,4 +78,44 @@ select {
   overflow: visible;
   clip: auto;
   white-space: normal;
+}
+
+/* 平滑过渡 */
+* {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    text-decoration-color 0.2s ease,
+    fill 0.2s ease,
+    stroke 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease,
+    backdrop-filter 0.2s ease;
+}
+
+/* 容器样式优化 - 使用Tailwind的container类 */
+
+/* 减少动画对于偏好减少动画的用户 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 暗色主题：提升正文与衬线标题在深色底上的清晰度（减轻“发糊/发虚”观感） */
+html.dark {
+  text-rendering: optimizeLegibility;
+}
+
+html.dark .font-serif {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

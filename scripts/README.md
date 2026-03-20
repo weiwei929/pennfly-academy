@@ -107,19 +107,6 @@ node scripts/build-complete.js --verbose --skip-tests
 4. 构建后分析 (包大小、图片优化)
 5. 生成构建报告
 
-## 配置文件
-
-### `build.config.js`
-包含所有构建相关的配置和优化选项。
-
-**主要配置:**
-- `BUILD_ENVIRONMENTS`: 不同环境的构建配置
-- `CHUNK_STRATEGY`: 代码分割策略
-- `ASSET_NAMING`: 资源文件命名规则
-- `BUILD_OPTIMIZATION`: 构建优化选项
-- `PERFORMANCE_BUDGET`: 性能预算配置
-- `BUILD_MONITORING`: 构建监控配置
-
 ## NPM 脚本
 
 ### 基础构建脚本
@@ -205,13 +192,6 @@ cat reports/build-metrics.json
 ```
 
 ## 自定义配置
-
-### 修改构建配置
-编辑 `build.config.js` 文件来自定义:
-- 代码分割策略
-- 资源命名规则
-- 性能预算
-- 监控选项
 
 ### 添加自定义检查
 在 `build-complete.js` 中的 `runPreBuildChecks()` 方法中添加自定义检查。

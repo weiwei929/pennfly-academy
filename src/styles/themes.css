@@ -1,0 +1,114 @@
+/* 主题系统 - CSS 变量定义 */
+/* 主配色：顶栏蓝 #2c5282 + 金色 #c9a227，偏学术、冷峻 */
+
+/* 亮色主题（默认） - 雅致灰色系 */
+:root {
+  /* 背景色 */
+  --color-background-primary: #fafafa;
+  --color-background-secondary: #f4f4f5;
+  --color-background-tertiary: #e4e4e7;
+  --color-background-elevated: #ffffff;
+
+  /* 前景色（文字） */
+  --color-foreground-primary: #18181b;
+  --color-foreground-secondary: #52525b;
+  --color-foreground-tertiary: #a1a1aa;
+  --color-foreground-inverse: #ffffff;
+
+  /* 品牌色 - 高级灰 / 碳黑 */
+  --color-brand-primary: #18181b;
+  --color-brand-secondary: #3f3f46;
+  --color-brand-accent: #52525b;
+  --color-brand-accent-muted: #e4e4e7;
+
+  /* 语义色 (Muted for elegance) */
+  --color-semantic-success: #15803d;
+  --color-semantic-warning: #b45309;
+  --color-semantic-error: #b91c1c;
+  --color-semantic-info: #1d4ed8;
+
+  /* 交互色 */
+  --color-interactive-default: #18181b;
+  --color-interactive-hover: #3f3f46;
+  --color-interactive-active: #09090b;
+  --color-interactive-disabled: #a1a1aa;
+  --color-interactive-focus: #18181b;
+
+  /* 边框色 */
+  --color-border-default: #e4e4e7;
+  --color-border-subtle: #f4f4f5;
+  --color-border-strong: #d4d4d8;
+  --color-border-interactive: #18181b;
+
+  /*
+   * 正文/列表链接色：与 fg 同系灰阶，避免 UI 里同时出现蓝/紫/靛多种色相
+   * 需要「明显可点」时在 .prose / .academic-content 内仍可有下划线
+   */
+  --color-link: #52525b;
+  --color-link-hover: #18181b;
+  --color-link-visited: #52525b;
+  --color-focus-ring: #71717a;
+  /* 焦点环（与链接同系，避免亮蓝焦点圈） */
+  --color-focus: #71717a;
+
+  /* 阴影 - 极致柔和 */
+  --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.05), 0 2px 8px -2px rgb(0 0 0 / 0.03);
+  --shadow-lg: 0 10px 24px -6px rgb(0 0 0 / 0.05), 0 4px 10px -4px rgb(0 0 0 / 0.03);
+  --shadow-xl: 0 20px 32px -8px rgb(0 0 0 / 0.05), 0 8px 14px -6px rgb(0 0 0 / 0.03);
+  --shadow-focus: 0 0 0 3px rgb(24 24 27 / 0.1);
+}
+
+/* 暗色主题 - 深邃雅致黑 */
+.dark {
+  /* 背景色 */
+  --color-background-primary: #09090b;
+  --color-background-secondary: #18181b;
+  --color-background-tertiary: #27272a;
+  --color-background-elevated: #18181b;
+
+  /* 前景色（文字） */
+  --color-foreground-primary: #fafafa;
+  --color-foreground-secondary: #a1a1aa;
+  --color-foreground-tertiary: #52525b;
+  --color-foreground-inverse: #09090b;
+
+  /* 品牌色 */
+  --color-brand-primary: #fafafa;
+  --color-brand-secondary: #d4d4d8;
+  --color-brand-accent: #a1a1aa;
+  --color-brand-accent-muted: #3f3f46;
+
+  /* 语义色 */
+  --color-semantic-success: #16a34a;
+  --color-semantic-warning: #ea580c;
+  --color-semantic-error: #ef4444;
+  --color-semantic-info: #3b82f6;
+
+  /* 交互色 */
+  --color-interactive-default: #fafafa;
+  --color-interactive-hover: #e4e4e7;
+  --color-interactive-active: #ffffff;
+  --color-interactive-disabled: #52525b;
+  --color-interactive-focus: #fafafa;
+
+  /* 边框色 */
+  --color-border-default: #27272a;
+  --color-border-subtle: #18181b;
+  --color-border-strong: #3f3f46;
+  --color-border-interactive: #fafafa;
+
+  /* 暗色：链接用 secondary→primary 层级，与标题白字统一体系 */
+  --color-link: #a1a1aa;
+  --color-link-hover: #fafafa;
+  --color-link-visited: #a1a1aa;
+  --color-focus-ring: #a1a1aa;
+  --color-focus: #d4d4d8;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.5), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 24px -6px rgb(0 0 0 / 0.6), 0 4px 10px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 32px -8px rgb(0 0 0 / 0.7), 0 8px 14px -6px rgb(0 0 0 / 0.5);
+  --shadow-focus: 0 0 0 3px rgb(250 250 250 / 0.15);
+}

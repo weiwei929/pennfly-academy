@@ -1,0 +1,395 @@
+﻿---
+/**
+ * 页面导航组件
+ * 提供上一页/下一页导航功能
+ */
+
+export interface NavigationItem {
+  title: string;
+  href: string;
+  description?: string;
+  icon?: string;
+}
+
+export interface Props {
+  previous?: NavigationItem;
+  next?: NavigationItem;
+  backToList?: {
+    label: string;
+    href: string;
+    icon?: string;
+  };
+  className?: string;
+}
+
+const { previous, next, backToList, className = '' } = Astro.props;
+---
+
+<nav class={`page-navigation ${className}`} aria-label="页面导航">
+  <div class="page-navigation__container">
+    <!-- 返回列表 -->
+    {backToList && (
+      <div class="page-navigation__back">
+        <a 
+          href={backToList.href}
+          class="page-navigation__back-link"
+          aria-label={`返回${backToList.label}`}
+        >
+          <span class="page-navigation__back-icon" aria-hidden="true">
+            {backToList.icon || '←'}
+          </span>
+          <span class="page-navigation__back-text">
+            返回{backToList.label}
+          </span>
+        </a>
+      </div>
+    )}
+
+    <!-- 上一页/下一页导航 -->
+    {(previous || next) && (
+      <div class="page-navigation__pager">
+        <!-- 上一页 -->
+        <div class="page-navigation__item page-navigation__item--previous">
+          {previous ? (
+            <a 
+              href={previous.href}
+              class="page-navigation__link page-navigation__link--previous"
+              rel="prev"
+              aria-label={`上一篇：${previous.title}`}
+            >
+              <div class="page-navigation__direction">
+                <span class="page-navigation__arrow" aria-hidden="true">←</span>
+                <span class="page-navigation__label">上一篇</span>
+              </div>
+              <div class="page-navigation__content">
+                <h3 class="page-navigation__title">{previous.title}</h3>
+                {previous.description && (
+                  <p class="page-navigation__description">{previous.description}</p>
+                )}
+              </div>
+            </a>
+          ) : (
+            <div class="page-navigation__placeholder">
+              <span class="page-navigation__placeholder-text">没有更多文章</span>
+            </div>
+          )}
+        </div>
+
+        <!-- 下一页 -->
+        <div class="page-navigation__item page-navigation__item--next">
+          {next ? (
+            <a 
+              href={next.href}
+              class="page-navigation__link page-navigation__link--next"
+              rel="next"
+              aria-label={`下一篇：${next.title}`}
+            >
+              <div class="page-navigation__direction">
+                <span class="page-navigation__label">下一篇</span>
+                <span class="page-navigation__arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="page-navigation__content">
+                <h3 class="page-navigation__title">{next.title}</h3>
+                {next.description && (
+                  <p class="page-navigation__description">{next.description}</p>
+                )}
+              </div>
+            </a>
+          ) : (
+            <div class="page-navigation__placeholder">
+              <span class="page-navigation__placeholder-text">没有更多文章</span>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+</nav>
+
+<style>
+  .page-navigation {
+    margin: 2rem 0;
+  }
+
+  .page-navigation__container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* 返回链接 */
+  .page-navigation__back {
+    display: flex;
+    justify-content: center;
+  }
+
+  .page-navigation__back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #f8fafc;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .page-navigation__back-link:hover {
+    background: #f1f5f9;
+    color: #3b82f6;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+  }
+
+  .page-navigation__back-link:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  .page-navigation__back-icon {
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  .page-navigation__back-text {
+    font-size: 0.875rem;
+  }
+
+  /* 分页导航 */
+  .page-navigation__pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .page-navigation__item {
+    display: flex;
+  }
+
+  .page-navigation__item--previous {
+    justify-content: flex-start;
+  }
+
+  .page-navigation__item--next {
+    justify-content: flex-end;
+  }
+
+  .page-navigation__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: #1e293b;
+    transition: all 0.2s ease;
+    max-width: 20rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .page-navigation__link:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .page-navigation__link:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  .page-navigation__link--previous {
+    text-align: left;
+  }
+
+  .page-navigation__link--next {
+    text-align: right;
+  }
+
+  .page-navigation__direction {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .page-navigation__link--previous .page-navigation__direction {
+    justify-content: flex-start;
+  }
+
+  .page-navigation__link--next .page-navigation__direction {
+    justify-content: flex-end;
+  }
+
+  .page-navigation__arrow {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .page-navigation__label {
+    font-size: 0.875rem;
+  }
+
+  .page-navigation__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .page-navigation__title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+    color: #1e293b;
+  }
+
+  .page-navigation__description {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #64748b;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 占位符 */
+  .page-navigation__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    max-width: 20rem;
+  }
+
+  .page-navigation__placeholder-text {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    font-style: italic;
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .page-navigation__pager {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .page-navigation__item {
+      justify-content: center;
+    }
+
+    .page-navigation__link {
+      max-width: 100%;
+      padding: 1.25rem;
+    }
+
+    .page-navigation__link--next {
+      text-align: left;
+    }
+
+    .page-navigation__link--next .page-navigation__direction {
+      justify-content: flex-start;
+      flex-direction: row-reverse;
+    }
+
+    .page-navigation__placeholder {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-navigation__container {
+      gap: 1rem;
+    }
+
+    .page-navigation__back-link {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    .page-navigation__link {
+      padding: 1rem;
+      gap: 0.5rem;
+    }
+
+    .page-navigation__title {
+      font-size: 0.875rem;
+    }
+
+    .page-navigation__description {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* 高对比度模式 */
+  @media (prefers-contrast: high) {
+    .page-navigation__back-link,
+    .page-navigation__link {
+      border: 2px solid #000;
+      color: #000;
+    }
+
+    .page-navigation__back-link:hover,
+    .page-navigation__link:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .page-navigation__placeholder {
+      border: 2px dashed #000;
+      color: #000;
+    }
+  }
+
+  /* 减少动画偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    .page-navigation__back-link,
+    .page-navigation__link {
+      transition: none;
+    }
+
+    .page-navigation__back-link:hover,
+    .page-navigation__link:hover {
+      transform: none;
+    }
+  }
+
+  /* 打印样式 */
+  @media print {
+    .page-navigation {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('.page-navigation__link');
+    
+    // 键盘导航支持
+    links.forEach((link, index) => {
+      link.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowLeft' && index > 0) {
+          e.preventDefault();
+          (links[index - 1] as HTMLElement).focus();
+        } else if (e.key === 'ArrowRight' && index < links.length - 1) {
+          e.preventDefault();
+          (links[index + 1] as HTMLElement).focus();
+        }
+      });
+    });
+  });
+</script>"

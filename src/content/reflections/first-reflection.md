@@ -1,22 +1,31 @@
 ---
 title:
-  zh: '关于技术与人文的思考'
-  en: 'Reflections on Technology and Humanity'
+  zh: 关于技术与人文的思考
+  en: Reflections on Technology and Humanity
 description:
-  zh: '探讨技术发展对人类生活的影响，思考技术与人文的平衡'
-  en:
-    'Exploring the impact of technological development on human life and
-    reflecting on the balance between technology and humanity'
-publishDate: 2024-12-01
+  zh: 探讨技术发展对人类生活的影响，思考技术与人文的平衡
+  en: >-
+    Exploring the impact of technological development on human life and
+    reflecting on the balance between technology and humanity
+publishDate: 2024-12-01T00:00:00.000Z
 draft: false
 featured: false
-tags: ['技术', '人文', '思考', '哲学']
-type: 'reflection'
-relatedInstitute: ['philosophy', 'ai']
-mood: 'thoughtful'
-author: 'Pennfly'
-summary: '探讨技术发展对人类生活的深刻影响，分析技术与人文关怀之间的张力，思考如何在技术创新与人文价值之间寻找平衡点。'
-relatedContent: ['research/ai-ethics-2024', 'philosophy/technology-philosophy']
+tags:
+  - 技术
+  - 人文
+  - 思考笔记
+  - 哲学思辨
+type: reflection
+relatedInstitute:
+  - philosophy
+  - ai
+mood: thoughtful
+author: Pennfly
+summary: 探讨技术发展对人类生活的深刻影响，分析技术与人文关怀之间的张力，思考如何在技术创新与人文价值之间寻找平衡点。
+relatedContent:
+  - research/ai-ethics-2024
+  - philosophy/technology-philosophy
+readingTime: 2
 ---
 
 # 关于技术与人文的思考

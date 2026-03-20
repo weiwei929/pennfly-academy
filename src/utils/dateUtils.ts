@@ -1,126 +1,99 @@
 /**
- * 日期处理工具函数
+ * 日期工具函数
+ * 用于格式化和处理日期
  */
 
 /**
- * 格式化日期为中文格式
+ * 格式化日期为中文显示
  */
 export function formatDate(date: Date | string): string {
-  const d = new Date(date);
+  const d = typeof date === 'string' ? new Date(date) : date;
 
   if (isNaN(d.getTime())) {
-    return '日期无效';
+    return '无效日期';
   }
 
-  return d.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  const year = d.getFullYear();
+  const month = d.getMonth() + 1;
+  const day = d.getDate();
+
+  return `${year}年${month}月${day}日`;
 }
 
 /**
  * 格式化日期为简短格式
  */
 export function formatDateShort(date: Date | string): string {
-  const d = new Date(date);
+  const d = typeof date === 'string' ? new Date(date) : date;
 
   if (isNaN(d.getTime())) {
     return '无效日期';
   }
 
-  return d.toLocaleDateString('zh-CN', {
-    month: 'short',
-    day: 'numeric',
-  });
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
 }
 
 /**
- * 格式化日期为相对时间
+ * 获取相对时间描述
  */
-export function formatRelativeTime(date: Date | string): string {
-  const d = new Date(date);
+export function getRelativeTime(date: Date | string): string {
+  const d = typeof date === 'string' ? new Date(date) : date;
   const now = new Date();
-  const diffInSeconds = Math.floor((now.getTime() - d.getTime()) / 1000);
+  const diffMs = now.getTime() - d.getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
-  if (diffInSeconds < 60) {
-    return '刚刚';
+  if (diffDays === 0) {
+    return '今天';
+  } else if (diffDays === 1) {
+    return '昨天';
+  } else if (diffDays < 7) {
+    return `${diffDays}天前`;
+  } else if (diffDays < 30) {
+    const weeks = Math.floor(diffDays / 7);
+    return `${weeks}周前`;
+  } else if (diffDays < 365) {
+    const months = Math.floor(diffDays / 30);
+    return `${months}个月前`;
+  } else {
+    const years = Math.floor(diffDays / 365);
+    return `${years}年前`;
   }
-
-  const diffInMinutes = Math.floor(diffInSeconds / 60);
-  if (diffInMinutes < 60) {
-    return `${diffInMinutes} 分钟前`;
-  }
-
-  const diffInHours = Math.floor(diffInMinutes / 60);
-  if (diffInHours < 24) {
-    return `${diffInHours} 小时前`;
-  }
-
-  const diffInDays = Math.floor(diffInHours / 24);
-  if (diffInDays < 7) {
-    return `${diffInDays} 天前`;
-  }
-
-  const diffInWeeks = Math.floor(diffInDays / 7);
-  if (diffInWeeks < 4) {
-    return `${diffInWeeks} 周前`;
-  }
-
-  const diffInMonths = Math.floor(diffInDays / 30);
-  if (diffInMonths < 12) {
-    return `${diffInMonths} 个月前`;
-  }
-
-  const diffInYears = Math.floor(diffInDays / 365);
-  return `${diffInYears} 年前`;
-}
-
-/**
- * 格式化日期为 ISO 字符串（用于 datetime 属性）
- */
-export function formatDateISO(date: Date | string): string {
-  const d = new Date(date);
-
-  if (isNaN(d.getTime())) {
-    return '';
-  }
-
-  return d.toISOString();
 }
 
 /**
  * 检查日期是否为今天
  */
 export function isToday(date: Date | string): boolean {
-  const d = new Date(date);
+  const d = typeof date === 'string' ? new Date(date) : date;
   const today = new Date();
 
-  return d.toDateString() === today.toDateString();
+  return (
+    d.getDate() === today.getDate() &&
+    d.getMonth() === today.getMonth() &&
+    d.getFullYear() === today.getFullYear()
+  );
 }
 
 /**
  * 检查日期是否为本周
  */
 export function isThisWeek(date: Date | string): boolean {
-  const d = new Date(date);
-  const today = new Date();
-  const weekStart = new Date(today.setDate(today.getDate() - today.getDay()));
-  const weekEnd = new Date(today.setDate(today.getDate() - today.getDay() + 6));
+  const d = typeof date === 'string' ? new Date(date) : date;
+  const now = new Date();
+  const diffMs = now.getTime() - d.getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
-  return d >= weekStart && d <= weekEnd;
+  return diffDays >= 0 && diffDays < 7;
 }
 
 /**
  * 获取月份名称
  */
-export function getMonthName(date: Date | string): string {
-  const d = new Date(date);
-
-  if (isNaN(d.getTime())) {
-    return '';
-  }
-
+export function getMonthName(month: number): string {
   const months = [
     '一月',
     '二月',
@@ -135,63 +108,55 @@ export function getMonthName(date: Date | string): string {
     '十一月',
     '十二月',
   ];
-
-  return months[d.getMonth()] || '未知月份';
+  return months[month] || '未知月份';
 }
 
 /**
- * 获取年月组合
+ * 获取星期名称
  */
-export function getYearMonth(date: Date | string): string {
-  const d = new Date(date);
-
-  if (isNaN(d.getTime())) {
-    return '';
-  }
-
-  return `${d.getFullYear()}年${getMonthName(d)}`;
+export function getWeekdayName(weekday: number): string {
+  const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  return weekdays[weekday] || '未知星期';
 }
 
 /**
  * 按月份分组内容
  */
-export function groupByMonth<T extends { data: { publishDate?: Date; date?: Date } }>(
-  items: T[]
-): Record<string, T[]> {
-  const groups: Record<string, T[]> = {};
+export function groupByMonth(items: any[]): Record<string, any[]> {
+  const grouped: Record<string, any[]> = {};
 
   items.forEach(item => {
-    const date = item.data.publishDate || item.data.date;
-    if (date) {
-      const yearMonth = getYearMonth(date);
-      if (!groups[yearMonth]) {
-        groups[yearMonth] = [];
-      }
-      groups[yearMonth].push(item);
+    const date = new Date(item.data.date || item.data.pubDate || new Date());
+    const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+
+    if (!grouped[monthKey]) {
+      grouped[monthKey] = [];
     }
+    grouped[monthKey].push(item);
   });
 
-  return groups;
+  return grouped;
 }
 
 /**
- * 按年份分组内容
+ * 获取月份显示名称（带年份）
  */
-export function groupByYear<T extends { data: { publishDate?: Date; date?: Date } }>(
-  items: T[]
-): Record<string, T[]> {
-  const groups: Record<string, T[]> = {};
-
-  items.forEach(item => {
-    const date = item.data.publishDate || item.data.date;
-    if (date) {
-      const year = new Date(date).getFullYear().toString();
-      if (!groups[year]) {
-        groups[year] = [];
-      }
-      groups[year].push(item);
-    }
-  });
-
-  return groups;
+export function getMonthYearName(monthKey: string): string {
+  const [year, month] = monthKey.split('-');
+  const monthNames = [
+    '一月',
+    '二月',
+    '三月',
+    '四月',
+    '五月',
+    '六月',
+    '七月',
+    '八月',
+    '九月',
+    '十月',
+    '十一月',
+    '十二月',
+  ];
+  const monthName = monthNames[parseInt(month) - 1] || '未知月份';
+  return `${year}年${monthName}`;
 }

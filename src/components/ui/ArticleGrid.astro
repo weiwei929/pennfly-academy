@@ -1,0 +1,49 @@
+---
+import ArticleCard from './ArticleCard.astro';
+
+export interface Props {
+  articles: any[];
+  collection: string;
+  columns?: 2 | 3 | 4;
+  showExcerpt?: boolean;
+  showTags?: boolean;
+  showMetadata?: boolean;
+}
+
+const {
+  articles,
+  collection,
+  columns = 3,
+  showExcerpt = false,
+  showTags = true,
+  showMetadata = true,
+} = Astro.props;
+
+const gridCols = {
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-2 lg:grid-cols-3',
+  4: 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
+};
+---
+
+<div class={`grid gap-6 ${gridCols[columns]}`}>
+  {
+    articles.map(article => (
+      <ArticleCard
+        article={article}
+        collection={collection}
+        variant="compact"
+        showExcerpt={showExcerpt}
+        showTags={showTags}
+        showMetadata={showMetadata}
+      />
+    ))
+  }
+</div>
+
+<style>
+  /* 确保网格项目高度一致 */
+  .grid > * {
+    height: fit-content;
+  }
+</style>

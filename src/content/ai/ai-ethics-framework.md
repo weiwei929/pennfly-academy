@@ -1,16 +1,29 @@
 ---
 title:
-  zh: '人工智能伦理框架思考'
-  en: 'Reflections on AI Ethics Framework'
+  zh: 人工智能伦理框架思考
+  en: Reflections on AI Ethics Framework
 description:
-  zh: '探讨人工智能发展中的伦理问题，提出个人的伦理框架思考'
-  en:
-    'Exploring ethical issues in AI development and proposing personal ethical
-    framework considerations'
-publishDate: 2025-01-01
-tags: ['人工智能', '伦理', '哲学', '技术治理']
-aiField: 'ethics'
-techStack: ['AI治理', '伦理学', '政策研究']
+  zh: 探讨人工智能发展中的伦理问题，提出个人的伦理框架思考
+  en: >-
+    Exploring ethical issues in AI development and proposing personal ethical
+    framework considerations
+publishDate: 2025-01-01T00:00:00.000Z
+tags:
+  - 人工智能
+  - 技术伦理
+  - 哲学思辨
+  - 理论分析
+  - 研究报告
+aiField: ethics
+techStack:
+  - AI治理
+  - 伦理学
+  - 政策研究
+summary: AI伦理应该是引导技术向善的指南针，需要建立既保护人类价值又促进创新的动态平衡框架
+author: Pennfly
+draft: false
+featured: false
+readingTime: 4
 ---
 
 # 人工智能伦理框架思考

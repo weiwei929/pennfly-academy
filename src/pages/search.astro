@@ -1,0 +1,184 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const query = Astro.url.searchParams.get('q') ?? '';
+---
+
+<Layout
+  title={query ? `搜索"${query}" - Pennfly Private Academy` : '搜索 - Pennfly Private Academy'}
+  description="搜索 Pennfly Private Academy 的所有研究内容"
+  noindex={true}
+>
+  <div class="mx-auto max-w-3xl py-8">
+    <!-- 搜索框 -->
+    <div class="mb-8">
+      <h1 class="mb-4 text-2xl font-bold text-theme-fg-primary">搜索</h1>
+      <form method="get" action="/search" role="search">
+        <div class="relative">
+          <label for="search-page-input" class="sr-only">搜索内容</label>
+          <input
+            id="search-page-input"
+            type="search"
+            name="q"
+            value={query}
+            placeholder="输入关键词搜索..."
+            autofocus
+            class="w-full rounded-xl border border-theme-border-default bg-theme-bg-elevated px-4 py-3 pl-11 text-theme-fg-primary shadow-theme-sm transition focus:border-theme-border-strong focus:ring-2 focus:ring-zinc-400/30 focus:outline-none dark:focus:ring-zinc-500/40"
+            aria-label="搜索内容"
+          />
+          <svg
+            class="absolute top-3.5 left-3.5 h-5 w-5 text-theme-fg-tertiary"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+      </form>
+    </div>
+
+    <!-- 搜索结果区域 -->
+    <div id="search-results-page" aria-live="polite" aria-atomic="true">
+      {
+        query ? (
+          <p class="text-sm text-theme-fg-tertiary">正在搜索 "{query}"...</p>
+        ) : (
+          <p class="text-sm text-theme-fg-tertiary">请输入关键词开始搜索。</p>
+        )
+      }
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import Fuse from 'fuse.js';
+
+  const FUSE_OPTIONS = {
+    keys: [
+      { name: 'title', weight: 0.5 },
+      { name: 'description', weight: 0.3 },
+      { name: 'tags', weight: 0.2 },
+    ],
+    threshold: 0.35,
+    includeScore: true,
+    includeMatches: true,
+  };
+
+  const CATEGORY_LABELS: Record<string, string> = {
+    news: '动态资讯',
+    logs: '研究日志',
+    research: '研究报告',
+    reflections: '思考',
+    ai: 'AI研究所',
+    economics: '经济研究所',
+    philosophy: '哲学研究所',
+    internet: '互联网研究所',
+    future: '未来研究所',
+    products: '产品发布',
+  };
+
+  async function runSearch(query: string) {
+    const container = document.getElementById('search-results-page');
+    if (!container) return;
+
+    if (!query.trim()) {
+      container.innerHTML = '<p class="text-sm text-theme-fg-tertiary">请输入关键词开始搜索。</p>';
+      return;
+    }
+
+    container.innerHTML = '<p class="text-sm text-theme-fg-tertiary">搜索中...</p>';
+
+    let index: Array<{
+      title: string;
+      description?: string;
+      tags: string[];
+      category: string;
+      url: string;
+    }> = [];
+    try {
+      const res = await fetch('/search-index.json');
+      index = await res.json();
+    } catch {
+      container.innerHTML =
+        '<p class="text-sm text-red-600 dark:text-red-400">搜索索引加载失败，请刷新页面重试。</p>';
+      return;
+    }
+
+    const fuse = new Fuse(index, FUSE_OPTIONS);
+    const results = fuse.search(query);
+
+    if (results.length === 0) {
+      container.innerHTML = `
+        <div class="py-12 text-center text-theme-fg-tertiary">
+          <svg class="mx-auto mb-4 h-12 w-12 text-theme-fg-tertiary opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <p class="font-medium text-theme-fg-secondary">未找到与 "${query}" 相关的内容</p>
+          <p class="mt-1 text-sm">尝试使用不同的关键词</p>
+        </div>`;
+      return;
+    }
+
+    const countEl = `<p class="mb-4 text-sm text-theme-fg-tertiary">找到 <strong class="text-theme-fg-primary">${results.length}</strong> 条结果</p>`;
+    const items = results
+      .map(({ item }) => {
+        const label = CATEGORY_LABELS[item.category] ?? item.category;
+        const tagsHtml = item.tags
+          .slice(0, 3)
+          .map(
+            t =>
+              `<span class="inline-block rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-secondary">${t}</span>`
+          )
+          .join('');
+
+        return `
+        <a href="${item.url}" class="group block rounded-xl border border-theme-border-subtle bg-theme-bg-elevated p-5 shadow-theme-sm transition hover:border-theme-border-strong hover:shadow-theme-md">
+          <div class="mb-1 flex items-center gap-2">
+            <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2.5 py-0.5 text-xs font-medium text-theme-fg-secondary">${label}</span>
+          </div>
+          <h2 class="mb-1 text-base font-semibold text-theme-fg-primary group-hover:opacity-90">${item.title}</h2>
+          ${item.description ? `<p class="mb-3 text-sm text-theme-fg-secondary line-clamp-2">${item.description}</p>` : ''}
+          ${tagsHtml ? `<div class="flex flex-wrap gap-1">${tagsHtml}</div>` : ''}
+        </a>`;
+      })
+      .join('');
+
+    container.innerHTML = countEl + `<div class="flex flex-col gap-3">${items}</div>`;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get('q') ?? '';
+  if (initialQuery) runSearch(initialQuery);
+
+  const input = document.getElementById('search-page-input') as HTMLInputElement | null;
+  let timer: ReturnType<typeof setTimeout>;
+  input?.addEventListener('input', e => {
+    const q = (e.target as HTMLInputElement).value;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const url = new URL(window.location.href);
+      if (q) {
+        url.searchParams.set('q', q);
+      } else {
+        url.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', url.toString());
+      runSearch(q);
+    }, 300);
+  });
+</script>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

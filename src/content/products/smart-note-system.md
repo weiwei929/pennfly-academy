@@ -1,19 +1,25 @@
 ---
 title:
-  zh: '智能笔记系统'
-  en: 'Smart Note System'
+  zh: 智能笔记系统
+  en: Smart Note System
 description:
-  zh: '基于AI的智能笔记管理工具，让知识管理变得更加智能和高效'
-  en:
-    'An AI-powered intelligent note management tool that makes knowledge
-    management smarter and more efficient'
-publishDate: 2024-06-10
-updateDate: 2024-11-20
+  zh: 基于AI的智能笔记管理工具，让知识管理变得更加智能和高效
+  en: >-
+    An AI-powered intelligent note management tool that makes knowledge
+    management smarter and more efficient
+publishDate: 2024-06-10T00:00:00.000Z
+updateDate: 2024-11-20T00:00:00.000Z
 draft: false
 featured: false
-tags: ['笔记管理', '知识管理', 'AI工具', '效率工具']
-author: 'Pennfly'
-summary: '集成了AI能力的现代化笔记系统，为用户提供智能的知识管理体验'
+tags:
+  - 笔记管理
+  - 知识管理
+  - AI工具
+  - 效率
+  - 产品介绍
+author: Pennfly
+summary: 集成了AI能力的现代化笔记系统，为用户提供智能的知识管理体验
+readingTime: 4
 ---
 
 ## 产品简介

@@ -30,27 +30,29 @@ const {
 const isExternal = src.startsWith('http') || src.startsWith('//');
 ---
 
-{isExternal ? (
-  <img
-    src={src}
-    alt={alt}
-    width={width}
-    height={height}
-    class={className}
-    loading={loading}
-    {...rest}
-  />
-) : (
-  <Image
-    src={src}
-    alt={alt}
-    width={width}
-    height={height}
-    class={className}
-    loading={loading}
-    quality={quality}
-    format={format}
-    sizes={sizes}
-    {...rest}
-  />
-)}
+{
+  isExternal ? (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      class={className}
+      loading={loading}
+      {...rest}
+    />
+  ) : (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      class={className}
+      loading={loading}
+      quality={quality}
+      format={format}
+      sizes={sizes}
+      {...rest}
+    />
+  )
+}

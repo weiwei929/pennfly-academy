@@ -1,0 +1,122 @@
+---
+/**
+ * 标签分类展示组件
+ * 按类别组织和展示标签
+ */
+
+import { getCollection } from 'astro:content';
+
+interface Props {
+  showEmpty?: boolean;
+  className?: string;
+}
+
+const { showEmpty = false, className = '' } = Astro.props;
+
+// 标签分类定义
+const tagCategories = {
+  '🔬 研究领域': ['人工智能', '经济分析', '哲学思辨', '互联网研究', '未来预测'],
+  '📝 内容类型': ['研究报告', '思考笔记', '产品介绍', '技术分析', '趋势预测', '案例研究'],
+  '🛠️ 技术相关': ['AI工具', '数据分析', '技术伦理', '算法研究', '知识管理', '用户体验', '系统设计'],
+  '📊 方法论': ['理论分析', '实证研究', '比较研究', '定量分析', '定性研究'],
+  '🌟 通用标签': ['创新', '效率', '安全', '治理', '协作', '学习', '实践'],
+};
+
+// 获取所有内容并统计标签使用情况
+const allContent = await Promise.all([
+  getCollection('news'),
+  getCollection('logs'),
+  getCollection('economics'),
+  getCollection('philosophy'),
+  getCollection('internet'),
+  getCollection('ai'),
+  getCollection('future'),
+  getCollection('products'),
+  getCollection('research'),
+  getCollection('reflections'),
+]);
+
+const tagUsage: Record<string, number> = {};
+
+// 统计标签使用频率
+for (const collection of allContent) {
+  for (const entry of collection) {
+    if (entry.data.tags) {
+      for (const tag of entry.data.tags) {
+        tagUsage[tag] = (tagUsage[tag] || 0) + 1;
+      }
+    }
+  }
+}
+
+// 过滤掉未使用的标签（如果 showEmpty 为 false）
+const filteredCategories = Object.entries(tagCategories)
+  .map(([category, tags]) => {
+    const tagArray = Array.isArray(tags) ? tags : [tags];
+    const usedTags = showEmpty ? tagArray : tagArray.filter(tag => tagUsage[tag] > 0);
+    return [category, usedTags] as [string, string[]];
+  })
+  .filter(([, tags]) => tags.length > 0);
+---
+
+<div class={`tag-categories ${className}`}>
+  {
+    filteredCategories.map(([category, tags]) => (
+      <div class="category-section mb-6">
+        <h3 class="mb-3 text-lg font-semibold text-theme-fg-primary">{category}</h3>
+        <div class="flex flex-wrap gap-2">
+          {tags.map(tag => {
+            const count = tagUsage[tag] || 0;
+            const isUsed = count > 0;
+
+            return (
+              <div class="tag-item">
+                {isUsed ? (
+                  <a
+                    href={`/tags/${encodeURIComponent(tag)}`}
+                    class="inline-flex items-center rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1.5 text-sm font-medium text-theme-fg-primary transition-all duration-200 hover:border-theme-border-strong hover:bg-theme-bg-tertiary"
+                    title={`${tag} (${count} 篇文章)`}
+                  >
+                    <span>{tag}</span>
+                    <span class="ml-2 rounded-full border border-theme-border-subtle bg-theme-bg-elevated px-1.5 py-0.5 text-xs text-theme-fg-secondary">
+                      {count}
+                    </span>
+                  </a>
+                ) : (
+                  <span
+                    class="inline-flex items-center rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1.5 text-sm font-medium text-theme-fg-tertiary"
+                    title={`${tag} (未使用)`}
+                  >
+                    <span>{tag}</span>
+                    <span class="ml-2 rounded-full border border-theme-border-subtle bg-theme-bg-elevated px-1.5 py-0.5 text-xs text-theme-fg-tertiary">
+                      0
+                    </span>
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .tag-categories {
+    width: 100%;
+  }
+
+  .category-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag-item a {
+    text-decoration: none;
+  }
+
+  .tag-item a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+</style>

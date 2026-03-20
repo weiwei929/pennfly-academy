@@ -1,17 +1,12 @@
-import { getCollection } from 'astro:content';
-import { buildSearchIndex } from '../utils/content';
+import { buildFullSearchIndex } from '../utils/search';
 
 export async function GET() {
-  const research = await getCollection('research');
-  const reflections = await getCollection('reflections');
+  const index = await buildFullSearchIndex();
 
-  const allPosts = [...research, ...reflections];
-  const searchIndex = buildSearchIndex(allPosts);
-
-  return new Response(JSON.stringify(searchIndex), {
+  return new Response(JSON.stringify(index), {
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': 'public, max-age=3600', // 缓存1小时
+      'Cache-Control': 'public, max-age=3600',
     },
   });
 }

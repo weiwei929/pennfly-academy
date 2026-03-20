@@ -7,23 +7,24 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC.svg)](https://tailwindcss.com/)
 [![Security](https://img.shields.io/badge/Security-A+-green.svg)](./src/utils/security.ts)
-[![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.0-brightgreen.svg)](./CHANGELOG.md)
 [![Build Status](https://img.shields.io/badge/Build-Passing-success.svg)](./package.json)
 
-## 🎉 版本 1.0.0 - 核心功能完整版
+## 🎉 当前版本 1.5.0
 
-**发布日期**: 2025年1月13日
+**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：主题化三栏壳、标签总览与搜索、**后台登录**（Cookie + 中间件）、首页标签 **20 + 浏览更多**、UI 约定与回归清单文档。
 
-### ✅ 已完成功能
+### ✅ 核心能力（延续 1.x）
 
-- ✅ **完整的研究院架构** - 5个专业研究所 + 功能中心
-- ✅ **响应式设计** - 完美适配所有设备
-- ✅ **可访问性支持** - WCAG 2.1 AA 标准
-- ✅ **性能优化** - 2.62MB 总体积，图片优化 84%
-- ✅ **产品发布中心** - 完整的产品展示功能
-- ✅ **学术内容渲染** - 数学公式、代码高亮、图表支持
-- ✅ **内容管理系统** - Content Collections 完整配置
-- ✅ **开发工具链** - ESLint、Prettier、TypeScript 完整配置
+- ✅ **完整的研究院架构** - 5 个专业研究所 + 功能中心
+- ✅ **响应式设计** - 桌面 / 平板 / 移动端
+- ✅ **主题系统** - 亮色 / 暗色 / 高对比度，跟随系统与本地记忆
+- ✅ **智能搜索** - Fuse.js 全文搜索（`/search`）
+- ✅ **标签体系** - `/tags` 总览、`/tags/[tag]` 聚合；侧栏与首页入口
+- ✅ **后台管理** - `/admin`（需登录）、内容列表与编辑器
+- ✅ **学术内容渲染** - 公式、图表（Mermaid）、Markdown
+- ✅ **Content Collections** - 类型化内容与校验脚本
+- ✅ **工具链** - ESLint、Prettier、TypeScript、Vitest
 
 ### 📊 性能指标
 
@@ -50,9 +51,23 @@
 - 📚 **学术内容管理** - 支持数学公式、图表、代码高亮的专业内容渲染
 - 🔍 **智能搜索** - 基于 Fuse.js 的全文搜索和内容推荐
 - 📱 **响应式设计** - 完美适配桌面、平板和移动设备
+- 🎨 **智能主题系统** - 亮色/暗色/高对比度主题，支持系统自动切换和用户偏好记忆
 - 🌍 **多语言支持** - 中英文双语内容管理
 - 🔒 **安全防护** - 完整的安全检查和防护机制
 - 📊 **内容关联** - 跨研究所的内容标签和推荐系统
+- ✅ **自动化质量检查** - 内容验证、性能分析、可访问性检查等脚本工具
+
+## 📚 文档与后台入口
+
+| 资源 | 说明 |
+|------|------|
+| [`docs/README.md`](./docs/README.md) | **文档索引**（UI 约定、回归清单、环境变量摘要） |
+| [`docs/ui-conventions.md`](./docs/ui-conventions.md) | 主题与 Layout 约定、后台登录说明 |
+| [`docs/ui-regression-checklist.md`](./docs/ui-regression-checklist.md) | 发版前手工回归项 |
+| [`.env.example`](./.env.example) | 含 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` |
+
+- **后台**：浏览器打开 **`/admin`** → 未登录跳转 **`/admin/login`**；侧栏 **「后台管理」** 同址。生产环境务必改默认口令与 `ADMIN_SESSION_SECRET`。
+- **本地开发**：尽量固定使用 `http://localhost:4321` 或 `http://127.0.0.1:4321` 之一，避免 Cookie 跨主机不共享。
 
 ## 🚀 项目结构
 
@@ -64,7 +79,10 @@ mad-magnitude/
 │   │   ├── academic/         # 学术内容组件
 │   │   ├── home/            # 首页组件
 │   │   ├── institute/       # 研究所组件
-│   │   └── navigation/      # 导航组件
+│   │   ├── navigation/      # 导航组件
+│   │   └── theme/           # 主题系统组件
+│   │       ├── ThemeProvider.astro  # 主题提供者 (已完成)
+│   │       └── ThemeToggle.astro    # 主题切换器 (开发中)
 │   ├── content/              # 内容集合
 │   │   ├── ai/              # AI研究所内容
 │   │   ├── economics/       # 经济研究所内容
@@ -84,14 +102,26 @@ mad-magnitude/
 │   │   └── index.astro      # 首页
 │   ├── styles/               # 样式文件
 │   │   ├── global.css       # 全局样式
-│   │   └── academic.css     # 学术样式
+│   │   ├── academic.css     # 学术样式
+│   │   └── tokens/          # 设计令牌系统
+│   │       ├── themes.ts    # 主题配置
+│   │       ├── colors.ts    # 颜色令牌
+│   │       ├── typography.ts # 字体令牌
+│   │       └── animations.ts # 动画令牌
 │   ├── utils/                # 工具函数
 │   │   ├── content.ts       # 内容处理
 │   │   ├── security.ts      # 安全工具
+│   │   ├── theme.ts         # 主题工具函数
 │   │   └── instituteManager.ts # 研究所管理
 │   └── types/                # TypeScript 类型定义
+│       ├── theme.ts         # 主题系统类型
+│       └── ...              # 其他类型定义
 ├── scripts/                  # 构建和工具脚本
-└── .kiro/                   # Kiro AI 配置和规格
+└── docs/                     # 项目文档（见 docs/README.md 索引）
+    ├── README.md            # 文档索引与后台摘要
+    ├── ui-conventions.md    # UI / 主题 / 后台约定
+    ├── ui-regression-checklist.md # 回归清单
+    └── …                    # 配色、内容管理等（若有）
 ```
 
 ## 🚀 快速开始
@@ -173,11 +203,54 @@ npm run preview
 | `npm run create:research` | 创建新的研究内容 |
 | `npm run create:log`      | 创建新的研究日志 |
 | `npm run create:news`     | 创建新的动态资讯 |
+| `npm run create:product`  | 创建新的产品发布 |
+
+## 🎨 主题系统
+
+项目集成了完整的主题管理系统，提供优秀的视觉体验和可访问性支持：
+
+### 支持的主题
+
+- **🌞 亮色主题** - 清爽明亮的日间阅读体验
+- **🌙 暗色主题** - 护眼舒适的夜间阅读体验
+- **⚡ 高对比度主题** - 符合无障碍访问标准的高对比度体验
+
+### 智能特性
+
+- **🔄 系统自动切换** - 根据操作系统主题偏好自动切换
+- **💾 偏好记忆** - 用户选择的主题会自动保存到本地存储
+- **📱 移动端适配** - 支持移动端浏览器主题色显示
+- **🎭 平滑过渡** - 主题切换时的流畅动画效果
+- **♿ 可访问性** - 尊重用户的动画偏好设置 (prefers-reduced-motion)
+
+### 技术实现
+
+- **静态 CSS 生成** - 高性能的主题切换，无运行时开销
+- **CSS 自定义属性** - 完整的设计令牌系统
+- **TypeScript 支持** - 完整的类型定义和 API
+- **事件系统** - 主题变化的响应式事件通知
+
+### 使用方法
+
+```javascript
+// 获取主题管理器
+const themeManager = window.themeManager;
+
+// 设置主题
+themeManager.setTheme('dark');
+themeManager.toggleTheme();
+
+// 监听主题变化
+window.addEventListener('themechange', event => {
+  console.log('主题已切换到:', event.detail.theme);
+});
+```
 
 ## 🔧 技术栈
 
 - **框架**: Astro 5.12.9 + TypeScript 5.9.2
-- **样式**: Tailwind CSS 4.1.11
+- **样式**: Tailwind CSS 4.1.11 + CSS 自定义属性
+- **主题系统**: 自研主题管理器 + 设计令牌系统
 - **构建**: Vite + ESBuild
 - **测试**: Vitest + Testing Library
 - **代码质量**: ESLint + Prettier + Husky
@@ -192,6 +265,16 @@ npm run preview
 1. **研究所文章**: 在 `src/content/[institute]/` 目录下创建 `.md` 文件
 2. **研究日志**: 在 `src/content/logs/` 目录下创建日志文件
 3. **动态资讯**: 在 `src/content/news/` 目录下创建资讯文件
+4. **产品发布**: 在 `src/content/products/` 目录下创建产品文件
+
+### 内容创建指南
+
+参考 `CONTENT_CREATION_GUIDE.md` 和 `TAG_STANDARDS.md` 了解：
+
+- 📝 **内容类型规范** - 详细的内容分类和格式要求
+- 🏷️ **标签系统** - 统一的标签管理和使用规范
+- ✍️ **写作规范** - 学术写作标准和最佳实践
+- 🔍 **SEO 优化** - 搜索引擎优化指导
 
 ### 内容格式
 
@@ -207,6 +290,10 @@ description:
 publishDate: 2025-01-01
 tags: ['tag1', 'tag2']
 author: 'Pennfly'
+# 根据内容类型添加特定字段
+type: research | announcement | reflection | milestone # 动态资讯
+category: ai | education | philosophy | technology # 研究报告
+mood: thoughtful | critical | optimistic | analytical # 研究日志
 ---
 ```
 
@@ -254,6 +341,39 @@ author: 'Pennfly'
 ## 📄 许可证
 
 本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+
+## 📈 项目状态
+
+### 当前版本: v1.0.0 (生产就绪)
+
+- ✅ **核心功能** - 完整的研究院架构和内容管理
+- ✅ **AI 自动化系统** - 15个钩子 + 4个指导文档，完全部署
+- ✅ **性能优化** - 构建产物 2.62MB，加载时间 < 2s
+- ✅ **可访问性** - WCAG 2.1 AA 标准合规
+- ✅ **代码质量** - TypeScript 严格模式，ESLint + Prettier
+- ✅ **测试覆盖** - 单元测试和集成测试
+- ✅ **安全防护** - 完整的安全检查机制
+- ✅ **文档完善** - 开发指南、使用文档、故障排除
+
+### 下一版本: v1.1.0 (开发中)
+
+- 🎨 **UI 前端优化** - 全面的用户界面和体验优化 (详见
+  [UI 优化规格](docs/ui-frontend-optimization.md))
+  - ✅ **设计令牌系统** - 完整的颜色、字体、间距等设计令牌配置
+  - ✅ **主题系统架构** - 完整的主题管理系统，支持亮色/暗色/高对比度主题
+  - 🚧 **响应式网格系统** - 优化移动端和平板体验，支持更多设备尺寸 (进行中)
+  - 🚧
+    **基础组件库重构** - 使用新设计系统重构 Button、Card、Typography 等组件 (进行中)
+  - 📋 **交互体验优化** - 动画过渡、微交互和用户反馈系统 (待开始)
+  - 📋 **内容展示优化** - 学术内容的最佳呈现方式和阅读体验 (待开始)
+  - 📋 **导航和搜索体验** - 智能搜索界面和内容发现优化 (待开始)
+  - 📋 **性能和加载优化** - 2秒首屏加载目标和60fps流畅体验 (待开始)
+  - 📋 **可访问性增强** - WCAG 2.1 AA+ 标准和辅助技术支持 (待开始)
+  - 📋 **个性化用户偏好** - 主题切换 UI、字体调节、语言设置等 (待开始)
+- 🔍 **搜索功能增强** - Fuse.js 集成和搜索体验优化
+- 🏷️ **标签系统完善** - 统一标签管理和跨研究所筛选
+- 📈 **SEO 深度优化** - 结构化数据和社交媒体优化
+- 🌐 **国际化准备** - 多语言路由和本地化支持
 
 ## 📞 联系方式
 

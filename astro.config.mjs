@@ -1,13 +1,11 @@
 // @ts-check
+import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { resolve } from 'path';
 
-// 学术渲染插件
-import remarkMath from 'remark-math';
-import rehypeKatex from 'rehype-katex';
+// 基础 Markdown 插件
 import remarkGfm from 'remark-gfm';
-import rehypeHighlight from 'rehype-highlight';
 
 // Load environment variables
 const isDev = process.env.NODE_ENV === 'development';
@@ -24,38 +22,24 @@ export default defineConfig({
   site: siteUrl,
   base: '/',
 
+  // 输出配置 - 服务器端渲染
+  output: 'server',
+  adapter: node({
+    mode: 'standalone',
+  }),
+
   // 安全配置
   security: {
     checkOrigin: true,
   },
 
-  // Markdown 配置 - 学术渲染支持
+  // Markdown 配置 - 简化版本
   markdown: {
     remarkPlugins: [
-      remarkMath,
       remarkGfm, // GitHub Flavored Markdown
     ],
-    rehypePlugins: [
-      rehypeKatex,
-      [
-        rehypeHighlight,
-        {
-          // 代码高亮配置
-          detect: true,
-          ignoreMissing: true,
-        },
-      ],
-    ],
-    // 语法高亮主题
-    shikiConfig: {
-      theme: 'github-light',
-      themes: {
-        light: 'github-light',
-        dark: 'github-dark',
-      },
-      wrap: true,
-      transformers: [],
-    },
+    /** 关闭 Shiki，避免 dev/build 时创建多个 highlighter 实例的告警；需要代码块高亮时再改为 shiki/prism */
+    syntaxHighlight: false,
   },
 
   // 构建配置
@@ -101,8 +85,8 @@ export default defineConfig({
       cssMinify: true, // CSS 压缩
       sourcemap: buildSourcemap, // 根据环境变量决定是否生成 sourcemap
       reportCompressedSize: true, // 报告压缩后的大小
-      chunkSizeWarningLimit: 1000, // chunk 大小警告限制 (KB)
-      assetsInlineLimit: 4096, // 内联小于 4KB 的资源
+      chunkSizeWarningLimit: 300, // 进一步降低 chunk 大小警告限制 (KB)
+      assetsInlineLimit: 2048, // 内联小于 2KB 的资源，减少小文件数量
       rollupOptions: {
         output: {
           // 资源文件缓存策略 - 添加哈希用于缓存破坏
@@ -122,32 +106,28 @@ export default defineConfig({
             }
             return `assets/[name].[hash].${ext}`;
           },
-          // 手动代码分割策略
-          manualChunks: (/** @type {string} */ id) => {
+          // 安全的代码分割策略
+          manualChunks: id => {
             // 第三方库分割
             if (id.includes('node_modules')) {
-              if (id.includes('astro')) {
-                return 'vendor-astro';
-              }
-              if (id.includes('tailwindcss')) {
-                return 'vendor-tailwind';
-              }
+              // 搜索相关
+              if (id.includes('fuse.js')) return 'vendor-search';
+              // 图表相关
+              if (id.includes('mermaid')) return 'vendor-mermaid';
+              // Astro保持完整性
+              if (id.includes('astro')) return 'vendor-astro';
+              // 其他第三方库
               return 'vendor';
             }
-            // 工具函数分割
-            if (id.includes('src/utils')) {
-              return 'utils';
-            }
-            // 组件分割
-            if (id.includes('src/components')) {
-              return 'components';
-            }
-            // 布局分割
-            if (id.includes('src/layouts')) {
-              return 'layouts';
-            }
-            // 默认返回 undefined
-            return undefined;
+
+            // 应用代码分割
+            if (id.includes('src/components/admin/')) return 'admin';
+            if (id.includes('src/components/tags/')) return 'tags';
+            if (id.includes('src/components/theme/')) return 'theme';
+            if (id.includes('src/utils/')) return 'utils';
+            if (id.includes('src/content/')) return 'content';
+
+            return null;
           },
           // 压缩选项
           compact: true,
@@ -161,9 +141,16 @@ export default defineConfig({
 
     // 依赖预构建优化
     optimizeDeps: {
-      include: ['tailwindcss'],
+      include: [
+        'tailwindcss',
+        'fuse.js', // 预构建搜索库
+      ],
       // 排除不需要预构建的依赖
-      exclude: [],
+      exclude: [
+        'mermaid', // 大型图表库延迟加载
+      ],
+      // 强制优化某些依赖
+      force: true,
     },
 
     // CSS 配置
@@ -174,6 +161,8 @@ export default defineConfig({
       },
       // PostCSS 配置
       postcss: {},
+      // CSS 代码分割已由 Astro 自动处理
+      // CSS 压缩由 Astro 自动处理
     },
 
     // 静态资源处理

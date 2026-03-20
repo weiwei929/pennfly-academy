@@ -340,7 +340,6 @@ export async function getStreakDays() {
   );
 
   let streak = 0;
-  const today = new Date().toDateString();
 
   for (let i = 0; i < uniqueDates.length; i++) {
     const currentDate = new Date(uniqueDates[i] as string);

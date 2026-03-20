@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from './ArticleCard.astro';
+
+export interface Props {
+  currentArticle: any;
+  collection: string;
+  maxResults?: number;
+}
+
+const { currentArticle, collection, maxResults = 3 } = Astro.props;
+
+const allArticles = await getCollection(collection);
+
+function calculateSimilarity(article1: any, article2: any): number {
+  let score = 0;
+
+  if (article1.slug === article2.slug) return 0;
+
+  const tags1 = new Set(article1.data.tags || []);
+  const tags2 = new Set(article2.data.tags || []);
+  const commonTags = [...tags1].filter(tag => tags2.has(tag));
+  const tagSimilarity = commonTags.length / Math.max(tags1.size, tags2.size, 1);
+  score += tagSimilarity * 0.4;
+
+  if (collection === 'ai' && article1.data.aiField && article2.data.aiField) {
+    if (article1.data.aiField === article2.data.aiField) {
+      score += 0.3;
+    }
+  } else if (
+    collection === 'economics' &&
+    article1.data.analysisType &&
+    article2.data.analysisType
+  ) {
+    if (article1.data.analysisType === article2.data.analysisType) {
+      score += 0.3;
+    }
+  } else if (
+    collection === 'philosophy' &&
+    article1.data.philosophyField &&
+    article2.data.philosophyField
+  ) {
+    if (article1.data.philosophyField === article2.data.philosophyField) {
+      score += 0.3;
+    }
+  }
+
+  if (collection === 'ai' && article1.data.techStack && article2.data.techStack) {
+    const tech1 = new Set(article1.data.techStack);
+    const tech2 = new Set(article2.data.techStack);
+    const commonTech = [...tech1].filter(tech => tech2.has(tech));
+    const techSimilarity = commonTech.length / Math.max(tech1.size, tech2.size, 1);
+    score += techSimilarity * 0.2;
+  }
+
+  const timeDiff = Math.abs(
+    article1.data.publishDate.getTime() - article2.data.publishDate.getTime()
+  );
+  const maxTimeDiff = 365 * 24 * 60 * 60 * 1000;
+  const timeScore = Math.max(0, 1 - timeDiff / maxTimeDiff);
+  score += timeScore * 0.1;
+
+  return score;
+}
+
+const relatedArticles = allArticles
+  .filter(article => !article.data.draft)
+  .map(article => ({
+    article,
+    similarity: calculateSimilarity(currentArticle, article),
+  }))
+  .filter(item => item.similarity > 0)
+  .sort((a, b) => b.similarity - a.similarity)
+  .slice(0, maxResults)
+  .map(item => item.article);
+---
+
+{
+  relatedArticles.length > 0 && (
+    <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+      <h3 class="mb-4 flex items-center text-lg font-semibold text-theme-fg-primary">
+        <svg
+          class="mr-2 h-5 w-5 text-theme-fg-secondary"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        相关文章推荐
+      </h3>
+
+      <div class="space-y-4">
+        {relatedArticles.map(article => (
+          <div class="border-l-2 border-theme-border-strong pl-4 transition-colors hover:border-theme-fg-tertiary">
+            <ArticleCard
+              article={article}
+              collection={collection}
+              variant="compact"
+              showExcerpt={false}
+              showTags={false}
+              showMetadata={true}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 border-t border-theme-border-subtle pt-4">
+        <a
+          href={`/${collection}`}
+          class="inline-flex items-center text-sm font-medium text-theme-fg-secondary transition-colors hover:text-theme-fg-primary"
+        >
+          查看更多文章
+          <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  )
+}

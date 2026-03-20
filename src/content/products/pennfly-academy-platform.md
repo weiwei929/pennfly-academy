@@ -1,20 +1,26 @@
 ---
 title:
-  zh: 'Pennfly Private Academy'
-  en: 'Pennfly Private Academy'
+  zh: Pennfly Private Academy
+  en: Pennfly Private Academy
 description:
-  zh: '个人化私人研究院平台，专注于跨领域学术探索，构建思想与创意的交流空间'
-  en:
-    'A modern private academy website platform providing elegant knowledge
-    presentation and management solutions for individual scholars'
-publishDate: 2024-12-01
-updateDate: 2025-01-12
+  zh: 个人化私人研究院平台，专注于跨领域学术探索，构建思想与创意的交流空间
+  en: >-
+    A modern private academy website platform providing elegant knowledge
+    presentation and management solutions for individual scholars
+publishDate: 2024-12-01T00:00:00.000Z
+updateDate: 2025-01-12T00:00:00.000Z
 draft: false
 featured: true
-tags: ['学术网站', '知识管理', '内容平台']
-author: 'Pennfly'
-summary: '个人化私人研究院平台，支持跨领域学术探索和思想创意交流'
+tags:
+  - 学术网站
+  - 知识管理
+  - 内容平台
+  - 产品介绍
+  - 技术伦理
+author: Pennfly
+summary: 个人化私人研究院平台，支持跨领域学术探索和思想创意交流
 demo: 'https://pennfly-academy.vercel.app'
+readingTime: 4
 ---
 
 ## 产品简介

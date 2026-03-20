@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { calculateReadingTime as calcReadingTime } from './helpers';
 
 export interface ContentMeta {
   readingTime: number;
@@ -18,19 +19,15 @@ export interface SearchIndex {
   publishDate: string;
 }
 
-// 计算阅读时间
+// 计算阅读时间（委托给 helpers.ts 统一实现）
 export function calculateReadingTime(content: string): number {
-  const wordsPerMinute = 200; // 中文阅读速度
-  const wordCount = content.length;
-  return Math.ceil(wordCount / wordsPerMinute);
+  return calcReadingTime(content);
 }
 
 // 提取内容摘要
 export function extractExcerpt(content: string, maxLength: number = 200): string {
   const plainText = content.replace(/[#*`\[\]]/g, '').trim();
-  return plainText.length > maxLength
-    ? plainText.substring(0, maxLength) + '...'
-    : plainText;
+  return plainText.length > maxLength ? plainText.substring(0, maxLength) + '...' : plainText;
 }
 
 // 生成相关文章

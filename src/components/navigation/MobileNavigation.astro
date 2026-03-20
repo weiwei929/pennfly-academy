@@ -1,0 +1,773 @@
+---
+/**
+ * 移动端导航组件
+ * 专门为移动设备优化的导航体验
+ */
+
+interface Props {
+  currentPath?: string;
+  className?: string;
+}
+
+const { currentPath = '', className = '' } = Astro.props;
+
+// 移动端导航项目
+const mobileNavItems = [
+  {
+    label: '首页',
+    href: '/',
+    icon: '🏠',
+    description: '返回首页',
+  },
+  {
+    label: '研究所',
+    href: '/institutes',
+    icon: '🔬',
+    description: '浏览研究所',
+    children: [
+      { label: 'AI研究所', href: '/ai', icon: '🤖' },
+      { label: '经济研究所', href: '/economics', icon: '📊' },
+      { label: '哲学研究所', href: '/philosophy', icon: '🤔' },
+      { label: '未来研究所', href: '/future', icon: '🔮' },
+      { label: '互联网研究所', href: '/internet', icon: '🌐' },
+    ],
+  },
+  {
+    label: '产品',
+    href: '/products',
+    icon: '🛠️',
+    description: '查看产品',
+  },
+  {
+    label: '研究',
+    href: '/research',
+    icon: '📄',
+    description: '研究报告',
+  },
+  {
+    label: '标签',
+    href: '/tags',
+    icon: '🏷️',
+    description: '内容标签',
+  },
+];
+
+// 检查路径是否激活
+function isActive(href: string, currentPath: string): boolean {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class={`mobile-navigation ${className}`} role="navigation" aria-label="移动端导航">
+  <!-- 顶部导航栏 -->
+  <div class="mobile-nav-header">
+    <div class="nav-brand">
+      <a href="/" class="brand-link" aria-label="Pennfly Academy 首页">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-text">Pennfly</span>
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="search-btn" aria-label="搜索" title="搜索内容">
+        <span class="search-icon">🔍</span>
+      </button>
+
+      <button class="menu-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span class="hamburger">
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 全屏菜单 -->
+  <div class="mobile-menu" aria-hidden="true">
+    <div class="menu-content">
+      <!-- 菜单头部 -->
+      <div class="menu-header">
+        <div class="menu-brand">
+          <span class="brand-icon">🎓</span>
+          <span class="brand-text">导航菜单</span>
+        </div>
+        <button class="menu-close" aria-label="关闭菜单">
+          <span class="close-icon">✕</span>
+        </button>
+      </div>
+
+      <!-- 搜索框 -->
+      <div class="menu-search">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="搜索内容..."
+            class="search-input"
+            aria-label="搜索输入框"
+          />
+          <button class="search-submit" aria-label="搜索">
+            <span class="search-icon">🔍</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 导航列表 -->
+      <div class="menu-nav">
+        <ul class="nav-list">
+          {
+            mobileNavItems.map(item => {
+              const itemIsActive = isActive(item.href, currentPath);
+
+              return (
+                <li class="nav-item" key={item.href}>
+                  {item.children ? (
+                    <div class="nav-group">
+                      <button class={`nav-link group-toggle ${itemIsActive ? 'active' : ''}`}>
+                        <div class="link-content">
+                          <span class="nav-icon">{item.icon}</span>
+                          <div class="link-text">
+                            <span class="link-label">{item.label}</span>
+                            <span class="link-desc">{item.description}</span>
+                          </div>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                      </button>
+
+                      <ul class="sub-nav">
+                        {item.children.map(child => {
+                          const childIsActive = isActive(child.href, currentPath);
+                          return (
+                            <li class="sub-nav-item" key={child.href}>
+                              <a
+                                href={child.href}
+                                class={`sub-nav-link ${childIsActive ? 'active' : ''}`}
+                              >
+                                <span class="nav-icon">{child.icon}</span>
+                                <span class="link-label">{child.label}</span>
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ) : (
+                    <a href={item.href} class={`nav-link ${itemIsActive ? 'active' : ''}`}>
+                      <div class="link-content">
+                        <span class="nav-icon">{item.icon}</span>
+                        <div class="link-text">
+                          <span class="link-label">{item.label}</span>
+                          <span class="link-desc">{item.description}</span>
+                        </div>
+                      </div>
+                    </a>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <!-- 菜单底部 -->
+      <div class="menu-footer">
+        <div class="footer-actions">
+          <button class="theme-toggle" aria-label="切换主题">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-text">深色模式</span>
+          </button>
+
+          <a href="/about" class="about-link">
+            <span class="about-icon">ℹ️</span>
+            <span class="about-text">关于我们</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 遮罩层 -->
+  <div class="menu-overlay" aria-hidden="true"></div>
+</nav>
+
+<style>
+  .mobile-navigation {
+    display: block;
+  }
+
+  /* 顶部导航栏 */
+  .mobile-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-brand .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .brand-icon {
+    font-size: 1.5rem;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .search-btn,
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: none;
+    border: none;
+    border-radius: 0.5rem;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .search-btn:hover,
+  .menu-toggle:hover {
+    background-color: #f1f5f9;
+    color: #3b82f6;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .line {
+    width: 1.25rem;
+    height: 0.125rem;
+    background-color: currentColor;
+    border-radius: 0.0625rem;
+    transition: all 0.3s ease;
+  }
+
+  /* 全屏菜单 */
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 1000;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .mobile-menu.active {
+    transform: translateY(0);
+  }
+
+  .menu-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .menu-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .menu-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: none;
+    border: none;
+    border-radius: 0.5rem;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 1.25rem;
+  }
+
+  /* 搜索框 */
+  .menu-search {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #1e293b;
+    outline: none;
+  }
+
+  .search-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .search-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background: #3b82f6;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .search-submit:hover {
+    background: #2563eb;
+  }
+
+  /* 导航列表 */
+  .menu-nav {
+    flex: 1;
+    padding: 1rem 0;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    margin-bottom: 0.5rem;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    color: #64748b;
+    text-decoration: none;
+    border-radius: 0.75rem;
+    margin: 0 1rem;
+    transition: all 0.2s ease;
+    background: none;
+    border: none;
+    width: calc(100% - 2rem);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .nav-link:hover {
+    background-color: #f8fafc;
+    color: #3b82f6;
+  }
+
+  .nav-link.active {
+    background-color: #dbeafe;
+    color: #3b82f6;
+  }
+
+  .link-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  .nav-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .link-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .link-label {
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .link-desc {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    line-height: 1.2;
+  }
+
+  .expand-icon {
+    font-size: 0.875rem;
+    transition: transform 0.2s ease;
+  }
+
+  /* 子导航 */
+  .sub-nav {
+    list-style: none;
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+    background: #f8fafc;
+    border-radius: 0.75rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease;
+  }
+
+  .sub-nav.expanded {
+    max-height: 500px;
+  }
+
+  .sub-nav-item {
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .sub-nav-item:last-child {
+    border-bottom: none;
+  }
+
+  .sub-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+  }
+
+  .sub-nav-link:hover {
+    background-color: #e2e8f0;
+    color: #3b82f6;
+  }
+
+  .sub-nav-link.active {
+    background-color: #dbeafe;
+    color: #3b82f6;
+    font-weight: 500;
+  }
+
+  /* 菜单底部 */
+  .menu-footer {
+    padding: 1rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .footer-actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .theme-toggle,
+  .about-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    flex: 1;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover,
+  .about-link:hover {
+    background-color: #e2e8f0;
+    color: #3b82f6;
+  }
+
+  /* 遮罩层 */
+  .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 响应式设计 */
+  @media (min-width: 768px) {
+    .mobile-navigation {
+      display: none;
+    }
+  }
+
+  /* 深色模式 */
+  @media (prefers-color-scheme: dark) {
+    .mobile-nav-header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom-color: #334155;
+    }
+
+    .brand-link {
+      color: #f1f5f9;
+    }
+
+    .mobile-menu {
+      background: #0f172a;
+    }
+
+    .menu-brand {
+      color: #f1f5f9;
+    }
+
+    .search-box {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    .search-input {
+      color: #f1f5f9;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .nav-link {
+      color: #94a3b8;
+    }
+
+    .nav-link:hover {
+      background-color: #1e293b;
+      color: #60a5fa;
+    }
+
+    .nav-link.active {
+      background-color: #1e3a8a;
+      color: #60a5fa;
+    }
+
+    .link-desc {
+      color: #64748b;
+    }
+
+    .sub-nav {
+      background: #1e293b;
+    }
+
+    .sub-nav-link {
+      color: #94a3b8;
+    }
+
+    .sub-nav-link:hover {
+      background-color: #334155;
+      color: #60a5fa;
+    }
+
+    .sub-nav-link.active {
+      background-color: #1e3a8a;
+      color: #60a5fa;
+    }
+
+    .theme-toggle,
+    .about-link {
+      background: #1e293b;
+      border-color: #334155;
+      color: #94a3b8;
+    }
+
+    .theme-toggle:hover,
+    .about-link:hover {
+      background-color: #334155;
+      color: #60a5fa;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuClose = document.querySelector('.menu-close');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const menuOverlay = document.querySelector('.menu-overlay');
+    const hamburgerLines = document.querySelectorAll('.line');
+
+    function toggleMenu() {
+      const isActive = mobileMenu?.classList.contains('active');
+
+      if (isActive) {
+        mobileMenu?.classList.remove('active');
+        menuOverlay?.classList.remove('active');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+        mobileMenu?.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+
+        // 重置汉堡菜单
+        hamburgerLines.forEach(line => {
+          (line as HTMLElement).style.transform = '';
+        });
+      } else {
+        mobileMenu?.classList.add('active');
+        menuOverlay?.classList.add('active');
+        menuToggle?.setAttribute('aria-expanded', 'true');
+        mobileMenu?.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // 汉堡菜单变X
+        hamburgerLines.forEach((line, index) => {
+          const htmlLine = line as HTMLElement;
+          if (index === 0) {
+            htmlLine.style.transform = 'rotate(45deg) translate(0.3rem, 0.3rem)';
+          } else if (index === 1) {
+            htmlLine.style.opacity = '0';
+          } else if (index === 2) {
+            htmlLine.style.transform = 'rotate(-45deg) translate(0.3rem, -0.3rem)';
+          }
+        });
+      }
+    }
+
+    menuToggle?.addEventListener('click', toggleMenu);
+    menuClose?.addEventListener('click', toggleMenu);
+    menuOverlay?.addEventListener('click', toggleMenu);
+
+    // 子菜单展开/收起
+    const groupToggles = document.querySelectorAll('.group-toggle');
+    groupToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const subNav = toggle.parentElement?.querySelector('.sub-nav');
+        const expandIcon = toggle.querySelector('.expand-icon');
+
+        if (subNav && expandIcon) {
+          const isExpanded = subNav.classList.contains('expanded');
+
+          if (isExpanded) {
+            subNav.classList.remove('expanded');
+            (expandIcon as HTMLElement).style.transform = '';
+          } else {
+            subNav.classList.add('expanded');
+            (expandIcon as HTMLElement).style.transform = 'rotate(180deg)';
+          }
+        }
+      });
+    });
+
+    // 搜索功能
+    const searchBtn = document.querySelector('.search-btn');
+    const searchSubmit = document.querySelector('.search-submit');
+    const searchInput = document.querySelector('.search-input') as HTMLInputElement;
+
+    function performSearch() {
+      const query = searchInput?.value.trim();
+      if (query) {
+        window.location.href = `/search?q=${encodeURIComponent(query)}`;
+      }
+    }
+
+    searchBtn?.addEventListener('click', () => {
+      toggleMenu();
+      setTimeout(() => {
+        searchInput?.focus();
+      }, 300);
+    });
+
+    searchSubmit?.addEventListener('click', performSearch);
+
+    searchInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+
+    // 主题切换
+    const themeToggle = document.querySelector('.theme-toggle');
+    const themeIcon = themeToggle?.querySelector('.theme-icon');
+    const themeText = themeToggle?.querySelector('.theme-text');
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        if (themeIcon) themeIcon.textContent = '🌙';
+        if (themeText) themeText.textContent = '深色模式';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        if (themeIcon) themeIcon.textContent = '☀️';
+        if (themeText) themeText.textContent = '浅色模式';
+      }
+    });
+
+    // 初始化主题
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      document.documentElement.classList.add('dark');
+      if (themeIcon) themeIcon.textContent = '☀️';
+      if (themeText) themeText.textContent = '浅色模式';
+    }
+
+    // 键盘导航
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileMenu?.classList.contains('active')) {
+        toggleMenu();
+      }
+    });
+  });
+</script>

@@ -1,6 +1,12 @@
 ---
-import MainNavigation from '../components/navigation/MainNavigation.astro';
-import AccessibilityTools from '../components/accessibility/AccessibilityTools.astro';
+import SidebarNav from '../components/layout/SidebarNav.astro';
+import RightSidebar from '../components/layout/RightSidebar.astro';
+import ResourcePreloader from '../components/performance/ResourcePreloader.astro';
+import CriticalCSS from '../components/performance/CriticalCSS.astro';
+import LazyLoader from '../components/performance/LazyLoader.astro';
+// AccessibilityTools 已删除
+import '../styles/themes.css';
+import '../styles/design-system.css';
 import '../styles/academic.css';
 import '../styles/global.css';
 import '../styles/accessibility.css';
@@ -9,14 +15,40 @@ import '../styles/performance.css';
 export interface Props {
   title?: string;
   description?: string;
-  showAccessibilityTools?: boolean;
+  // showAccessibilityTools 已删除
+  canonicalUrl?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  keywords?: string[];
+  author?: string;
+  publishDate?: Date;
+  updateDate?: Date;
+  structuredData?: Record<string, any> | Array<Record<string, any>>;
+  noindex?: boolean;
+  /** 为 true 时不渲染右侧栏（如后台管理页需要更宽主栏时） */
+  hideRightSidebar?: boolean;
 }
 
 const {
   title = 'Pennfly Private Academy',
   description = '个人化私人研究院 · 跨领域学术探索 · 思想与创意的交流平台',
-  showAccessibilityTools = true,
+  // showAccessibilityTools 已删除
+  canonicalUrl,
+  ogImage,
+  ogType = 'website',
+  keywords = [],
+  author = 'Pennfly',
+  publishDate,
+  updateDate,
+  structuredData,
+  noindex = false,
+  hideRightSidebar = false,
 } = Astro.props;
+
+// 生成完整的页面 URL
+const currentUrl = canonicalUrl || new URL(Astro.url.pathname, Astro.site).toString();
+const defaultOgImage = new URL('/images/og-default.jpg', Astro.site).toString();
+const pageOgImage = ogImage || defaultOgImage;
 ---
 
 <!doctype html>
@@ -29,12 +61,90 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
+    <!-- SEO 基础标签 -->
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    {author && <meta name="author" content={author} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <!-- Canonical URL -->
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph 标签 -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:image" content={pageOgImage} />
+    <meta property="og:site_name" content="Pennfly Private Academy" />
+    <meta property="og:locale" content="zh_CN" />
+
+    <!-- Twitter Card 标签 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={pageOgImage} />
+
+    <!-- 发布和更新日期 -->
+    {publishDate && <meta property="article:published_time" content={publishDate.toISOString()} />}
+    {updateDate && <meta property="article:modified_time" content={updateDate.toISOString()} />}
+    {author && <meta property="article:author" content={author} />}
+
+    <!-- 结构化数据 -->
+    {
+      structuredData &&
+        (Array.isArray(structuredData) ? (
+          structuredData.map((data, index) => (
+            <script
+              key={index}
+              type="application/ld+json"
+              is:inline
+              set:html={JSON.stringify(data)}
+            />
+          ))
+        ) : (
+          <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+        ))
+    }
+
+    <!-- 移动端主题色 -->
+    <meta name="theme-color" content="#18181b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- 搜索引擎优化 -->
+    <meta
+      name="googlebot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta
+      name="bingbot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+
+    <!-- 额外的 head 内容 -->
+    <slot name="head" />
+
     <!-- 性能优化：DNS 预解析 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="//fonts.googleapis.com" />
     <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
 
+    <!-- Google Fonts: Inter & Newsreader -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
     <!-- 性能优化：预加载关键资源 -->
     <link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
+
+    <!-- RSS 订阅 -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Pennfly Private Academy RSS Feed"
+      href="/rss.xml"
+    />
 
     <!-- 内容安全策略 -->
     <meta
@@ -60,8 +170,31 @@ const {
           'Helvetica Neue', Arial, sans-serif;
       }
     </style>
+
+    <!-- 主题初始化脚本 - 防止闪烁 -->
+    <script is:inline>
+      (function () {
+        const savedTheme = localStorage.getItem('theme');
+        /* 默认浅色主题，与「白底 + slate 极简」首页一致；若需跟随系统可改为 prefers-color-scheme */
+        const theme = savedTheme || 'light';
+
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        /* 与 ThemeToggle、Tailwind darkMode 保持一致 */
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <!-- 性能优化组件 -->
+    <ResourcePreloader />
+    <CriticalCSS />
   </head>
-  <body class="min-h-screen bg-gray-50 text-gray-900">
+  <body
+    class="min-h-screen bg-theme-bg-primary text-theme-fg-primary antialiased transition-colors duration-300"
+  >
     <!-- 跳转链接（屏幕阅读器和键盘用户） -->
     <div class="skip-links">
       <a href="#main-content" class="skip-link"> 跳转到主内容 </a>
@@ -69,53 +202,49 @@ const {
       <a href="#footer" class="skip-link"> 跳转到页脚 </a>
     </div>
 
-    <!-- 导航栏 -->
-    <div id="navigation" role="banner">
-      <MainNavigation />
+    <!-- 三栏布局：满屏显示 -->
+    <div id="app-layout" class="flex min-h-screen w-full">
+      <!-- 左侧导航栏 -->
+      <!-- 整列铺底 + 右边框：避免侧栏 aside 仅内容高度时下方透出 body 暗色（「窗口」感） -->
+      <div
+        id="navigation"
+        class="flex min-h-screen w-52 shrink-0 flex-col border-r border-zinc-300 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900"
+        role="banner"
+      >
+        <SidebarNav />
+      </div>
+
+      <!-- 中间主内容区：白底与两侧灰栏形成区隔 -->
+      <div class="flex min-w-0 flex-1 flex-col bg-white dark:bg-zinc-950">
+        <main
+          id="main-content"
+          class="min-h-0 flex-1 px-4 py-6 lg:px-6"
+          role="main"
+          tabindex="-1"
+        >
+          <slot />
+        </main>
+
+        <!-- 页脚 -->
+        <footer id="footer" class="mt-auto border-t border-theme-border-subtle px-4 py-6" role="contentinfo">
+          <div class="text-center text-sm text-theme-fg-secondary">
+            <p>&copy; {new Date().getFullYear()} Pennfly Private Academy. 保留所有权利。</p>
+          </div>
+        </footer>
+      </div>
+
+      <!-- 右侧栏 -->
+      {!hideRightSidebar && <RightSidebar />}
     </div>
 
-    <!-- 主要内容 -->
-    <main id="main-content" class="container mx-auto max-w-6xl px-4 py-8" role="main" tabindex="-1">
-      <slot />
-    </main>
+    <!-- 可访问性工具已删除 -->
 
-    <!-- 页脚 -->
-    <footer id="footer" class="mt-12 border-t border-gray-200 bg-gray-100 py-8" role="contentinfo">
-      <div class="container mx-auto px-4 text-center text-gray-600">
-        <p>&copy; {new Date().getFullYear()} Pennfly Private Academy. 保留所有权利。</p>
-      </div>
-    </footer>
-
-    <!-- 可访问性工具 -->
-    {showAccessibilityTools && <AccessibilityTools />}
-
-    <!-- 性能监控（仅开发环境） -->
-    {import.meta.env.DEV && (
-      <div id="performance-panel" class="performance-panel">
-        <h3>⚡ 性能监控</h3>
-        <div class="metric">
-          <span>FCP:</span>
-          <span id="fcp-value" class="metric-value">-</span>
-        </div>
-        <div class="metric">
-          <span>LCP:</span>
-          <span id="lcp-value" class="metric-value">-</span>
-        </div>
-        <div class="metric">
-          <span>FID:</span>
-          <span id="fid-value" class="metric-value">-</span>
-        </div>
-        <div class="metric">
-          <span>CLS:</span>
-          <span id="cls-value" class="metric-value">-</span>
-        </div>
-      </div>
-    )}
+    <!-- 性能监控已删除 -->
 
     <!-- 返回顶部按钮 -->
     <button
       id="back-to-top"
-      class="invisible fixed right-6 bottom-6 rounded-full bg-blue-600 p-3 text-white opacity-0 shadow-lg transition-all duration-300 hover:bg-blue-700"
+      class="invisible fixed right-6 bottom-6 rounded-full border border-theme-border-strong bg-theme-bg-elevated p-3 text-theme-fg-primary opacity-0 shadow-theme-md transition-all duration-300 hover:bg-theme-bg-tertiary"
       aria-label="返回页面顶部"
       title="返回顶部"
     >
@@ -127,9 +256,10 @@ const {
           d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
       </svg>
     </button>
-  </body>
 
-  <style>
+    <!-- 性能优化：懒加载 -->
+    <LazyLoader />
+  </body><style>
     /* 跳转链接样式 */
     .skip-links {
       position: absolute;
@@ -216,12 +346,16 @@ const {
   </style>
 
   <script>
+    // SEO 检查器（仅在开发环境）
+    if (import.meta.env.DEV) {
+      import('/src/utils/seoChecker.js').then(({ ClientSEOChecker }) => {
+        new ClientSEOChecker();
+      });
+    }
+
     // 性能优化功能
     document.addEventListener('DOMContentLoaded', () => {
-      // 初始化性能监控
-      if (import.meta.env.DEV) {
-        initPerformanceMonitoring();
-      }
+      // 性能监控已删除
 
       // 初始化图片懒加载
       initImageLazyLoading();
@@ -275,90 +409,31 @@ const {
       });
     });
 
-    // 性能监控函数
-    function initPerformanceMonitoring() {
-      const panel = document.getElementById('performance-panel');
-      if (!panel) return;
-
-      // 显示性能面板
-      setTimeout(() => panel.classList.add('visible'), 1000);
-
-      // 监控 Web Vitals
-      if ('PerformanceObserver' in window) {
-        // First Contentful Paint
-        new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) {
-            if (entry.name === 'first-contentful-paint') {
-              updateMetric('fcp-value', entry.startTime);
-            }
-          }
-        }).observe({ entryTypes: ['paint'] });
-
-        // Largest Contentful Paint
-        new PerformanceObserver((list) => {
-          const entries = list.getEntries();
-          const lastEntry = entries[entries.length - 1];
-          updateMetric('lcp-value', lastEntry.startTime);
-        }).observe({ entryTypes: ['largest-contentful-paint'] });
-
-        // First Input Delay
-        new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) {
-            updateMetric('fid-value', entry.processingStart - entry.startTime);
-          }
-        }).observe({ entryTypes: ['first-input'] });
-
-        // Cumulative Layout Shift
-        let clsValue = 0;
-        new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) {
-            if (!entry.hadRecentInput) {
-              clsValue += entry.value;
-              updateMetric('cls-value', clsValue);
-            }
-          }
-        }).observe({ entryTypes: ['layout-shift'] });
-      }
-    }
-
-    function updateMetric(elementId, value) {
-      const element = document.getElementById(elementId);
-      if (element) {
-        const formattedValue = typeof value === 'number' ? value.toFixed(2) + 'ms' : value;
-        element.textContent = formattedValue;
-        
-        // 根据性能指标设置颜色
-        element.className = 'metric-value';
-        if (elementId === 'fcp-value' && value < 1800) element.className = 'metric-good';
-        if (elementId === 'lcp-value' && value < 2500) element.className = 'metric-good';
-        if (elementId === 'fid-value' && value < 100) element.className = 'metric-good';
-        if (elementId === 'cls-value' && value < 0.1) element.className = 'metric-good';
-        
-        if (elementId === 'fcp-value' && value > 3000) element.className = 'metric-error';
-        if (elementId === 'lcp-value' && value > 4000) element.className = 'metric-error';
-        if (elementId === 'fid-value' && value > 300) element.className = 'metric-error';
-        if (elementId === 'cls-value' && value > 0.25) element.className = 'metric-error';
-      }
-    }
+    // 性能监控已删除 - 对静态内容网站不必要
 
     // 图片懒加载
     function initImageLazyLoading() {
       const images = document.querySelectorAll('img[data-src]');
-      
+
       if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const img = entry.target;
-              img.src = img.dataset.src;
-              img.classList.remove('lazy-loading');
-              img.classList.add('lazy-loaded');
-              imageObserver.unobserve(img);
-            }
-          });
-        }, {
-          rootMargin: '50px'
-        });
+        const imageObserver = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const img = entry.target as HTMLImageElement;
+                if (img.dataset.src) {
+                  img.src = img.dataset.src;
+                }
+                img.classList.remove('lazy-loading');
+                img.classList.add('lazy-loaded');
+                imageObserver.unobserve(img);
+              }
+            });
+          },
+          {
+            rootMargin: '50px',
+          }
+        );
 
         images.forEach(img => {
           img.classList.add('lazy-loading');
@@ -367,8 +442,11 @@ const {
       } else {
         // 降级处理
         images.forEach(img => {
-          img.src = img.dataset.src;
-          img.classList.add('lazy-loaded');
+          const imgElement = img as HTMLImageElement;
+          if (imgElement.dataset.src) {
+            imgElement.src = imgElement.dataset.src;
+          }
+          imgElement.classList.add('lazy-loaded');
         });
       }
     }
@@ -379,7 +457,7 @@ const {
       const preconnectDomains = [
         'https://fonts.googleapis.com',
         'https://fonts.gstatic.com',
-        'https://cdn.jsdelivr.net'
+        'https://cdn.jsdelivr.net',
       ];
 
       preconnectDomains.forEach(domain => {
@@ -399,7 +477,7 @@ const {
       }
     }
 
-    function prefetchPage(href) {
+    function prefetchPage(href: string) {
       const link = document.createElement('link');
       link.rel = 'prefetch';
       link.href = href;

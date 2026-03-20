@@ -1,17 +1,26 @@
 ---
 title:
-  zh: '数字经济发展趋势分析'
-  en: 'Digital Economy Development Trends Analysis'
+  zh: 数字经济发展趋势分析
+  en: Digital Economy Development Trends Analysis
 description:
-  zh: '从多个维度分析数字经济的发展现状、驱动因素和未来趋势'
-  en:
-    'Multi-dimensional analysis of digital economy development status, driving
-    factors and future trends'
-publishDate: 2025-01-01
-tags: ['数字经济', '趋势分析', '技术创新']
-analysisType: 'market'
-dataSource: '公开数据整理分析'
+  zh: 从多个维度分析数字经济的发展现状、驱动因素和未来趋势
+  en: >-
+    Multi-dimensional analysis of digital economy development status, driving
+    factors and future trends
+publishDate: 2025-01-01T00:00:00.000Z
+tags:
+  - 经济分析
+  - 趋势预测
+  - 创新
+  - 数据分析
+  - 实证研究
+analysisType: market
+dataSource: 公开数据整理分析
 featured: true
+summary: 数字经济正从数字化转型向数字原生演进，AI、区块链、物联网等技术融合将重塑经济结构，创造新的价值创造模式
+author: Pennfly
+draft: false
+readingTime: 3
 ---
 
 # 数字经济发展趋势分析

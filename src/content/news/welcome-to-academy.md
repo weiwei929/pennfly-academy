@@ -1,17 +1,24 @@
 ---
 title:
-  zh: '欢迎来到 Pennfly Private Academy'
-  en: 'Welcome to Pennfly Private Academy'
+  zh: 欢迎来到 Pennfly Private Academy
+  en: Welcome to Pennfly Private Academy
 description:
-  zh: '私人研究院正式启动，开启学术探索之旅'
-  en:
-    'Private Academy officially launched, beginning the journey of academic
-    exploration'
-publishDate: 2025-01-01
-type: 'announcement'
+  zh: 私人研究院正式启动，开启学术探索之旅
+  en: >-
+    Private Academy officially launched, beginning the journey of academic
+    exploration
+publishDate: 2025-01-01T00:00:00.000Z
+type: announcement
 featured: true
-tags: ['公告', '启动', '研究院']
-summary: 'Pennfly Private Academy 正式成立，致力于跨领域学术研究和思想交流。'
+tags:
+  - 公告
+  - 启动
+  - 研究院
+  - 产品介绍
+summary: Pennfly Private Academy 正式成立，致力于跨领域学术研究和思想交流。
+author: Pennfly
+draft: false
+readingTime: 1
 ---
 
 # 欢迎来到 Pennfly Private Academy

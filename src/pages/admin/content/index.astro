@@ -1,0 +1,495 @@
+---
+/**
+ * 内容管理主页面
+ * 显示内容列表和管理功能
+ */
+export const prerender = false;
+
+import ContentList from '../../../components/admin/ContentList.astro';
+import AdminToolbar from '../../../components/admin/AdminToolbar.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { contentManager } from '../../../utils/contentManager';
+
+// 获取内容统计
+const stats = contentManager
+  ? await contentManager.getContentStats()
+  : {
+      total: 0,
+      published: 0,
+      drafts: 0,
+      featured: 0,
+      byCollection: {},
+      byAuthor: {},
+      recentActivity: [],
+    };
+
+// 页面元数据
+const title = '内容管理 - Pennfly Private Academy';
+const description = '管理和编辑学院的所有内容';
+---
+
+<Layout title={title} description={description} hideRightSidebar>
+  <main class="content-management-page">
+    <div class="container">
+      <AdminToolbar />
+      <!-- 页面头部 -->
+      <header class="page-header">
+        <div class="header-content">
+          <h1 class="page-title">
+            <span class="title-icon">📝</span>
+            内容管理
+          </h1>
+          <p class="page-description">管理和编辑学院的所有内容，包括文章、研究报告、日志等</p>
+        </div>
+        <div class="header-actions">
+          <a href="/admin/content/create" class="btn btn--primary">
+            <span class="btn-icon">➕</span>
+            新建内容
+          </a>
+          <a href="/admin" class="btn btn--secondary">
+            <span class="btn-icon">🏠</span>
+            返回后台
+          </a>
+        </div>
+      </header>
+
+      <!-- 统计概览 -->
+      <section class="stats-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+              <div class="stat-number">{stats.total}</div>
+              <div class="stat-label">总内容数</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <div class="stat-number">{stats.published}</div>
+              <div class="stat-label">已发布</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-content">
+              <div class="stat-number">{stats.drafts}</div>
+              <div class="stat-label">草稿</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-content">
+              <div class="stat-number">{stats.featured}</div>
+              <div class="stat-label">特色内容</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 按集合统计 -->
+      <section class="collection-stats">
+        <h2 class="section-title">
+          <span class="title-icon">📂</span>
+          集合统计
+        </h2>
+        <div class="collection-grid">
+          {
+            Object.entries(stats.byCollection).map(([collection, count]) => (
+              <div class="collection-card">
+                <div class="collection-header">
+                  <span class="collection-icon">
+                    {collection === 'news' && '📰'}
+                    {collection === 'logs' && '📔'}
+                    {collection === 'research' && '📊'}
+                    {collection === 'reflections' && '💭'}
+                    {collection === 'economics' && '💰'}
+                    {collection === 'philosophy' && '🤔'}
+                    {collection === 'internet' && '🌐'}
+                    {collection === 'ai' && '🤖'}
+                    {collection === 'future' && '🔮'}
+                    {collection === 'products' && '🛠️'}
+                  </span>
+                  <span class="collection-name">
+                    {collection === 'news' && '动态资讯'}
+                    {collection === 'logs' && '研究日志'}
+                    {collection === 'research' && '研究报告'}
+                    {collection === 'reflections' && '反思记录'}
+                    {collection === 'economics' && '经济研究'}
+                    {collection === 'philosophy' && '哲学研究'}
+                    {collection === 'internet' && '互联网研究'}
+                    {collection === 'ai' && 'AI研究'}
+                    {collection === 'future' && '未来研究'}
+                    {collection === 'products' && '产品发布'}
+                  </span>
+                </div>
+                <div class="collection-count">{count}</div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 最近活动 -->
+      <section class="recent-activity">
+        <h2 class="section-title">
+          <span class="title-icon">🕒</span>
+          最近活动
+        </h2>
+        <div class="activity-list">
+          {
+            stats.recentActivity.slice(0, 10).map(activity => (
+              <div class="activity-item">
+                <div class="activity-icon">{activity.action === '创建' ? '➕' : '✏️'}</div>
+                <div class="activity-content">
+                  <div class="activity-text">
+                    <span class="activity-action">{activity.action}</span>
+                    了内容：
+                    <span class="activity-title">{activity.content}</span>
+                  </div>
+                  <div class="activity-date">
+                    {new Date(activity.date).toLocaleDateString('zh-CN', {
+                      year: 'numeric',
+                      month: '2-digit',
+                      day: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 内容列表 -->
+      <section class="content-list-section">
+        <h2 class="section-title">
+          <span class="title-icon">📋</span>
+          内容列表
+        </h2>
+        <ContentList showFilters={true} showActions={true} />
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .content-management-page {
+    min-height: 100vh;
+    background: var(--color-background-primary);
+    padding: 2rem 0;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: var(--color-background-elevated);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-default);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-content {
+    flex: 1;
+  }
+
+  .page-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-foreground-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .title-icon {
+    font-size: 1.75rem;
+  }
+
+  .page-description {
+    color: var(--color-foreground-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn--primary {
+    background: var(--color-brand-primary);
+    color: var(--color-foreground-inverse);
+  }
+
+  .btn--primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn--secondary {
+    background: var(--color-background-secondary);
+    color: var(--color-foreground-secondary);
+    border: 1px solid var(--color-border-default);
+  }
+
+  .btn--secondary:hover {
+    background: var(--color-background-tertiary);
+    color: var(--color-foreground-primary);
+  }
+
+  .btn-icon {
+    font-size: 1rem;
+  }
+
+  .stats-overview {
+    margin-bottom: 2rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-background-elevated);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-default);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-icon {
+    font-size: 2rem;
+    opacity: 0.8;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-foreground-primary);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-foreground-secondary);
+    margin-top: 0.25rem;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-foreground-primary);
+    margin-bottom: 1rem;
+  }
+
+  .collection-stats {
+    margin-bottom: 2rem;
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .collection-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--color-background-elevated);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-default);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+
+  .collection-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .collection-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .collection-icon {
+    font-size: 2rem;
+  }
+
+  .collection-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-foreground-secondary);
+    text-align: center;
+  }
+
+  .collection-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-foreground-primary);
+  }
+
+  .recent-activity {
+    margin-bottom: 2rem;
+  }
+
+  .activity-list {
+    background: var(--color-background-elevated);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-default);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    transition: background-color 0.2s ease;
+  }
+
+  .activity-item:hover {
+    background: var(--color-background-secondary);
+  }
+
+  .activity-item:last-child {
+    border-bottom: none;
+  }
+
+  .activity-icon {
+    font-size: 1.25rem;
+    opacity: 0.7;
+  }
+
+  .activity-content {
+    flex: 1;
+  }
+
+  .activity-text {
+    font-size: 0.875rem;
+    color: var(--color-foreground-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .activity-action {
+    font-weight: 500;
+    color: var(--color-link);
+  }
+
+  .activity-title {
+    font-weight: 500;
+    color: var(--color-foreground-primary);
+  }
+
+  .activity-date {
+    font-size: 0.75rem;
+    color: var(--color-foreground-tertiary);
+  }
+
+  .content-list-section {
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 1024px) {
+    .page-header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .header-actions {
+      justify-content: center;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .collection-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .content-management-page {
+      padding: 1rem 0;
+    }
+
+    .container {
+      padding: 0 0.75rem;
+    }
+
+    .page-header {
+      padding: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .collection-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-item {
+      padding: 0.75rem 1rem;
+    }
+  }
+</style>

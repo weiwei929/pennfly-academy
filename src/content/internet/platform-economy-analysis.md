@@ -1,32 +1,35 @@
 ---
 title:
-  zh: '平台经济的双刃剑：机遇与挑战并存'
+  zh: 平台经济的双刃剑：机遇与挑战并存
   en: 'The Double-Edged Sword of Platform Economy: Opportunities and Challenges'
 description:
-  zh: '深入分析平台经济模式的发展现状、商业逻辑以及对传统经济结构的影响，探讨其带来的机遇与挑战'
-  en:
-    'In-depth analysis of the development status, business logic, and impact on
-    traditional economic structures of platform economy models'
-publishDate: 2025-01-12
-updateDate: 2025-01-12
+  zh: 深入分析平台经济模式的发展现状、商业逻辑以及对传统经济结构的影响，探讨其带来的机遇与挑战
+  en: >-
+    In-depth analysis of the development status, business logic, and impact on
+    traditional economic structures of platform economy models
+publishDate: 2025-01-12T00:00:00.000Z
+updateDate: 2025-01-12T00:00:00.000Z
 draft: false
 featured: true
-tags: ['平台经济', '数字化转型', '商业模式', '网络效应', '数据经济']
-author: 'Pennfly'
+tags:
+  - 互联网研究
+  - 商业模式
+  - 数据经济
+  - 产品介绍
+  - AI工具
+author: Pennfly
 readingTime: 12
-industry: 'social'
+industry: social
 companies:
-  [
-    '阿里巴巴',
-    '腾讯',
-    '美团',
-    '滴滴',
-    '字节跳动',
-    'Amazon',
-    'Google',
-    'Facebook',
-  ]
-summary: '平台经济作为数字时代的重要商业模式，正在重塑全球经济格局。本文分析了平台经济的核心特征、发展趋势以及面临的监管挑战。'
+  - 阿里巴巴
+  - 腾讯
+  - 美团
+  - 滴滴
+  - 字节跳动
+  - Amazon
+  - Google
+  - Facebook
+summary: 平台经济作为数字时代的重要商业模式，正在重塑全球经济格局。本文分析了平台经济的核心特征、发展趋势以及面临的监管挑战。
 ---
 
 # 平台经济的双刃剑：机遇与挑战并存
