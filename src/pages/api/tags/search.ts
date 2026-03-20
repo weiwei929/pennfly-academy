@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ url }) => {
   try {
     const searchParams = new URL(url).searchParams;
     const query = searchParams.get('q');
-    const limit = parseInt(searchParams.get('limit') || '10');
+    const limit = parseInt(searchParams.get('limit') || '10', 10);
     const category = searchParams.get('category');
 
     if (!query || query.trim().length === 0) {

@@ -1,5 +1,5 @@
 /// <reference types="astro/client" />
-
+/* eslint-disable @typescript-eslint/no-unused-vars -- 接口合并增强 ImportMeta，非「未使用变量」 */
 // Astro 环境变量类型声明
 interface ImportMetaEnv {
   readonly DEV: boolean;

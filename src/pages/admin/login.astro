@@ -20,6 +20,17 @@ const passwordConfigured = isAdminPasswordConfigured();
       <p class="mt-2 text-sm text-theme-fg-secondary">请输入账号密码以继续。</p>
 
       {
+        !passwordConfigured && (
+          <p class="mt-4 rounded-sm border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
+            尚未配置后台密码：请复制 <code class="rounded bg-white/60 px-1 dark:bg-black/20">.env.example</code> 为{' '}
+            <code class="rounded bg-white/60 px-1 dark:bg-black/20">.env</code>，设置{' '}
+            <code class="rounded bg-white/60 px-1 dark:bg-black/20">ADMIN_PASSWORD</code> 后重启{' '}
+            <code class="rounded bg-white/60 px-1 dark:bg-black/20">npm run dev</code>。
+          </p>
+        )
+      }
+
+      {
         err && (
           <p class="mt-4 rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200">
             用户名或密码错误，请重试。

@@ -5,6 +5,14 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.3] - 2026-03-19
+
+### 🔧 质量与构建
+
+- **ESLint**：对 `*.ts`/`*.js` 关闭与 `@typescript-eslint/no-unused-vars` 重复的 `no-unused-vars`；补充 `localStorage`/`sessionStorage` 全局；测试文件关闭 `no-script-url`（安全测试用例）。
+- **零 error**：修复 `parseInt` radix、`wrap-iife`、`prototype.astro` 中 `tailwind` 全局、`astro-env.d.ts` 声明、`ArticlePage` 可选 `catch` 等；**`npm run build`**（含 `prebuild` 的 `lint:check`）可通过。
+- **登录页**：恢复未配置 `ADMIN_PASSWORD` 时的黄色提示块。
+
 ## [1.5.2] - 2026-03-19
 
 ### 🧹 工具链精简

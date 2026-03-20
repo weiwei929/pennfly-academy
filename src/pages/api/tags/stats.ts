@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ url }) => {
     const searchParams = new URL(url).searchParams;
     const category = searchParams.get('category');
     const includeRelated = searchParams.get('includeRelated') === 'true';
-    const limit = parseInt(searchParams.get('limit') || '20');
+    const limit = parseInt(searchParams.get('limit') || '20', 10);
 
     // 获取标签统计
     const tagStats = await globalTagManager.getTagStats();

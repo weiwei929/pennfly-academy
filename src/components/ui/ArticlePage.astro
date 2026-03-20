@@ -428,7 +428,7 @@ const ogImage = generateOGImage(article, collection, siteUrl);
           title: document.title,
           url: window.location.href,
         });
-      } catch (_err) {
+      } catch {
         console.log('分享取消');
       }
     } else {

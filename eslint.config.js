@@ -30,6 +30,9 @@ export default [
         sourceType: 'module',
       },
       globals: {
+        // Browser storage（utils/cache 等）
+        localStorage: 'readonly',
+        sessionStorage: 'readonly',
         // Node.js globals
         console: 'readonly',
         process: 'readonly',
@@ -83,7 +86,8 @@ export default [
       },
     },
     rules: {
-      // TypeScript 规则
+      // TypeScript 规则（由 @typescript-eslint 接管未使用变量，含参数属性、_ 前缀）
+      'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
@@ -218,7 +222,8 @@ export default [
       'no-console': 'off',
       'no-debugger': 'warn',
       'no-undef': 'off', // TypeScript handles this
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      'no-unused-vars': 'off',
+      'no-script-url': 'off', // 安全测试用例含 javascript: 字符串
     },
   },
   // Astro files - use the recommended configuration

@@ -7,14 +7,12 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC.svg)](https://tailwindcss.com/)
 [![Security](https://img.shields.io/badge/Security-A+-green.svg)](./src/utils/security.ts)
-[![Version](https://img.shields.io/badge/Version-1.5.2-brightgreen.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.3-brightgreen.svg)](./CHANGELOG.md)
 [![Build Status](https://img.shields.io/badge/Build-Passing-success.svg)](./package.json)
 
-## 🎉 当前版本 1.5.2
+## 🎉 当前版本 1.5.3
 
-**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：1.5.1 起后台口令仅来自
-`.env`；1.5.2 起默认不再提供 **`type-check` / `astro:check`** 脚本，日常
-**`npm run dev`**、**`npm run build`**、按需 **`npm run lint:check`** 即可。
+**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：1.5.1 后台口令仅 `.env`；1.5.2 精简检查脚本；**1.5.3** 消除 ESLint error，**`npm run build`**（含 prebuild lint）与 **`npm run test:run`** 可通过。
 
 ### ✅ 核心能力（延续 1.x）
 

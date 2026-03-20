@@ -157,6 +157,6 @@ export function getMonthYearName(monthKey: string): string {
     '十一月',
     '十二月',
   ];
-  const monthName = monthNames[parseInt(month) - 1] || '未知月份';
+  const monthName = monthNames[parseInt(month, 10) - 1] || '未知月份';
   return `${year}年${monthName}`;
 }
