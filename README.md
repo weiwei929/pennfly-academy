@@ -7,12 +7,12 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC.svg)](https://tailwindcss.com/)
 [![Security](https://img.shields.io/badge/Security-A+-green.svg)](./src/utils/security.ts)
-[![Version](https://img.shields.io/badge/Version-1.5.0-brightgreen.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.5.1-brightgreen.svg)](./CHANGELOG.md)
 [![Build Status](https://img.shields.io/badge/Build-Passing-success.svg)](./package.json)
 
-## 🎉 当前版本 1.5.0
+## 🎉 当前版本 1.5.1
 
-**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：主题化三栏壳、标签总览与搜索、**后台登录**（Cookie + 中间件）、首页标签 **20 + 浏览更多**、UI 约定与回归清单文档。
+**更新要点**（详见 [`CHANGELOG.md`](./CHANGELOG.md)）：在 1.5.0 主题壳 / 标签 / 后台基础上，**管理员密码仅通过 `.env` 的 `ADMIN_PASSWORD` 配置**（仓库内无默认口令）；首次使用请复制 `.env.example` 为 `.env` 并填写后重启 `npm run dev`。
 
 ### ✅ 核心能力（延续 1.x）
 
@@ -66,7 +66,7 @@
 | [`docs/ui-regression-checklist.md`](./docs/ui-regression-checklist.md) | 发版前手工回归项 |
 | [`.env.example`](./.env.example) | 含 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` |
 
-- **后台**：浏览器打开 **`/admin`** → 未登录跳转 **`/admin/login`**；侧栏 **「后台管理」** 同址。生产环境务必改默认口令与 `ADMIN_SESSION_SECRET`。
+- **后台**：浏览器打开 **`/admin`** → 未登录跳转 **`/admin/login`**；侧栏 **「后台管理」** 同址。须在 **`.env`** 中设置 **`ADMIN_PASSWORD`**（及建议 **`ADMIN_SESSION_SECRET`**），代码中**不包含**默认口令。
 - **本地开发**：尽量固定使用 `http://localhost:4321` 或 `http://127.0.0.1:4321` 之一，避免 Cookie 跨主机不共享。
 
 ## 🚀 项目结构

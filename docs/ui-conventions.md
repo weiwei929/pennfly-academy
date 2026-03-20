@@ -9,7 +9,7 @@
 - **外壳**：统一使用 `layouts/Layout.astro`（左导航 + 主栏 + 右栏 + 主题切换）。
 - **主栏背景**：由 Layout 的 `bg-theme-bg-primary` 提供。页面根节点**不要**再叠 `min-h-screen bg-gray-50`。
 - **隐藏右栏**：后台等需要更宽主栏时，在 `Layout` 上设 **`hideRightSidebar`**（不渲染 `RightSidebar`）。
-- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 Cookie；凭据与 `ADMIN_SESSION_SECRET` 见 `.env.example`，默认口令仅作本地原型（生产务必改环境变量）。
+- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 Cookie；**`ADMIN_PASSWORD` 仅来自 `.env`**（无代码内默认口令）；`ADMIN_USERNAME` 默认 `admin`；建议设置 `ADMIN_SESSION_SECRET`（见 `.env.example`）。
 - **标签云**：首页等场景 **`maxTags={20}` + `showBrowseMore`** 链到 `/tags`；总览页用 **`showAllTags`** 展示全部，避免与 `tags/[tag]` 静态路径不一致（路径须覆盖 `buildTagMap()` 全量键）。
 
 ## 颜色与语义

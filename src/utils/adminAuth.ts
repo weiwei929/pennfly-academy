@@ -1,5 +1,6 @@
 /**
- * 简易后台登录：HttpOnly Cookie + HMAC 签名（适合内网/原型；公网请改强密码与 SESSION_SECRET）
+ * 简易后台登录：HttpOnly Cookie + HMAC 签名。
+ * **ADMIN_PASSWORD 仅从环境变量读取**，代码内不设默认口令（见 `.env.example`）。
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -21,12 +22,17 @@ function getExpectedUsername(): string {
   return fromEnv || 'admin';
 }
 
+/** 管理员密码：仅 `ADMIN_PASSWORD` / `.env`，未配置则为空字符串（无法登录） */
 function getExpectedPassword(): string {
-  const fromEnv =
+  const raw =
     (typeof process !== 'undefined' && process.env.ADMIN_PASSWORD) ||
     (import.meta.env.ADMIN_PASSWORD as string | undefined);
-  // 默认与需求一致；生产环境务必设置 ADMIN_PASSWORD
-  return fromEnv || 'CHENpengfei186';
+  return typeof raw === 'string' ? raw.trim() : '';
+}
+
+/** 是否已配置后台密码（用于登录页提示；不泄露具体值） */
+export function isAdminPasswordConfigured(): boolean {
+  return getExpectedPassword().length > 0;
 }
 
 export function validateAdminCredentials(username: string, password: string): boolean {

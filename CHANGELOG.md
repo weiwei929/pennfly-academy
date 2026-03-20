@@ -5,13 +5,20 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.1] - 2026-03-19
+
+### 🔒 安全
+
+- **后台口令**：`ADMIN_PASSWORD` **仅从环境变量读取**，已移除代码内默认密码；未配置时登录校验恒为失败，`/admin/login` 页会提示复制 `.env.example` 为 `.env` 并填写后重启开发服务器。
+- **文档**：`.env.example`、`README`、`docs/ui-conventions.md`、`docs/README.md` 已同步说明。
+
 ## [1.5.0] - 2025-03-19
 
 ### ✨ 体验与后台（里程碑）
 
 - **标签展示**：首页等处的 `TagCloud` 仅展示热门 **20** 个，其余通过 **「浏览更多」** 进入 `/tags`；标签总览页使用 **全量标签云**（`showAllTags`），热门榜单与首页策略对齐为 **前 20**。
 - **标签路由**：`tags/[tag].astro` 的 `getStaticPaths` 与 `buildTagMap()` 全量键一致，避免云中有链、静态页缺失导致的 404。
-- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 HttpOnly Cookie（`pa_admin_session`）；`/admin/login` + `POST /api/admin/login` / `POST /api/admin/logout`；凭据与 `ADMIN_SESSION_SECRET` 见 `.env.example`（`src/utils/adminAuth.ts`）。
+- **后台登录**：`/admin`（除 `/admin/login`）由中间件校验 HttpOnly Cookie（`pa_admin_session`）；`/admin/login` + `POST /api/admin/login` / `POST /api/admin/logout`；凭据见 `.env.example`（`src/utils/adminAuth.ts`；**1.5.1 起口令仅来自 `ADMIN_PASSWORD`**）。
 - **侧栏**：「后台管理」入口指向 `/admin`；各后台页含 **退出登录** 工具条（`AdminToolbar.astro`）。
 - **编辑页**：`admin/content/edit/[...id].astro` 改为 SSR（`prerender = false`）+ `getContentById`，与登录态一致。
 - **API 安全**：`validateOrigin` 支持 **同源** 表单 POST，开发环境允许 **localhost / 127.0.0.1 / ::1** 与 `DEV_PORT`，减轻「Invalid request origin」误杀。

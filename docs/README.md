@@ -20,5 +20,5 @@
 ## 后台与本地开发（摘要）
 
 - 访问 **`/admin`** → 未登录会跳转 **`/admin/login`**。  
-- 生产环境务必设置 **`ADMIN_PASSWORD`**、**`ADMIN_SESSION_SECRET`**，勿依赖代码内默认口令。  
+- 必须在 **`.env`** 中设置 **`ADMIN_PASSWORD`**（代码中无默认口令）；并建议设置 **`ADMIN_SESSION_SECRET`**。  
 - 开发时请尽量固定使用 **`http://localhost:4321`** 或 **`http://127.0.0.1:4321`** 之一，避免 Cookie 跨主机不共享；API POST 的 Origin 校验已同时兼容常见本机地址。

@@ -17,7 +17,7 @@
 | **新闻筛选** | `news/index.astro` `.filter-btn.active` | 暗色下主按钮对比度 | 亮/暗切换，看 active 是否为 `brand-primary` + `foreground-inverse` |
 | **标签详情动态色** | `tags/[tag].astro` `--badge-color` / 脚本写 `--badge-color-rgb` | 徽章对比度异常 | 打开带自定义颜色的标签页，看列表徽章是否可读 |
 | **标签页 404** | `tags/[tag].astro` 的 `getStaticPaths` 须覆盖**所有**在内容中出现过的标签（与 `buildTagMap()` 一致） | 标签云里有链接但打开 404；日志 `[router] ... no matching static path` | 静态路径用 `buildTagMap()` 全量键名；**首页等**仅用 `TagCloud` 前 20 +「浏览更多」→ `/tags`，**`/tags` 总览**用 `showAllTags` 展示全部 |
-| **后台登录** | `middleware.ts` + `admin/login` + `api/admin/login` | 未登录可进 `/admin`、Cookie 无 HttpOnly | 匿名访问 `/admin` 应 302 至 `/admin/login`；登录后可达；`ADMIN_*` 见 `.env.example` |
+| **后台登录** | `middleware.ts` + `admin/login` + `api/admin/login` | 未登录可进 `/admin`、Cookie 无 HttpOnly | 匿名访问 `/admin` 应 302 至 `/admin/login`；登录后可达；**未设 `ADMIN_PASSWORD` 时**登录页应有配置提示且无法登录；`ADMIN_*` 见 `.env.example` |
 | **Fuse 搜索索引** | `/search-index.json` 构建与字段 | 搜不到、报错 | 网络面板看 JSON；`search.astro` 里字段与索引一致 |
 
 ---
