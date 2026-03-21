@@ -1,6 +1,7 @@
 ---
 import SidebarNav from '../components/layout/SidebarNav.astro';
 import RightSidebar from '../components/layout/RightSidebar.astro';
+import Icon from '../components/ui/Icon.astro';
 import ResourcePreloader from '../components/performance/ResourcePreloader.astro';
 import CriticalCSS from '../components/performance/CriticalCSS.astro';
 import LazyLoader from '../components/performance/LazyLoader.astro';
@@ -133,7 +134,10 @@ const pageOgImage = ogImage || defaultOgImage;
     <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
 
     <!-- Google Fonts: Inter & Newsreader -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- 性能优化：预加载关键资源 -->
     <link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
@@ -193,7 +197,7 @@ const pageOgImage = ogImage || defaultOgImage;
     <CriticalCSS />
   </head>
   <body
-    class="min-h-screen bg-theme-bg-primary text-theme-fg-primary antialiased transition-colors duration-300"
+    class="bg-theme-bg-primary text-theme-fg-primary min-h-screen antialiased transition-colors duration-300"
   >
     <!-- 跳转链接（屏幕阅读器和键盘用户） -->
     <div class="skip-links">
@@ -216,18 +220,17 @@ const pageOgImage = ogImage || defaultOgImage;
 
       <!-- 中间主内容区：白底与两侧灰栏形成区隔 -->
       <div class="flex min-w-0 flex-1 flex-col bg-white dark:bg-zinc-950">
-        <main
-          id="main-content"
-          class="min-h-0 flex-1 px-4 py-6 lg:px-6"
-          role="main"
-          tabindex="-1"
-        >
+        <main id="main-content" class="min-h-0 flex-1 px-4 py-6 lg:px-6" role="main" tabindex="-1">
           <slot />
         </main>
 
         <!-- 页脚 -->
-        <footer id="footer" class="mt-auto border-t border-theme-border-subtle px-4 py-6" role="contentinfo">
-          <div class="text-center text-sm text-theme-fg-secondary">
+        <footer
+          id="footer"
+          class="border-theme-border-subtle mt-auto border-t px-4 py-6"
+          role="contentinfo"
+        >
+          <div class="text-theme-fg-secondary text-center text-sm">
             <p>&copy; {new Date().getFullYear()} Pennfly Private Academy. 保留所有权利。</p>
           </div>
         </footer>
@@ -244,17 +247,11 @@ const pageOgImage = ogImage || defaultOgImage;
     <!-- 返回顶部按钮 -->
     <button
       id="back-to-top"
-      class="invisible fixed right-6 bottom-6 rounded-full border border-theme-border-strong bg-theme-bg-elevated p-3 text-theme-fg-primary opacity-0 shadow-theme-md transition-all duration-300 hover:bg-theme-bg-tertiary"
+      class="border-theme-border-strong bg-theme-bg-elevated text-theme-fg-primary shadow-theme-md hover:bg-theme-bg-tertiary invisible fixed right-6 bottom-6 rounded-full border p-3 opacity-0 transition-all duration-300"
       aria-label="返回页面顶部"
       title="返回顶部"
     >
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-      </svg>
+      <Icon name="arrow-up" class="h-5 w-5" strokeWidth="2" aria-hidden="true" />
     </button>
 
     <!-- 性能优化：懒加载 -->

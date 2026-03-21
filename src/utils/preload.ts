@@ -156,7 +156,7 @@ export const criticalResources: PreloadResource[] = [
   },
   // Logo 图片
   {
-    href: '/ppa-logo.PNG',
+    href: '/favicon.svg',
     as: 'image',
   },
   // 关键字体

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/ui/Icon.astro';
 
 const collections = await getCollection('collections');
 const sortedCollections = collections.sort(
@@ -10,13 +11,15 @@ const sortedCollections = collections.sort(
 
 <Layout title="数字资源">
   <div class="mx-auto w-full max-w-6xl">
-    <header class="mb-12 border-b border-theme-border-subtle pb-10 pt-2">
+    <header class="border-theme-border-subtle mb-12 border-b pt-2 pb-10">
       <div class="mb-4 flex items-center gap-4">
-        <span class="font-sans text-xs uppercase tracking-[0.25em] text-theme-fg-tertiary">资源 · 数字收藏</span>
-        <div class="h-px w-12 bg-theme-border-strong"></div>
+        <span class="text-theme-fg-tertiary font-sans text-xs tracking-[0.25em] uppercase"
+          >资源 · 数字收藏</span
+        >
+        <div class="bg-theme-border-strong h-px w-12"></div>
       </div>
-      <h1 class="font-serif text-3xl font-bold text-theme-fg-primary md:text-4xl">数字资源收藏</h1>
-      <p class="mt-4 max-w-3xl text-theme-fg-secondary">
+      <h1 class="text-theme-fg-primary font-serif text-3xl font-bold md:text-4xl">数字资源收藏</h1>
+      <p class="text-theme-fg-secondary mt-4 max-w-3xl">
         精心策划的学术资源库，汇集高质量的研究文献、实用工具和专业数据。为研究者、学习者和思考者提供丰富的知识支撑与灵感源泉。
       </p>
     </header>
@@ -25,91 +28,95 @@ const sortedCollections = collections.sort(
       <div class="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
         <a
           href="/collections?category=books"
-          class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm transition-all hover:-translate-y-0.5 hover:shadow-theme-md"
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 text-center transition-all hover:-translate-y-0.5"
         >
           <div class="mx-auto mb-4">
             <div
-              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-theme-border-subtle bg-theme-bg-secondary text-2xl"
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary mx-auto flex h-16 w-16 items-center justify-center rounded-full border text-2xl"
               aria-hidden="true"
             >
-              📚
+              <Icon name="book" class="h-8 w-8" />
             </div>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">书籍</h3>
-          <p class="text-sm text-theme-fg-secondary">精选的学术著作和专业书籍</p>
+          <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">书籍</h3>
+          <p class="text-theme-fg-secondary text-sm">精选的学术著作和专业书籍</p>
         </a>
 
         <a
           href="/collections?category=tools"
-          class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm transition-all hover:-translate-y-0.5 hover:shadow-theme-md"
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 text-center transition-all hover:-translate-y-0.5"
         >
           <div class="mx-auto mb-4">
             <div
-              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-theme-border-subtle bg-theme-bg-secondary text-2xl"
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary mx-auto flex h-16 w-16 items-center justify-center rounded-full border text-2xl"
               aria-hidden="true"
             >
-              🛠️
+              <Icon name="cube" class="h-8 w-8" />
             </div>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">工具</h3>
-          <p class="text-sm text-theme-fg-secondary">实用的研究工具和软件</p>
+          <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">工具</h3>
+          <p class="text-theme-fg-secondary text-sm">实用的研究工具和软件</p>
         </a>
 
         <a
           href="/collections?category=datasets"
-          class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm transition-all hover:-translate-y-0.5 hover:shadow-theme-md"
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 text-center transition-all hover:-translate-y-0.5"
         >
           <div class="mx-auto mb-4">
             <div
-              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-theme-border-subtle bg-theme-bg-secondary text-2xl"
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary mx-auto flex h-16 w-16 items-center justify-center rounded-full border text-2xl"
               aria-hidden="true"
             >
-              📊
+              <Icon name="chart-bar" class="h-8 w-8" />
             </div>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">数据集</h3>
-          <p class="text-sm text-theme-fg-secondary">高质量的研究数据和资料</p>
+          <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">数据集</h3>
+          <p class="text-theme-fg-secondary text-sm">高质量的研究数据和资料</p>
         </a>
 
         <a
           href="/collections?category=papers"
-          class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm transition-all hover:-translate-y-0.5 hover:shadow-theme-md"
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 text-center transition-all hover:-translate-y-0.5"
         >
           <div class="mx-auto mb-4">
             <div
-              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-theme-border-subtle bg-theme-bg-secondary text-2xl"
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary mx-auto flex h-16 w-16 items-center justify-center rounded-full border text-2xl"
               aria-hidden="true"
             >
-              📄
+              <Icon name="document" class="h-8 w-8" />
             </div>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">论文</h3>
-          <p class="text-sm text-theme-fg-secondary">学术论文和研究报告</p>
+          <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">论文</h3>
+          <p class="text-theme-fg-secondary text-sm">学术论文和研究报告</p>
         </a>
       </div>
     </section>
 
     <section>
-      <h2 class="mb-6 font-serif text-2xl font-bold text-theme-fg-primary">最新资源</h2>
+      <h2 class="text-theme-fg-primary mb-6 font-serif text-2xl font-bold">最新资源</h2>
       <div class="space-y-8">
         {
           sortedCollections.map(collection => (
-            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-shadow hover:shadow-theme-md">
+            <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 transition-shadow">
               <div class="flex flex-col gap-6 md:flex-row md:items-start">
                 <div class="md:w-2/3">
                   <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 class="mb-1 text-xl font-semibold text-theme-fg-primary">{collection.data.title.zh}</h3>
+                      <h3 class="text-theme-fg-primary mb-1 text-xl font-semibold">
+                        {collection.data.title.zh}
+                      </h3>
                       {collection.data.title.en && (
-                        <p class="mb-2 text-sm italic text-theme-fg-tertiary">{collection.data.title.en}</p>
+                        <p class="text-theme-fg-tertiary mb-2 text-sm italic">
+                          {collection.data.title.en}
+                        </p>
                       )}
                     </div>
-                    <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm text-theme-fg-secondary">
+                    <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary rounded-full border px-3 py-1 text-sm">
                       {collection.data.category}
                     </span>
                   </div>
 
-                  <p class="mb-4 text-theme-fg-secondary">{collection.data.description.zh}</p>
+                  <p class="text-theme-fg-secondary mb-4">{collection.data.description.zh}</p>
 
                   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {collection.data.items.map(item => (
@@ -117,13 +124,13 @@ const sortedCollections = collections.sort(
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="block rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-4 transition-colors hover:border-theme-border-strong hover:bg-theme-bg-tertiary"
+                        class="border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:bg-theme-bg-tertiary block rounded-sm border p-4 transition-colors"
                       >
-                        <h4 class="mb-1 font-medium text-theme-fg-primary">{item.name}</h4>
-                        <p class="mb-2 text-sm text-theme-fg-secondary">{item.description}</p>
+                        <h4 class="text-theme-fg-primary mb-1 font-medium">{item.name}</h4>
+                        <p class="text-theme-fg-secondary mb-2 text-sm">{item.description}</p>
                         <div class="flex flex-wrap gap-1">
                           {item.tags.slice(0, 3).map(tag => (
-                            <span class="rounded-full border border-theme-border-subtle bg-theme-bg-elevated px-2 py-0.5 text-xs text-theme-fg-secondary">
+                            <span class="border-theme-border-subtle bg-theme-bg-elevated text-theme-fg-secondary rounded-full border px-2 py-0.5 text-xs">
                               {tag}
                             </span>
                           ))}
@@ -134,22 +141,15 @@ const sortedCollections = collections.sort(
                 </div>
 
                 <div class="flex flex-col items-center md:w-1/3">
-                  <span class="mb-4 text-sm text-theme-fg-tertiary">
+                  <span class="text-theme-fg-tertiary mb-4 text-sm">
                     更新于 {collection.data.updateDate.toLocaleDateString('zh-CN')}
                   </span>
                   <a
                     href={collection.data.items[0]?.url}
-                    class="inline-flex items-center text-sm font-medium text-theme-fg-primary transition-opacity hover:opacity-80"
+                    class="text-theme-fg-primary inline-flex items-center text-sm font-medium transition-opacity hover:opacity-80"
                   >
                     访问资源
-                    <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
+                    <Icon name="external-link" class="ml-1 h-4 w-4" strokeWidth="2" />
                   </a>
                 </div>
               </div>

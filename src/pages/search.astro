@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
 
 const query = Astro.url.searchParams.get('q') ?? '';
 ---
@@ -12,7 +13,7 @@ const query = Astro.url.searchParams.get('q') ?? '';
   <div class="mx-auto max-w-3xl py-8">
     <!-- 搜索框 -->
     <div class="mb-8">
-      <h1 class="mb-4 text-2xl font-bold text-theme-fg-primary">搜索</h1>
+      <h1 class="text-theme-fg-primary mb-4 text-2xl font-bold">搜索</h1>
       <form method="get" action="/search" role="search">
         <div class="relative">
           <label for="search-page-input" class="sr-only">搜索内容</label>
@@ -23,22 +24,15 @@ const query = Astro.url.searchParams.get('q') ?? '';
             value={query}
             placeholder="输入关键词搜索..."
             autofocus
-            class="w-full rounded-xl border border-theme-border-default bg-theme-bg-elevated px-4 py-3 pl-11 text-theme-fg-primary shadow-theme-sm transition focus:border-theme-border-strong focus:ring-2 focus:ring-zinc-400/30 focus:outline-none dark:focus:ring-zinc-500/40"
+            class="border-theme-border-default bg-theme-bg-elevated text-theme-fg-primary shadow-theme-sm focus:border-theme-border-strong w-full rounded-xl border px-4 py-3 pl-11 transition focus:ring-2 focus:ring-zinc-400/30 focus:outline-none dark:focus:ring-zinc-500/40"
             aria-label="搜索内容"
           />
-          <svg
-            class="absolute top-3.5 left-3.5 h-5 w-5 text-theme-fg-tertiary"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+          <Icon
+            name="search"
+            class="text-theme-fg-tertiary absolute top-3.5 left-3.5 h-5 w-5"
+            strokeWidth="2"
             aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
+          />
         </div>
       </form>
     </div>
@@ -47,9 +41,9 @@ const query = Astro.url.searchParams.get('q') ?? '';
     <div id="search-results-page" aria-live="polite" aria-atomic="true">
       {
         query ? (
-          <p class="text-sm text-theme-fg-tertiary">正在搜索 "{query}"...</p>
+          <p class="text-theme-fg-tertiary text-sm">正在搜索 "{query}"...</p>
         ) : (
-          <p class="text-sm text-theme-fg-tertiary">请输入关键词开始搜索。</p>
+          <p class="text-theme-fg-tertiary text-sm">请输入关键词开始搜索。</p>
         )
       }
     </div>
@@ -137,9 +131,9 @@ const query = Astro.url.searchParams.get('q') ?? '';
     if (results.length === 0) {
       container.innerHTML = `
         <div class="py-12 text-center text-theme-fg-tertiary">
-          <svg class="mx-auto mb-4 h-12 w-12 text-theme-fg-tertiary opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-          </svg>
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center text-theme-fg-tertiary opacity-50">
+            <Icon name="document-search" class="h-12 w-12" />
+          </div>
           <p class="font-medium text-theme-fg-secondary">未找到与 "${escapeHtml(query)}" 相关的内容</p>
           <p class="mt-1 text-sm">尝试使用不同的关键词</p>
         </div>`;

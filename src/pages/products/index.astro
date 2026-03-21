@@ -22,16 +22,23 @@ const stats = {
 const allTags = [...new Set(products.flatMap(p => p.data.tags))];
 ---
 
-<Layout title="产品发布中心 - Pennfly Private Academy" description="展示研究院开发的各类产品和工具，为用户提供实用的解决方案">
+<Layout
+  title="产品发布中心 - Pennfly Private Academy"
+  description="展示研究院开发的各类产品和工具，为用户提供实用的解决方案"
+>
   <div class="mx-auto w-full max-w-6xl">
-    <header class="mb-12 border-b border-theme-border-subtle pb-10 pt-2">
+    <header class="border-theme-border-subtle mb-12 border-b pt-2 pb-10">
       <div class="text-center">
         <div class="mb-4 flex flex-wrap items-center justify-center gap-4">
-          <span class="font-sans text-xs uppercase tracking-[0.25em] text-theme-fg-tertiary">产品 · 发布中心</span>
-          <div class="h-px w-12 bg-theme-border-strong"></div>
+          <span class="text-theme-fg-tertiary font-sans text-xs tracking-[0.25em] uppercase"
+            >产品 · 发布中心</span
+          >
+          <div class="bg-theme-border-strong h-px w-12"></div>
         </div>
-        <h1 class="font-serif text-3xl font-bold text-theme-fg-primary md:text-4xl">🚀 产品发布中心</h1>
-        <p class="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-theme-fg-secondary">
+        <h1 class="text-theme-fg-primary font-serif text-3xl font-bold md:text-4xl">
+          🚀 产品发布中心
+        </h1>
+        <p class="text-theme-fg-secondary mx-auto mt-4 max-w-3xl text-lg leading-relaxed">
           这里汇集了研究院开发的各类产品和工具，每一个产品都经过精心设计和打磨，
           旨在为用户提供实用、高效的解决方案。
         </p>
@@ -40,35 +47,49 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
 
     <section class="mb-12">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 text-center shadow-theme-sm">
-          <div class="mb-3 font-serif text-4xl font-bold tabular-nums text-theme-fg-primary">{stats.total}</div>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8 text-center"
+        >
+          <div class="text-theme-fg-primary mb-3 font-serif text-4xl font-bold tabular-nums">
+            {stats.total}
+          </div>
           <div class="text-theme-fg-secondary">发布产品</div>
         </div>
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 text-center shadow-theme-sm">
-          <div class="mb-3 font-serif text-4xl font-bold tabular-nums text-theme-fg-primary">{stats.featured}</div>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8 text-center"
+        >
+          <div class="text-theme-fg-primary mb-3 font-serif text-4xl font-bold tabular-nums">
+            {stats.featured}
+          </div>
           <div class="text-theme-fg-secondary">精选产品</div>
         </div>
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 text-center shadow-theme-sm">
-          <div class="mb-3 font-serif text-4xl font-bold tabular-nums text-theme-fg-primary">{stats.withDemo}</div>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8 text-center"
+        >
+          <div class="text-theme-fg-primary mb-3 font-serif text-4xl font-bold tabular-nums">
+            {stats.withDemo}
+          </div>
           <div class="text-theme-fg-secondary">可在线体验</div>
         </div>
       </div>
     </section>
 
     <section class="mb-8">
-      <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+      >
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div class="max-w-md flex-1">
             <input
               type="text"
               id="product-search"
               placeholder="搜索产品..."
-              class="w-full rounded-md border border-theme-border-default bg-theme-bg-primary px-4 py-2 text-theme-fg-primary placeholder:text-theme-fg-tertiary focus:border-theme-border-strong focus:ring-2 focus:ring-zinc-400/40 focus:outline-none dark:focus:ring-zinc-500/50"
+              class="border-theme-border-default bg-theme-bg-primary text-theme-fg-primary placeholder:text-theme-fg-tertiary focus:border-theme-border-strong w-full rounded-md border px-4 py-2 focus:ring-2 focus:ring-zinc-400/40 focus:outline-none dark:focus:ring-zinc-500/50"
             />
           </div>
           <div class="flex flex-wrap justify-center gap-2">
             <button
-              class="filter-btn rounded-full border border-theme-border-default px-3 py-1 text-sm text-theme-fg-secondary transition-colors hover:bg-theme-bg-secondary"
+              class="filter-btn border-theme-border-default text-theme-fg-secondary hover:bg-theme-bg-secondary rounded-full border px-3 py-1 text-sm transition-colors"
               data-tag="all"
             >
               全部
@@ -76,7 +97,7 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
             {
               allTags.slice(0, 6).map(tag => (
                 <button
-                  class="filter-btn rounded-full border border-theme-border-default px-3 py-1 text-sm text-theme-fg-secondary transition-colors hover:bg-theme-bg-secondary"
+                  class="filter-btn border-theme-border-default text-theme-fg-secondary hover:bg-theme-bg-secondary rounded-full border px-3 py-1 text-sm transition-colors"
                   data-tag={tag}
                 >
                   {tag}
@@ -96,7 +117,7 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
 
             return (
               <article
-                class="product-card rounded-sm border border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-theme-md"
+                class="product-card border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border transition-all duration-200 hover:-translate-y-0.5"
                 data-tags={product.data.tags.join(',')}
               >
                 <div class="p-8">
@@ -105,19 +126,22 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
                       <div class="mb-4 flex items-start justify-between">
                         <div class="flex-1">
                           <div class="mb-3 flex flex-wrap items-center gap-3">
-                            <h2 class="text-2xl font-bold text-theme-fg-primary">
-                              <a href={`/products/${product.slug}`} class="transition-opacity hover:opacity-80">
+                            <h2 class="text-theme-fg-primary text-2xl font-bold">
+                              <a
+                                href={`/products/${product.slug}`}
+                                class="transition-opacity hover:opacity-80"
+                              >
                                 {product.data.title.zh}
                               </a>
                             </h2>
                             {product.data.featured && (
-                              <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-primary">
+                              <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary rounded-full border px-2 py-1 text-xs font-medium">
                                 ⭐ 精选
                               </span>
                             )}
                           </div>
 
-                          <div class="mb-4 text-sm text-theme-fg-secondary">
+                          <div class="text-theme-fg-secondary mb-4 text-sm">
                             <span>发布于 {formatDate(product.data.publishDate)}</span>
                             {product.data.updateDate && (
                               <span class="ml-4">更新于 {formatDate(updateDate)}</span>
@@ -126,13 +150,15 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
                         </div>
                       </div>
 
-                      <p class="mb-6 text-lg leading-relaxed text-theme-fg-secondary">{product.data.description.zh}</p>
+                      <p class="text-theme-fg-secondary mb-6 text-lg leading-relaxed">
+                        {product.data.description.zh}
+                      </p>
 
                       {product.data.tags.length > 0 && (
                         <div class="mb-4">
                           <div class="flex flex-wrap gap-2">
                             {product.data.tags.map(tag => (
-                              <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-secondary">
+                              <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary rounded-full border px-3 py-1 text-sm font-medium">
                                 {tag}
                               </span>
                             ))}
@@ -144,7 +170,7 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
                     <div class="flex flex-col gap-3 lg:w-48">
                       <a
                         href={`/products/${product.slug}`}
-                        class="inline-flex items-center justify-center rounded-sm border border-theme-border-strong bg-theme-bg-elevated px-6 py-3 font-medium text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+                        class="border-theme-border-strong bg-theme-bg-elevated text-theme-fg-primary hover:bg-theme-bg-tertiary inline-flex items-center justify-center rounded-sm border px-6 py-3 font-medium transition-colors"
                       >
                         📖 了解详情
                       </a>
@@ -154,7 +180,7 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
                           href={product.data.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center justify-center rounded-sm border border-theme-border-strong bg-theme-fg-primary px-6 py-3 font-medium text-theme-bg-primary transition-colors hover:opacity-90"
+                          class="border-theme-border-strong bg-theme-fg-primary text-theme-bg-primary inline-flex items-center justify-center rounded-sm border px-6 py-3 font-medium transition-colors hover:opacity-90"
                         >
                           🚀 立即体验
                         </a>
@@ -170,8 +196,12 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
     </section>
 
     <section class="mb-12">
-      <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
-        <h2 class="mb-6 text-center font-serif text-2xl font-bold text-theme-fg-primary">🏷️ 产品标签</h2>
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8"
+      >
+        <h2 class="text-theme-fg-primary mb-6 text-center font-serif text-2xl font-bold">
+          🏷️ 产品标签
+        </h2>
         <div class="flex flex-wrap justify-center gap-3">
           {
             allTags.map(tag => {
@@ -181,10 +211,10 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
 
               return (
                 <span
-                  class={`cursor-default rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-4 py-2 text-theme-fg-primary ${size} ${weight} transition-colors`}
+                  class={`border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary cursor-default rounded-lg border px-4 py-2 ${size} ${weight} transition-colors`}
                 >
                   {tag}
-                  <span class="ml-1 text-xs text-theme-fg-tertiary">({count})</span>
+                  <span class="text-theme-fg-tertiary ml-1 text-xs">({count})</span>
                 </span>
               );
             })
@@ -194,23 +224,31 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
     </section>
 
     <section class="mb-12">
-      <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-8 shadow-theme-sm">
-        <h2 class="mb-6 text-center font-serif text-2xl font-bold text-theme-fg-primary">💡 产品理念</h2>
+      <div
+        class="border-theme-border-subtle bg-theme-bg-secondary shadow-theme-sm rounded-sm border p-8"
+      >
+        <h2 class="text-theme-fg-primary mb-6 text-center font-serif text-2xl font-bold">
+          💡 产品理念
+        </h2>
         <div class="grid gap-6 md:grid-cols-3">
           <div class="text-center">
             <div class="mb-3 text-4xl">🎯</div>
-            <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">用户至上</h3>
-            <p class="text-sm text-theme-fg-secondary">深入理解用户需求，打造真正有价值的产品体验</p>
+            <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">用户至上</h3>
+            <p class="text-theme-fg-secondary text-sm">
+              深入理解用户需求，打造真正有价值的产品体验
+            </p>
           </div>
           <div class="text-center">
             <div class="mb-3 text-4xl">⚡</div>
-            <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">简洁高效</h3>
-            <p class="text-sm text-theme-fg-secondary">追求简洁的设计和高效的功能，让复杂的事情变简单</p>
+            <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">简洁高效</h3>
+            <p class="text-theme-fg-secondary text-sm">
+              追求简洁的设计和高效的功能，让复杂的事情变简单
+            </p>
           </div>
           <div class="text-center">
             <div class="mb-3 text-4xl">🌟</div>
-            <h3 class="mb-2 text-lg font-semibold text-theme-fg-primary">持续创新</h3>
-            <p class="text-sm text-theme-fg-secondary">保持对新技术的敏感度，不断探索和创新</p>
+            <h3 class="text-theme-fg-primary mb-2 text-lg font-semibold">持续创新</h3>
+            <p class="text-theme-fg-secondary text-sm">保持对新技术的敏感度，不断探索和创新</p>
           </div>
         </div>
       </div>
@@ -223,11 +261,20 @@ const allTags = [...new Set(products.flatMap(p => p.data.tags))];
   const productCards = document.querySelectorAll('.product-card') as NodeListOf<HTMLElement>;
   const filterBtns = document.querySelectorAll('.filter-btn') as NodeListOf<HTMLButtonElement>;
 
-  const activeClasses = ['border-theme-border-strong', 'bg-theme-bg-secondary', 'text-theme-fg-primary'];
+  const activeClasses = [
+    'border-theme-border-strong',
+    'bg-theme-bg-secondary',
+    'text-theme-fg-primary',
+  ];
   const inactiveBase = ['border-theme-border-default', 'text-theme-fg-secondary'];
 
   function setBtnActive(btn: HTMLButtonElement, on: boolean) {
-    btn.classList.remove('active', ...activeClasses, ...inactiveBase, 'hover:bg-theme-bg-secondary');
+    btn.classList.remove(
+      'active',
+      ...activeClasses,
+      ...inactiveBase,
+      'hover:bg-theme-bg-secondary'
+    );
     if (on) {
       btn.classList.add('active', ...activeClasses);
     } else {

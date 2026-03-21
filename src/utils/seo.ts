@@ -317,7 +317,7 @@ export function generateArticleStructuredData(
     publisher: {
       '@type': 'Organization',
       name: 'Pennfly Private Academy',
-      logo: { '@type': 'ImageObject', url: `${siteUrl}/images/logo.png` },
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/favicon.svg` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/${collection}/${article.slug}/` },
     keywords: tags.join(', '),

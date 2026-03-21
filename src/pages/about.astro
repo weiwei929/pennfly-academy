@@ -1,76 +1,99 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/ui/Icon.astro';
 ---
 
 <Layout title="关于我们">
   <main class="mx-auto w-full max-w-4xl px-4 py-8">
-    <header class="mb-12 border-b border-theme-border-subtle pb-10 text-center">
+    <header class="border-theme-border-subtle mb-12 border-b pb-10 text-center">
       <div class="mb-3 flex flex-wrap items-center justify-center gap-3">
-        <span class="font-sans text-xs uppercase tracking-[0.25em] text-theme-fg-tertiary">About</span>
-        <div class="h-px w-10 bg-theme-border-strong"></div>
+        <span class="text-theme-fg-tertiary font-sans text-xs tracking-[0.25em] uppercase"
+          >About</span
+        >
+        <div class="bg-theme-border-strong h-px w-10"></div>
       </div>
-      <h1 class="font-serif text-3xl font-bold text-theme-fg-primary md:text-4xl">关于 Pennfly Private Academy</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-theme-fg-secondary">
+      <h1 class="text-theme-fg-primary font-serif text-3xl font-bold md:text-4xl">
+        关于 Pennfly Private Academy
+      </h1>
+      <p class="text-theme-fg-secondary mx-auto mt-4 max-w-2xl">
         探索知识前沿，分享深度思考，连接智慧与未来
       </p>
     </header>
 
     <section class="mb-12">
-      <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
-        <h2 class="mb-4 font-serif text-2xl font-bold text-theme-fg-primary">我们的使命</h2>
-        <p class="mb-6 leading-relaxed text-theme-fg-secondary">
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8"
+      >
+        <h2 class="text-theme-fg-primary mb-4 font-serif text-2xl font-bold">我们的使命</h2>
+        <p class="text-theme-fg-secondary mb-6 leading-relaxed">
           Pennfly Private Academy
           致力于成为连接前沿研究与广泛受众的桥梁。我们相信，知识不仅应该被创造，更应该被分享和理解。通过将复杂的学术概念转化为易于理解的内容，我们希望能够促进更广泛的知识传播和思想交流。
         </p>
 
-        <h2 class="mb-4 font-serif text-2xl font-bold text-theme-fg-primary">我们的愿景</h2>
-        <p class="mb-6 leading-relaxed text-theme-fg-secondary">
+        <h2 class="text-theme-fg-primary mb-4 font-serif text-2xl font-bold">我们的愿景</h2>
+        <p class="text-theme-fg-secondary mb-6 leading-relaxed">
           我们致力于创建一个开放、包容的知识生态系统，让每个人都能接触到高质量的教育资源和深度思考。我们相信，只有通过知识的共享和思想的碰撞，人类社会才能不断进步，解决面临的全球性挑战。
         </p>
 
-        <h2 class="mb-4 font-serif text-2xl font-bold text-theme-fg-primary">核心价值观</h2>
-        <ul class="list-disc space-y-2 pl-6 text-theme-fg-secondary">
-          <li><strong class="text-theme-fg-primary">知识共享</strong>：我们坚信知识应该是公开可访问的，而不是被少数人垄断</li>
-          <li><strong class="text-theme-fg-primary">深度思考</strong>：我们鼓励批判性思维和深度分析，而非浅尝辄止</li>
-          <li><strong class="text-theme-fg-primary">创新精神</strong>：我们拥抱新技术和新方法，不断探索知识传播的新途径</li>
-          <li><strong class="text-theme-fg-primary">伦理责任</strong>：我们认识到知识传播的社会责任，致力于负责任的内容创作</li>
+        <h2 class="text-theme-fg-primary mb-4 font-serif text-2xl font-bold">核心价值观</h2>
+        <ul class="text-theme-fg-secondary list-disc space-y-2 pl-6">
+          <li>
+            <strong class="text-theme-fg-primary">知识共享</strong
+            >：我们坚信知识应该是公开可访问的，而不是被少数人垄断
+          </li>
+          <li>
+            <strong class="text-theme-fg-primary">深度思考</strong
+            >：我们鼓励批判性思维和深度分析，而非浅尝辄止
+          </li>
+          <li>
+            <strong class="text-theme-fg-primary">创新精神</strong
+            >：我们拥抱新技术和新方法，不断探索知识传播的新途径
+          </li>
+          <li>
+            <strong class="text-theme-fg-primary">伦理责任</strong
+            >：我们认识到知识传播的社会责任，致力于负责任的内容创作
+          </li>
         </ul>
       </div>
     </section>
 
     <section class="mb-12">
-      <h2 class="mb-6 font-serif text-2xl font-bold text-theme-fg-primary">我们的团队</h2>
+      <h2 class="text-theme-fg-primary mb-6 font-serif text-2xl font-bold">我们的团队</h2>
       <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+        >
           <div class="mb-4 flex items-center">
             <div
-              class="mr-4 flex h-16 w-16 items-center justify-center rounded-full border border-theme-border-default bg-theme-bg-secondary"
+              class="border-theme-border-default bg-theme-bg-secondary mr-4 flex h-16 w-16 items-center justify-center rounded-full border"
             >
-              <span class="text-xl font-bold text-theme-fg-primary">P</span>
+              <span class="text-theme-fg-primary text-xl font-bold">P</span>
             </div>
             <div>
-              <h3 class="text-xl font-semibold text-theme-fg-primary">Pennfly</h3>
-              <p class="text-sm text-theme-fg-secondary">创始人 & 首席研究员</p>
+              <h3 class="text-theme-fg-primary text-xl font-semibold">Pennfly</h3>
+              <p class="text-theme-fg-secondary text-sm">创始人 & 首席研究员</p>
             </div>
           </div>
-          <p class="leading-relaxed text-theme-fg-secondary">
+          <p class="text-theme-fg-secondary leading-relaxed">
             拥有跨学科背景的研究者，专注于人工智能伦理、教育哲学和技术社会影响等领域。致力于将学术研究与实际应用相结合，推动知识的普及和技术的负责任发展。
           </p>
         </div>
 
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+        >
           <div class="mb-4 flex items-center">
             <div
-              class="mr-4 flex h-16 w-16 items-center justify-center rounded-full border border-theme-border-default bg-theme-bg-secondary"
+              class="border-theme-border-default bg-theme-bg-secondary mr-4 flex h-16 w-16 items-center justify-center rounded-full border"
             >
-              <span class="text-xl font-bold text-theme-fg-primary">A</span>
+              <span class="text-theme-fg-primary text-xl font-bold">A</span>
             </div>
             <div>
-              <h3 class="text-xl font-semibold text-theme-fg-primary">学术顾问团队</h3>
-              <p class="text-sm text-theme-fg-secondary">多领域专家</p>
+              <h3 class="text-theme-fg-primary text-xl font-semibold">学术顾问团队</h3>
+              <p class="text-theme-fg-secondary text-sm">多领域专家</p>
             </div>
           </div>
-          <p class="leading-relaxed text-theme-fg-secondary">
+          <p class="text-theme-fg-secondary leading-relaxed">
             由来自学术界、产业界和公共部门的专家组成，为我们的研究提供多角度的见解和支持。他们确保我们的内容既具有学术严谨性，又具备实际应用价值。
           </p>
         </div>
@@ -78,51 +101,22 @@ import Layout from '@/layouts/Layout.astro';
     </section>
 
     <section class="mb-12">
-      <h2 class="mb-6 font-serif text-2xl font-bold text-theme-fg-primary">联系我们</h2>
-      <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
-        <p class="mb-6 text-theme-fg-secondary">
+      <h2 class="text-theme-fg-primary mb-6 font-serif text-2xl font-bold">联系我们</h2>
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8"
+      >
+        <p class="text-theme-fg-secondary mb-6">
           如果您对我们的工作感兴趣，或有任何问题、建议或合作意向，欢迎通过以下方式与我们联系：
         </p>
 
-        <div class="space-y-4 text-theme-fg-primary">
+        <div class="text-theme-fg-primary space-y-4">
           <div class="flex items-center">
-            <svg
-              class="mr-3 h-5 w-5 shrink-0 text-theme-fg-tertiary"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              ></path>
-            </svg>
+            <Icon name="envelope" class="text-theme-fg-tertiary mr-3 shrink-0" size="md" />
             <span>contact@pennflyacademy.com</span>
           </div>
 
           <div class="flex items-center">
-            <svg
-              class="mr-3 h-5 w-5 shrink-0 text-theme-fg-tertiary"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-              ></path>
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
+            <Icon name="pin" class="text-theme-fg-tertiary mr-3 shrink-0" size="md" />
             <span>北京市海淀区中关村南大街5号</span>
           </div>
         </div>

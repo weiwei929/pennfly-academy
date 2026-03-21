@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ArticleCard from './ArticleCard.astro';
+import Icon from './Icon.astro';
 
 export interface Props {
   currentArticle: any;
@@ -77,27 +78,15 @@ const relatedArticles = allArticles
 
 {
   relatedArticles.length > 0 && (
-    <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
-      <h3 class="mb-4 flex items-center text-lg font-semibold text-theme-fg-primary">
-        <svg
-          class="mr-2 h-5 w-5 text-theme-fg-secondary"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
+    <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6">
+      <h3 class="text-theme-fg-primary mb-4 flex items-center text-lg font-semibold">
+        <Icon name="info" class="text-theme-fg-secondary mr-2 h-5 w-5" strokeWidth="2" />
         相关文章推荐
       </h3>
 
       <div class="space-y-4">
         {relatedArticles.map(article => (
-          <div class="border-l-2 border-theme-border-strong pl-4 transition-colors hover:border-theme-fg-tertiary">
+          <div class="border-theme-border-strong hover:border-theme-fg-tertiary border-l-2 pl-4 transition-colors">
             <ArticleCard
               article={article}
               collection={collection}
@@ -110,15 +99,13 @@ const relatedArticles = allArticles
         ))}
       </div>
 
-      <div class="mt-6 border-t border-theme-border-subtle pt-4">
+      <div class="border-theme-border-subtle mt-6 border-t pt-4">
         <a
           href={`/${collection}`}
-          class="inline-flex items-center text-sm font-medium text-theme-fg-secondary transition-colors hover:text-theme-fg-primary"
+          class="text-theme-fg-secondary hover:text-theme-fg-primary inline-flex items-center text-sm font-medium transition-colors"
         >
           查看更多文章
-          <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
+          <Icon name="arrow-right" class="ml-1 h-4 w-4" strokeWidth="2" />
         </a>
       </div>
     </div>

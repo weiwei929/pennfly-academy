@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
 
 const newsCount = (await getCollection('news')).filter((item: any) => !item.data.draft).length;
 const logsCount = (await getCollection('logs')).filter((item: any) => !item.data.draft).length;
@@ -16,9 +17,7 @@ const aiCount = (await getCollection('ai')).filter((item: any) => !item.data.dra
 const internetCount = (await getCollection('internet')).filter(
   (item: any) => !item.data.draft
 ).length;
-const futureCount = (await getCollection('future')).filter(
-  (item: any) => !item.data.draft
-).length;
+const futureCount = (await getCollection('future')).filter((item: any) => !item.data.draft).length;
 
 const totalArticles = newsCount + researchCount + economicsCount + philosophyCount + aiCount;
 
@@ -48,27 +47,39 @@ const allDates = allCollections
 
 const lastUpdate = allDates[0];
 
+const icons = {
+  research: 'microscope',
+  logs: 'book-open',
+  tags: 'tag',
+  update: 'clock',
+  economics: 'trending-up',
+  philosophy: 'brain',
+  internet: 'globe',
+  ai: 'cpu',
+  future: 'rocket',
+};
+
 const stats = [
   {
-    icon: '📚',
+    icon: icons.research,
     label: '研究文章',
     value: totalArticles,
     description: '深度研究与思考',
   },
   {
-    icon: '📔',
+    icon: icons.logs,
     label: '研究日志',
     value: logsCount,
     description: '日常思考记录',
   },
   {
-    icon: '🏷️',
+    icon: icons.tags,
     label: '内容标签',
     value: totalTags,
     description: '知识分类体系',
   },
   {
-    icon: '🔄',
+    icon: icons.update,
     label: '最近更新',
     value: lastUpdate ? new Date(lastUpdate).toLocaleDateString('zh-CN') : '暂无',
     description: '持续更新中',
@@ -78,63 +89,122 @@ const stats = [
 
 <section class="mb-20 scroll-mt-8" id="overview" aria-labelledby="overview-heading">
   <div
-    class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm md:p-10"
+    class="border-theme-border-subtle bg-theme-bg-elevated rounded-xl border p-8 shadow-sm transition-all hover:shadow-md md:p-10"
   >
-    <div class="mb-10 flex flex-col gap-2 border-b border-theme-border-subtle pb-8 md:flex-row md:items-end md:justify-between">
+    <div
+      class="border-theme-border-subtle mb-10 flex flex-col gap-2 border-b pb-8 md:flex-row md:items-end md:justify-between"
+    >
       <div>
-        <p class="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-theme-fg-tertiary">
+        <p
+          class="text-theme-fg-tertiary font-sans text-[10px] font-bold tracking-[0.25em] uppercase"
+        >
           Data · Overview
         </p>
-        <h2 id="overview-heading" class="font-serif text-2xl font-bold text-theme-fg-primary md:text-3xl">
+        <h2
+          id="overview-heading"
+          class="text-theme-fg-primary font-serif text-2xl font-bold md:text-3xl"
+        >
           研究院概况
         </h2>
       </div>
-      <p class="max-w-md text-sm text-theme-fg-secondary">
+      <p class="text-theme-fg-secondary max-w-md text-sm">
         内容规模与更新节奏一目了然，数据来自站点内已发布的条目。
       </p>
     </div>
 
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {
         stats.map(stat => (
-          <div class="group border-l-2 border-theme-border-strong pl-4 transition-colors hover:border-theme-fg-tertiary">
-            <div class="text-2xl opacity-90" aria-hidden="true">
-              {stat.icon}
-            </div>
-            <div class="mt-3 font-mono text-2xl font-semibold tabular-nums text-theme-fg-primary">
+          <div class="group border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:bg-theme-bg-elevated relative overflow-hidden rounded-lg border p-6 transition-all hover:shadow-sm">
+            <Icon
+              name={stat.icon}
+              class="text-theme-fg-tertiary group-hover:text-theme-fg-primary mb-4 h-5 w-5 shrink-0 transition-colors"
+              aria-hidden="true"
+              strokeWidth="1.5"
+            />
+            <div class="text-theme-fg-primary mt-3 font-mono text-3xl font-light tracking-tight tabular-nums">
               {stat.value}
             </div>
-            <div class="mt-1 text-sm font-medium text-theme-fg-primary">{stat.label}</div>
-            <div class="mt-0.5 text-xs text-theme-fg-tertiary">{stat.description}</div>
+            <div class="text-theme-fg-primary mt-2 text-sm font-medium">{stat.label}</div>
+            <div class="text-theme-fg-tertiary mt-1 text-xs">{stat.description}</div>
+            <Icon
+              name={stat.icon}
+              class="absolute -top-4 -right-4 h-5 w-5 shrink-0 scale-[4] opacity-[0.03] transition-opacity group-hover:opacity-[0.05]"
+              aria-hidden="true"
+              strokeWidth="1.5"
+            />
           </div>
         ))
       }
     </div>
 
-    <div class="mt-12 border-t border-theme-border-subtle pt-10">
-      <h3 class="mb-6 font-sans text-[10px] font-black uppercase tracking-[0.2em] text-theme-fg-tertiary">
+    <div class="border-theme-border-subtle mt-12 border-t pt-10">
+      <h3
+        class="text-theme-fg-tertiary mb-6 font-sans text-[10px] font-black tracking-[0.2em] uppercase"
+      >
         各研究所发文
       </h3>
-      <div class="flex flex-wrap gap-x-10 gap-y-4 text-sm text-theme-fg-secondary">
-        <div class="flex items-center gap-2">
-          <span aria-hidden="true">💰</span>
-          <span>经济 {economicsCount} 篇</span>
+      <div class="text-theme-fg-secondary flex flex-wrap gap-x-8 gap-y-4 text-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:text-theme-fg-primary flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors"
+        >
+          <Icon
+            name={icons.economics}
+            class="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
+            aria-hidden="true"
+            strokeWidth="1.5"
+          />
+          <span class="font-medium"
+            >经济 <span class="ml-1 font-mono">{economicsCount}</span> 篇</span
+          >
         </div>
-        <div class="flex items-center gap-2">
-          <span aria-hidden="true">🤔</span>
-          <span>哲学 {philosophyCount} 篇</span>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:text-theme-fg-primary flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors"
+        >
+          <Icon
+            name={icons.philosophy}
+            class="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400"
+            aria-hidden="true"
+            strokeWidth="1.5"
+          />
+          <span class="font-medium"
+            >哲学 <span class="ml-1 font-mono">{philosophyCount}</span> 篇</span
+          >
         </div>
-        <div class="flex items-center gap-2">
-          <span aria-hidden="true">🌐</span>
-          <span>互联网 {internetCount} 篇</span>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:text-theme-fg-primary flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors"
+        >
+          <Icon
+            name={icons.internet}
+            class="h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-400"
+            aria-hidden="true"
+            strokeWidth="1.5"
+          />
+          <span class="font-medium"
+            >互联网 <span class="ml-1 font-mono">{internetCount}</span> 篇</span
+          >
         </div>
-        <div class="flex items-center gap-2">
-          <span aria-hidden="true">🤖</span>
-          <span>AI {aiCount} 篇</span>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:text-theme-fg-primary flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors"
+        >
+          <Icon
+            name={icons.ai}
+            class="h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-400"
+            aria-hidden="true"
+            strokeWidth="1.5"
+          />
+          <span class="font-medium">AI <span class="ml-1 font-mono">{aiCount}</span> 篇</span>
         </div>
-        <div class="flex items-center gap-2">
-          <span aria-hidden="true">🔮</span>
-          <span>未来 {futureCount} 篇</span>
+        <div
+          class="border-theme-border-subtle bg-theme-bg-secondary hover:border-theme-border-strong hover:text-theme-fg-primary flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors"
+        >
+          <Icon
+            name={icons.future}
+            class="h-5 w-5 shrink-0 text-violet-600 dark:text-violet-400"
+            aria-hidden="true"
+            strokeWidth="1.5"
+          />
+          <span class="font-medium">未来 <span class="ml-1 font-mono">{futureCount}</span> 篇</span>
         </div>
       </div>
     </div>

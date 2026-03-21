@@ -228,7 +228,7 @@ function getCollectionIcon(collection: string): string {
   <meta name="keywords" content={keywords} slot="head" />
   <meta name="robots" content="index, follow, max-image-preview:large" slot="head" />
   <meta name="author" content="Pennfly Private Academy" slot="head" />
-  
+
   <!-- Open Graph 标签 -->
   <meta property="og:title" content={pageTitle} slot="head" />
   <meta property="og:description" content={metaDescription} slot="head" />
@@ -236,19 +236,27 @@ function getCollectionIcon(collection: string): string {
   <meta property="og:type" content="website" slot="head" />
   <meta property="og:site_name" content="Pennfly Private Academy" slot="head" />
   <meta property="og:locale" content="zh_CN" slot="head" />
-  
+
   <!-- Twitter Card 标签 -->
   <meta name="twitter:card" content="summary_large_image" slot="head" />
   <meta name="twitter:title" content={pageTitle} slot="head" />
   <meta name="twitter:description" content={metaDescription} slot="head" />
-  
+
   <!-- 移动端优化 -->
   <meta name="theme-color" content={tagInfo?.color || '#52525b'} slot="head" />
   <meta name="mobile-web-app-capable" content="yes" slot="head" />
-  
+
   <!-- 搜索引擎优化 -->
-  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" slot="head" />
-  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" slot="head" />
+  <meta
+    name="googlebot"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    slot="head"
+  />
+  <meta
+    name="bingbot"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    slot="head"
+  />
 
   <!-- 相关标签的预连接 -->
   {
@@ -392,25 +400,31 @@ function getCollectionIcon(collection: string): string {
               </div>
             ) : (
               <div class="empty-state" role="status" aria-live="polite">
-                <div class="empty-icon" aria-hidden="true">📭</div>
+                <div class="empty-icon" aria-hidden="true">
+                  📭
+                </div>
                 <h2 class="empty-title">暂无相关内容</h2>
                 <p class="empty-description">目前还没有标记为 "{decodedTag}" 的内容。您可以：</p>
                 <div class="empty-actions">
                   <a href="/tags" class="action-button" aria-label="浏览所有可用标签">
                     浏览其他标签
                   </a>
-                  <a href="/search" class="action-button action-button--secondary" aria-label="搜索相关内容">
+                  <a
+                    href="/search"
+                    class="action-button action-button--secondary"
+                    aria-label="搜索相关内容"
+                  >
                     搜索内容
                   </a>
                 </div>
-                
-                <!-- SEO 优化：添加相关内容推荐 -->
+
+                {/* SEO 优化：添加相关内容推荐 */}
                 {relatedTags.length > 0 && (
                   <div class="suggested-tags">
                     <h3>推荐标签：</h3>
                     <div class="tag-suggestions">
                       {relatedTags.slice(0, 5).map(relatedTag => (
-                        <a 
+                        <a
                           href={`/tags/${encodeURIComponent(relatedTag.name)}`}
                           class="suggested-tag"
                           title={`查看 ${relatedTag.name} 相关内容 (${relatedTag.count} 篇)`}

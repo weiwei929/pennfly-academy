@@ -1,8 +1,10 @@
-﻿---
+---
 /**
  * 面包屑导航组件
  * 提供清晰的页面层级导航路径
  */
+
+import Icon from '../ui/Icon.astro';
 
 export interface BreadcrumbItem {
   label: string;
@@ -22,7 +24,9 @@ const { items, className = '', showHome = true, separator = '›' } = Astro.prop
 
 // 如果需要显示首页且第一项不是首页，则添加首页
 const breadcrumbItems =
-  showHome && items[0]?.href !== '/' ? [{ label: '首页', href: '/', icon: '🏠' }, ...items] : items;
+  showHome && items[0]?.href !== '/'
+    ? [{ label: '首页', href: '/', icon: 'home' }, ...items]
+    : items;
 
 // 确保最后一项标记为当前页
 if (breadcrumbItems.length > 0) {
@@ -49,7 +53,11 @@ if (breadcrumbItems.length > 0) {
               <a href={item.href} class="breadcrumb-link" aria-label={`导航到${item.label}`}>
                 {item.icon && (
                   <span class="breadcrumb-icon" aria-hidden="true">
-                    {item.icon}
+                    {item.icon.match(/^[a-zA-Z0-9-]+$/) ? (
+                      <Icon name={item.icon} class="h-4 w-4" />
+                    ) : (
+                      item.icon
+                    )}
                   </span>
                 )}
                 <span class="breadcrumb-text">{item.label}</span>
@@ -61,7 +69,11 @@ if (breadcrumbItems.length > 0) {
               >
                 {item.icon && (
                   <span class="breadcrumb-icon" aria-hidden="true">
-                    {item.icon}
+                    {item.icon.match(/^[a-zA-Z0-9-]+$/) ? (
+                      <Icon name={item.icon} class="h-4 w-4" />
+                    ) : (
+                      item.icon
+                    )}
                   </span>
                 )}
                 <span class="breadcrumb-text">{item.label}</span>

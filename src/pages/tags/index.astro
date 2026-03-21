@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import TagCategories from '../../components/tags/TagCategories.astro';
 import TagCloud from '../../components/tags/TagCloud.astro';
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/ui/Icon.astro';
 
 // 获取所有内容并统计标签
 const allContent = await Promise.all([
@@ -71,7 +72,7 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
 
           <div class="page-intro">
             <h1 class="page-title">
-              <span class="title-icon">🏷️</span>
+              <Icon name="tag" size="xl" class="title-icon" />
               标签总览
             </h1>
             <p class="page-description">探索我们的知识体系，通过标签发现感兴趣的内容</p>
@@ -101,7 +102,7 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
         <section class="section">
           <div class="section-header">
             <h2 class="section-title">
-              <span class="title-icon">☁️</span>
+              <Icon name="cloud" size="lg" class="title-icon" />
               标签云
             </h2>
             <p class="section-description">标签大小反映使用频率，颜色表示不同类别</p>
@@ -115,7 +116,7 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
         <section class="section">
           <div class="section-header">
             <h2 class="section-title">
-              <span class="title-icon">📂</span>
+              <Icon name="folder" size="lg" class="title-icon" />
               标签分类
             </h2>
             <p class="section-description">按照标准分类体系组织的标签，便于快速定位</p>
@@ -129,10 +130,12 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
         <section class="section">
           <div class="section-header">
             <h2 class="section-title">
-              <span class="title-icon">🔥</span>
+              <Icon name="fire" size="lg" class="title-icon" />
               热门标签
             </h2>
-            <p class="section-description">使用频率最高的前 20 个标签，反映主要研究方向（完整列表见上方标签云）</p>
+            <p class="section-description">
+              使用频率最高的前 20 个标签，反映主要研究方向（完整列表见上方标签云）
+            </p>
           </div>
           <div class="section-content">
             <div class="popular-tags-grid">
@@ -151,7 +154,9 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
                         <span class="tag-collections">{stats.collections.size} 个分类</span>
                       </div>
                     </div>
-                    <div class="tag-arrow">→</div>
+                    <div class="tag-arrow">
+                      <Icon name="arrow-right" size="sm" />
+                    </div>
                   </a>
                 ))
               }
@@ -163,14 +168,14 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
         <section class="section">
           <div class="section-header">
             <h2 class="section-title">
-              <span class="title-icon">📖</span>
+              <Icon name="book" size="lg" class="title-icon" />
               标签使用指南
             </h2>
           </div>
           <div class="section-content">
             <div class="guide-grid">
               <div class="guide-card">
-                <div class="guide-icon">🎯</div>
+                <Icon name="target" size="xl" class="guide-icon text-theme-brand-primary" />
                 <h3 class="guide-title">如何选择标签</h3>
                 <ul class="guide-list">
                   <li>选择与内容最相关的标签</li>
@@ -181,7 +186,7 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
               </div>
 
               <div class="guide-card">
-                <div class="guide-icon">🔍</div>
+                <Icon name="search" size="xl" class="guide-icon text-theme-brand-primary" />
                 <h3 class="guide-title">如何浏览内容</h3>
                 <ul class="guide-list">
                   <li>点击标签查看相关内容</li>
@@ -192,7 +197,7 @@ const metaDescription = `浏览 Pennfly Private Academy 的所有标签。包含
               </div>
 
               <div class="guide-card">
-                <div class="guide-icon">📊</div>
+                <Icon name="chart-bar" size="xl" class="guide-icon text-theme-brand-primary" />
                 <h3 class="guide-title">标签统计说明</h3>
                 <ul class="guide-list">
                   <li>数字表示使用该标签的内容数量</li>

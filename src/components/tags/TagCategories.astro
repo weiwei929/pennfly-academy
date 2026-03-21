@@ -63,7 +63,7 @@ const filteredCategories = Object.entries(tagCategories)
   {
     filteredCategories.map(([category, tags]) => (
       <div class="category-section mb-6">
-        <h3 class="mb-3 text-lg font-semibold text-theme-fg-primary">{category}</h3>
+        <h3 class="text-theme-fg-primary mb-3 text-lg font-semibold">{category}</h3>
         <div class="flex flex-wrap gap-2">
           {tags.map(tag => {
             const count = tagUsage[tag] || 0;
@@ -74,21 +74,21 @@ const filteredCategories = Object.entries(tagCategories)
                 {isUsed ? (
                   <a
                     href={`/tags/${encodeURIComponent(tag)}`}
-                    class="inline-flex items-center rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1.5 text-sm font-medium text-theme-fg-primary transition-all duration-200 hover:border-theme-border-strong hover:bg-theme-bg-tertiary"
+                    class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary hover:border-theme-border-strong hover:bg-theme-bg-tertiary inline-flex items-center rounded-lg border px-3 py-1.5 text-sm font-medium transition-all duration-200"
                     title={`${tag} (${count} 篇文章)`}
                   >
                     <span>{tag}</span>
-                    <span class="ml-2 rounded-full border border-theme-border-subtle bg-theme-bg-elevated px-1.5 py-0.5 text-xs text-theme-fg-secondary">
+                    <span class="border-theme-border-subtle bg-theme-bg-elevated text-theme-fg-secondary ml-2 rounded-full border px-1.5 py-0.5 text-xs">
                       {count}
                     </span>
                   </a>
                 ) : (
                   <span
-                    class="inline-flex items-center rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1.5 text-sm font-medium text-theme-fg-tertiary"
+                    class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-tertiary inline-flex items-center rounded-lg border px-3 py-1.5 text-sm font-medium"
                     title={`${tag} (未使用)`}
                   >
                     <span>{tag}</span>
-                    <span class="ml-2 rounded-full border border-theme-border-subtle bg-theme-bg-elevated px-1.5 py-0.5 text-xs text-theme-fg-tertiary">
+                    <span class="border-theme-border-subtle bg-theme-bg-elevated text-theme-fg-tertiary ml-2 rounded-full border px-1.5 py-0.5 text-xs">
                       0
                     </span>
                   </span>

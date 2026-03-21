@@ -1,10 +1,11 @@
-﻿---
+---
 /**
  * 研究所间导航组件
  * 提供研究所之间的快速切换导航
  */
 
 import { getInstituteConfig } from '../../utils/instituteConfig';
+import Icon from '../ui/Icon.astro';
 
 export interface Props {
   currentInstitute?: string;
@@ -47,7 +48,9 @@ const instituteData = institutes.map(institute => ({
     {
       variant === 'horizontal' && (
         <div class="institute-navigation__title">
-          <span class="institute-navigation__title-icon">🏛️</span>
+          <span class="institute-navigation__title-icon">
+            <Icon name="academic-cap" class="h-5 w-5" />
+          </span>
           <span class="institute-navigation__title-text">研究所</span>
         </div>
       )
@@ -88,7 +91,9 @@ const instituteData = institutes.map(institute => ({
                   {showStats && (
                     <div class="institute-navigation__stats">
                       <span class="institute-navigation__stat">
-                        <span class="institute-navigation__stat-icon">📄</span>
+                        <span class="institute-navigation__stat-icon">
+                          <Icon name="document" class="h-4 w-4" />
+                        </span>
                         <span class="institute-navigation__stat-text">5 篇文章</span>
                       </span>
                     </div>

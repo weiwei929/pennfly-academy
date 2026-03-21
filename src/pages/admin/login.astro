@@ -15,14 +15,17 @@ const passwordConfigured = isAdminPasswordConfigured();
 
 <Layout title={title} description="管理后台登录" hideRightSidebar>
   <main class="mx-auto w-full max-w-md px-4 py-16">
-    <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
-      <h1 class="font-serif text-2xl font-bold text-theme-fg-primary">管理后台登录</h1>
-      <p class="mt-2 text-sm text-theme-fg-secondary">请输入账号密码以继续。</p>
+    <div
+      class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-8"
+    >
+      <h1 class="text-theme-fg-primary font-serif text-2xl font-bold">管理后台登录</h1>
+      <p class="text-theme-fg-secondary mt-2 text-sm">请输入账号密码以继续。</p>
 
       {
         !passwordConfigured && (
           <p class="mt-4 rounded-sm border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
-            尚未配置后台密码：请复制 <code class="rounded bg-white/60 px-1 dark:bg-black/20">.env.example</code> 为{' '}
+            尚未配置后台密码：请复制{' '}
+            <code class="rounded bg-white/60 px-1 dark:bg-black/20">.env.example</code> 为{' '}
             <code class="rounded bg-white/60 px-1 dark:bg-black/20">.env</code>，设置{' '}
             <code class="rounded bg-white/60 px-1 dark:bg-black/20">ADMIN_PASSWORD</code> 后重启{' '}
             <code class="rounded bg-white/60 px-1 dark:bg-black/20">npm run dev</code>。
@@ -39,7 +42,7 @@ const passwordConfigured = isAdminPasswordConfigured();
       }
       {
         loggedOut && (
-          <p class="mt-4 rounded-sm border border-theme-border-subtle bg-theme-bg-secondary px-3 py-2 text-sm text-theme-fg-secondary">
+          <p class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary mt-4 rounded-sm border px-3 py-2 text-sm">
             已退出登录。
           </p>
         )
@@ -48,7 +51,10 @@ const passwordConfigured = isAdminPasswordConfigured();
       <form class="mt-6 space-y-4" method="POST" action="/api/admin/login" autocomplete="on">
         <input type="hidden" name="next" value={next} />
         <div>
-          <label for="username" class="mb-1 block text-xs font-bold uppercase tracking-wider text-theme-fg-tertiary">
+          <label
+            for="username"
+            class="text-theme-fg-tertiary mb-1 block text-xs font-bold tracking-wider uppercase"
+          >
             用户名
           </label>
           <input
@@ -57,11 +63,14 @@ const passwordConfigured = isAdminPasswordConfigured();
             type="text"
             required
             autoComplete="username"
-            class="w-full rounded-sm border border-theme-border-default bg-theme-bg-primary px-3 py-2 text-theme-fg-primary outline-none ring-theme-fg-tertiary focus:ring-2"
+            class="border-theme-border-default bg-theme-bg-primary text-theme-fg-primary ring-theme-fg-tertiary w-full rounded-sm border px-3 py-2 outline-none focus:ring-2"
           />
         </div>
         <div>
-          <label for="password" class="mb-1 block text-xs font-bold uppercase tracking-wider text-theme-fg-tertiary">
+          <label
+            for="password"
+            class="text-theme-fg-tertiary mb-1 block text-xs font-bold tracking-wider uppercase"
+          >
             密码
           </label>
           <input
@@ -70,21 +79,24 @@ const passwordConfigured = isAdminPasswordConfigured();
             type="password"
             required
             autoComplete="current-password"
-            class="w-full rounded-sm border border-theme-border-default bg-theme-bg-primary px-3 py-2 text-theme-fg-primary outline-none ring-theme-fg-tertiary focus:ring-2"
+            class="border-theme-border-default bg-theme-bg-primary text-theme-fg-primary ring-theme-fg-tertiary w-full rounded-sm border px-3 py-2 outline-none focus:ring-2"
           />
         </div>
         <button
           type="submit"
-          class="w-full rounded-sm border border-theme-border-strong bg-theme-fg-primary px-4 py-2.5 text-sm font-semibold text-theme-bg-primary transition-opacity hover:opacity-90"
+          class="border-theme-border-strong bg-theme-fg-primary text-theme-bg-primary w-full rounded-sm border px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
         >
           登录
         </button>
       </form>
 
-      <p class="mt-6 text-xs text-theme-fg-tertiary">
-        后台密码<strong>仅</strong>从环境变量 <code class="rounded bg-theme-bg-secondary px-1">ADMIN_PASSWORD</code> 读取，代码中无默认口令。可选：{' '}
-        <code class="rounded bg-theme-bg-secondary px-1">ADMIN_USERNAME</code>（默认 admin）、
-        <code class="rounded bg-theme-bg-secondary px-1">ADMIN_SESSION_SECRET</code>（签名 Cookie，生产务必设置）。
+      <p class="text-theme-fg-tertiary mt-6 text-xs">
+        后台密码<strong>仅</strong>从环境变量 <code class="bg-theme-bg-secondary rounded px-1"
+          >ADMIN_PASSWORD</code
+        > 读取，代码中无默认口令。可选：{' '}
+        <code class="bg-theme-bg-secondary rounded px-1">ADMIN_USERNAME</code>（默认 admin）、
+        <code class="bg-theme-bg-secondary rounded px-1">ADMIN_SESSION_SECRET</code>（签名
+        Cookie，生产务必设置）。
       </p>
     </div>
   </main>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate } from '../../utils/dateUtils';
+import Icon from '../../components/ui/Icon.astro';
 
 // 获取研究日志
 const researchLogs = await getCollection('logs');
@@ -26,106 +27,129 @@ const popularInstitutes = Array.from(allInstitutes);
   title="The Archive - Pennfly Private Academy"
   description="Research Journal Archive - 个人化私人研究院 · 跨领域学术探索"
 >
-  <main class="mx-auto max-w-5xl w-full my-10 bg-theme-bg-primary border border-theme-border-strong shadow-theme-md flex flex-col relative">
-    
+  <main
+    class="bg-theme-bg-primary border-theme-border-strong shadow-theme-md relative mx-auto my-10 flex w-full max-w-5xl flex-col border"
+  >
     <!-- Editorial Header -->
-    <header class="border-b border-theme-border-strong pt-12 pb-10 px-6 text-center">
-      <h1 class="font-serif text-5xl md:text-7xl font-black uppercase tracking-tighter text-theme-fg-primary mb-4 m-0 leading-none">
+    <header class="border-theme-border-strong border-b px-6 pt-12 pb-10 text-center">
+      <h1
+        class="text-theme-fg-primary m-0 mb-4 font-serif text-5xl leading-none font-black tracking-tighter uppercase md:text-7xl"
+      >
         The Archive
       </h1>
-      <p class="font-mono text-sm md:text-base uppercase tracking-widest text-theme-fg-secondary mt-4">
+      <p
+        class="text-theme-fg-secondary mt-4 font-mono text-sm tracking-widest uppercase md:text-base"
+      >
         {stats.total} Indexed Inquiries
       </p>
     </header>
 
     <!-- Filter Section -->
-    <section class="border-b border-theme-border-strong p-3 flex items-center overflow-x-auto whitespace-nowrap hide-scrollbar">
+    <section
+      class="border-theme-border-strong hide-scrollbar flex items-center overflow-x-auto border-b p-3 whitespace-nowrap"
+    >
       <div class="flex gap-2 px-2">
-        <button class="flex items-center gap-2 px-4 py-1.5 text-xs font-mono uppercase tracking-widest bg-theme-bg-secondary border border-theme-border-strong rounded-full text-theme-fg-primary hover:bg-theme-bg-tertiary transition-colors">
-          <span class="w-3 h-3 rounded-full border border-theme-border-strong bg-theme-fg-primary inline-block"></span>
+        <button
+          class="bg-theme-bg-secondary border-theme-border-strong text-theme-fg-primary hover:bg-theme-bg-tertiary flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors"
+        >
+          <span
+            class="border-theme-border-strong bg-theme-fg-primary inline-block h-3 w-3 rounded-full border"
+          ></span>
           All Inquiries
         </button>
-        {popularInstitutes.map(inst => (
-          <button class="flex items-center gap-2 px-4 py-1.5 bg-transparent text-xs font-mono uppercase tracking-widest text-theme-fg-secondary border border-theme-border-strong rounded-full hover:bg-theme-bg-tertiary transition-colors">
-            <span class="w-3 h-3 rounded-full border border-theme-border-strong inline-block"></span>
-            {inst}
-          </button>
-        ))}
+        {
+          popularInstitutes.map(inst => (
+            <button class="text-theme-fg-secondary border-theme-border-strong hover:bg-theme-bg-tertiary flex items-center gap-2 rounded-full border bg-transparent px-4 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors">
+              <span class="border-theme-border-strong inline-block h-3 w-3 rounded-full border" />
+              {inst}
+            </button>
+          ))
+        }
       </div>
     </section>
 
     <!-- Archive List -->
     <section class="flex flex-col">
-      {sortedLogs.length > 0 ? (
-        sortedLogs.map((log: any, index: number) => {
-          // 模拟"里程碑"插图行 (每4行出现一次)
-          const isLandmark = index % 4 === 3;
-          
-          if (isLandmark) {
+      {
+        sortedLogs.length > 0 ? (
+          sortedLogs.map((log: any, index: number) => {
+            // 模拟"里程碑"插图行 (每4行出现一次)
+            const isLandmark = index % 4 === 3;
+
+            if (isLandmark) {
+              return (
+                <article class="border-theme-border-strong hover:bg-theme-bg-elevated group grid min-h-[240px] cursor-pointer grid-cols-1 border-b transition-colors md:grid-cols-[200px_1fr]">
+                  <a href={`/logs/${log.slug}`} class="block contents md:col-span-2">
+                    <div class="border-theme-border-strong bg-theme-bg-tertiary relative h-[200px] overflow-hidden border-b md:h-full md:border-r md:border-b-0">
+                      <img
+                        alt="Abstract conceptual visual for the entry"
+                        class="h-full w-full object-cover opacity-80 mix-blend-luminosity grayscale transition-all duration-700 group-hover:opacity-100 group-hover:grayscale-0"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMaYeaC2Yaz3jqVQd8SxIA5rTZ1o0DPLrKw2uzuUXTiW7PabsfEvHg0TMlMq8sA59oUR7H47yBd_lFy6v15ojQ8Edf37GYDSNya6PGfgoEDDXfuiHQSLmwdQhGRtw12VMpo4kJOe7rqTRRZO4gYTCZPdLRrj99qEDBmnl-Kcgjfh11X6btKOD-oqLQzP_4Z31ON7X5QKbbkfk9-O_lbTMTviSQ3fX4f4y7dF5WpaGJR8j3LCtExKD73riUGCwytlCPrRT3TQ6mB6b"
+                      />
+                    </div>
+                    <div class="bg-theme-bg-primary group-hover:bg-theme-bg-elevated flex flex-col justify-center p-6 transition-colors md:p-10">
+                      <div class="text-theme-fg-tertiary mb-4 font-mono text-xs tracking-widest">
+                        {formatDate(log.data.date)}
+                      </div>
+                      <h2 class="text-theme-fg-primary mb-4 font-serif text-3xl leading-tight font-bold uppercase md:text-4xl">
+                        {log.data.title}
+                      </h2>
+                      <p class="text-theme-fg-secondary font-sans text-sm tracking-widest uppercase">
+                        {log.data.author || 'Julian Vane'}
+                      </p>
+                    </div>
+                  </a>
+                </article>
+              );
+            }
+
+            // 标准账簿行
             return (
-              <article class="grid grid-cols-1 md:grid-cols-[200px_1fr] border-b border-theme-border-strong min-h-[240px] hover:bg-theme-bg-elevated transition-colors cursor-pointer group">
-                <a href={`/logs/${log.slug}`} class="block md:col-span-2 contents">
-                  <div class="relative h-[200px] md:h-full border-b md:border-b-0 md:border-r border-theme-border-strong overflow-hidden bg-theme-bg-tertiary">
-                    <img 
-                      alt="Abstract conceptual visual for the entry" 
-                      class="w-full h-full object-cover grayscale mix-blend-luminosity opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" 
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMaYeaC2Yaz3jqVQd8SxIA5rTZ1o0DPLrKw2uzuUXTiW7PabsfEvHg0TMlMq8sA59oUR7H47yBd_lFy6v15ojQ8Edf37GYDSNya6PGfgoEDDXfuiHQSLmwdQhGRtw12VMpo4kJOe7rqTRRZO4gYTCZPdLRrj99qEDBmnl-Kcgjfh11X6btKOD-oqLQzP_4Z31ON7X5QKbbkfk9-O_lbTMTviSQ3fX4f4y7dF5WpaGJR8j3LCtExKD73riUGCwytlCPrRT3TQ6mB6b"
-                    />
+              <article class="border-theme-border-strong hover:bg-theme-bg-elevated group bg-theme-bg-primary nth-child-even:bg-theme-bg-secondary grid cursor-pointer grid-cols-[100px_1fr_40px] border-b transition-colors md:grid-cols-[120px_1fr_150px_60px]">
+                <a href={`/logs/${log.slug}`} class="block contents md:col-span-4">
+                  <div class="border-theme-border-strong text-theme-fg-secondary group-hover:text-theme-fg-primary flex items-center justify-center border-r p-3 font-mono text-xs transition-colors md:p-4 md:text-sm">
+                    {formatDate(log.data.date)}
                   </div>
-                  <div class="p-6 md:p-10 flex flex-col justify-center bg-theme-bg-primary group-hover:bg-theme-bg-elevated transition-colors">
-                    <div class="font-mono text-xs text-theme-fg-tertiary mb-4 tracking-widest">{formatDate(log.data.date)}</div>
-                    <h2 class="font-serif font-bold text-3xl md:text-4xl leading-tight uppercase mb-4 text-theme-fg-primary">
-                      {log.data.title}
-                    </h2>
-                    <p class="font-sans text-sm text-theme-fg-secondary uppercase tracking-widest">{log.data.author || 'Julian Vane'}</p>
+                  <div class="border-theme-border-strong text-theme-fg-primary flex items-center border-r p-3 text-sm leading-tight font-bold uppercase md:p-4 md:text-lg">
+                    {log.data.title}
+                  </div>
+                  <div class="border-theme-border-strong text-theme-fg-secondary hidden items-center border-r p-3 text-xs md:flex md:p-4 md:text-sm">
+                    {log.data.author || 'Pennfly'}
+                  </div>
+                  <div class="text-theme-fg-tertiary group-hover:text-theme-fg-primary flex items-center justify-center p-3 text-xl transition-colors md:p-4">
+                    <Icon name="arrow-right" class="h-5 w-5" />
                   </div>
                 </a>
               </article>
             );
-          }
-
-          // 标准账簿行
-          return (
-            <article class="grid grid-cols-[100px_1fr_40px] md:grid-cols-[120px_1fr_150px_60px] border-b border-theme-border-strong hover:bg-theme-bg-elevated transition-colors cursor-pointer group bg-theme-bg-primary nth-child-even:bg-theme-bg-secondary">
-              <a href={`/logs/${log.slug}`} class="block md:col-span-4 contents">
-                <div class="border-r border-theme-border-strong p-3 md:p-4 flex items-center justify-center font-mono text-xs md:text-sm text-theme-fg-secondary group-hover:text-theme-fg-primary transition-colors">
-                  {formatDate(log.data.date)}
-                </div>
-                <div class="border-r border-theme-border-strong p-3 md:p-4 flex items-center font-bold text-sm md:text-lg leading-tight uppercase text-theme-fg-primary">
-                  {log.data.title}
-                </div>
-                <div class="hidden md:flex border-r border-theme-border-strong p-3 md:p-4 items-center text-xs md:text-sm text-theme-fg-secondary">
-                  {log.data.author || 'Pennfly'}
-                </div>
-                <div class="p-3 md:p-4 flex items-center justify-center text-xl text-theme-fg-tertiary group-hover:text-theme-fg-primary transition-colors">
-                  →
-                </div>
-              </a>
-            </article>
-          );
-        })
-      ) : (
-        <div class="py-20 text-center font-mono text-sm text-theme-fg-tertiary uppercase tracking-widest">
-          No records indexed in the archive.
-        </div>
-      )}
+          })
+        ) : (
+          <div class="text-theme-fg-tertiary py-20 text-center font-mono text-sm tracking-widest uppercase">
+            No records indexed in the archive.
+          </div>
+        )
+      }
     </section>
 
     <!-- Pagination -->
-    {sortedLogs.length > 0 && (
-      <footer class="p-6 text-center font-serif text-lg border-t border-theme-border-strong text-theme-fg-secondary">
-        <div class="flex justify-center items-center gap-6">
-          <span class="cursor-not-allowed opacity-50">Prev</span>
-          <span class="text-theme-border-subtle">|</span>
-          <span class="font-bold border-b-2 border-theme-fg-primary text-theme-fg-primary pb-1">1</span>
-          <span class="cursor-pointer hover:text-theme-fg-primary transition-colors">2</span>
-          <span class="cursor-pointer hover:text-theme-fg-primary transition-colors">3</span>
-          <span class="text-theme-border-subtle">...</span>
-          <span class="text-theme-border-subtle">|</span>
-          <span class="cursor-pointer hover:text-theme-fg-primary transition-colors">Next</span>
-        </div>
-      </footer>
-    )}
+    {
+      sortedLogs.length > 0 && (
+        <footer class="border-theme-border-strong text-theme-fg-secondary border-t p-6 text-center font-serif text-lg">
+          <div class="flex items-center justify-center gap-6">
+            <span class="cursor-not-allowed opacity-50">Prev</span>
+            <span class="text-theme-border-subtle">|</span>
+            <span class="border-theme-fg-primary text-theme-fg-primary border-b-2 pb-1 font-bold">
+              1
+            </span>
+            <span class="hover:text-theme-fg-primary cursor-pointer transition-colors">2</span>
+            <span class="hover:text-theme-fg-primary cursor-pointer transition-colors">3</span>
+            <span class="text-theme-border-subtle">...</span>
+            <span class="text-theme-border-subtle">|</span>
+            <span class="hover:text-theme-fg-primary cursor-pointer transition-colors">Next</span>
+          </div>
+        </footer>
+      )
+    }
   </main>
 </Layout>
 
@@ -138,7 +162,7 @@ const popularInstitutes = Array.from(allInstitutes);
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  
+
   /* 偶数行背景色微调，增加账簿的机械感 */
   article:nth-child(even):not(.group):not(.min-h-\[240px\]) {
     background-color: var(--color-background-secondary);

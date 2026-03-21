@@ -9,7 +9,7 @@ export interface Props {
 const { criticalResources = [], preloadFonts = [], prefetchPages = [] } = Astro.props;
 
 // 默认的关键资源
-const defaultCriticalResources = ['/favicon.svg', '/ppa-logo.PNG'];
+const defaultCriticalResources = ['/favicon.svg'];
 
 // 默认的字体预加载
 const defaultFonts = [
@@ -44,7 +44,7 @@ const allPrefetchPages = [...defaultPrefetchPages, ...prefetchPages];
 
 <script is:inline>
   // 智能预加载脚本
-  (function () {
+  (() => {
     // 检测网络连接质量
     const connection =
       navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -79,5 +79,5 @@ const allPrefetchPages = [...defaultPrefetchPages, ...prefetchPages];
     document.addEventListener('mouseout', function () {
       clearTimeout(mouseoverTimer);
     });
-  }());
+  })();
 </script>

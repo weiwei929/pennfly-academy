@@ -2,6 +2,7 @@
 import Layout from './Layout.astro';
 import AcademicContent from '../components/academic/AcademicContent.astro';
 import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
 
 export interface Props {
   title: string;
@@ -45,37 +46,11 @@ const breadcrumbItems = breadcrumbs;
         breadcrumbItems.length > 0 && (
           <nav class="mb-8" aria-label="面包屑导航">
             <div class="border-theme-border-subtle bg-theme-bg-elevated/60 shadow-theme-sm flex items-center space-x-2 rounded-xl border px-4 py-3 text-sm backdrop-blur-md">
-              <svg
-                class="h-4 w-4 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"
-                />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5v4" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 5v4" />
-              </svg>
+              <Icon name="home" class="h-4 w-4 text-gray-400" strokeWidth="2" />
               {breadcrumbItems.map((crumb, index) => (
                 <span class="flex items-center">
                   {index > 0 && (
-                    <svg
-                      class="mx-2 h-4 w-4 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
+                    <Icon name="chevron-right" class="mx-2 h-4 w-4 text-gray-400" strokeWidth="2" />
                   )}
                   {index === breadcrumbItems.length - 1 ? (
                     <span class="font-semibold text-gray-900">{crumb.name}</span>
@@ -107,19 +82,7 @@ const breadcrumbItems = breadcrumbs;
               <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <div class="flex items-center space-x-3 rounded-xl bg-white/60 p-4 backdrop-blur-sm">
                   <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
-                    <svg
-                      class="h-5 w-5 text-blue-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      />
-                    </svg>
+                    <Icon name="calendar" class="h-5 w-5 text-blue-600" strokeWidth="2" />
                   </div>
                   <div>
                     <div class="text-xs font-medium text-gray-500">发布时间</div>
@@ -132,19 +95,7 @@ const breadcrumbItems = breadcrumbs;
                 {article.updateDate && (
                   <div class="flex items-center space-x-3 rounded-xl bg-white/60 p-4 backdrop-blur-sm">
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100">
-                      <svg
-                        class="h-5 w-5 text-green-600"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                        />
-                      </svg>
+                      <Icon name="clock" class="h-5 w-5 text-green-600" strokeWidth="2" />
                     </div>
                     <div>
                       <div class="text-xs font-medium text-gray-500">更新时间</div>
@@ -158,19 +109,7 @@ const breadcrumbItems = breadcrumbs;
                 {article.readingTime && (
                   <div class="flex items-center space-x-3 rounded-xl bg-white/60 p-4 backdrop-blur-sm">
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100">
-                      <svg
-                        class="h-5 w-5 text-purple-600"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
+                      <Icon name="clock" class="h-5 w-5 text-purple-600" strokeWidth="2" />
                     </div>
                     <div>
                       <div class="text-xs font-medium text-gray-500">阅读时间</div>
@@ -184,19 +123,7 @@ const breadcrumbItems = breadcrumbs;
                 {article.author && (
                   <div class="flex items-center space-x-3 rounded-xl bg-white/60 p-4 backdrop-blur-sm">
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100">
-                      <svg
-                        class="h-5 w-5 text-orange-600"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                        />
-                      </svg>
+                      <Icon name="user" class="h-5 w-5 text-orange-600" strokeWidth="2" />
                     </div>
                     <div>
                       <div class="text-xs font-medium text-gray-500">作者</div>
@@ -209,19 +136,7 @@ const breadcrumbItems = breadcrumbs;
               {article.tags && article.tags.length > 0 && (
                 <div class="flex flex-wrap items-center gap-3">
                   <div class="flex items-center space-x-2">
-                    <svg
-                      class="h-4 w-4 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-                      />
-                    </svg>
+                    <Icon name="tag" class="h-4 w-4 text-gray-400" strokeWidth="2" />
                     <span class="text-sm font-medium text-gray-500">标签</span>
                   </div>
                   <div class="flex flex-wrap gap-2">

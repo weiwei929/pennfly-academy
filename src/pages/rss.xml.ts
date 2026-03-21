@@ -86,7 +86,7 @@ export const GET: APIRoute = async ({ site }) => {
       <docs>https://www.rssboard.org/rss-specification</docs>
       <generator>Astro RSS</generator>
       <image>
-        <url>${siteUrl}/images/logo.png</url>
+        <url>${siteUrl}/favicon.svg</url>
         <title>Pennfly Private Academy</title>
         <link>${siteUrl}</link>
         <description>Pennfly Private Academy Logo</description>

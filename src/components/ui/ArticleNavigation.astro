@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
 
 export interface Props {
   currentArticle: any;
@@ -16,94 +17,96 @@ const sortedArticles = allArticles
 const currentIndex = sortedArticles.findIndex(article => article.slug === currentArticle.slug);
 
 const prevArticle = currentIndex > 0 ? sortedArticles[currentIndex - 1] : null;
-const nextArticle = currentIndex < sortedArticles.length - 1 ? sortedArticles[currentIndex + 1] : null;
+const nextArticle =
+  currentIndex < sortedArticles.length - 1 ? sortedArticles[currentIndex + 1] : null;
 
 const getTitle = (article: any) => {
   return typeof article.data.title === 'object' ? article.data.title.zh : article.data.title;
 };
 
 const getDescription = (article: any) => {
-  const desc = typeof article.data.description === 'object' ? article.data.description.zh : article.data.description;
+  const desc =
+    typeof article.data.description === 'object'
+      ? article.data.description.zh
+      : article.data.description;
   return desc && desc.length > 60 ? desc.substring(0, 60) + '...' : desc;
 };
 ---
 
-{(prevArticle || nextArticle) && (
-  <nav
-    class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm"
-    aria-label="文章导航"
-  >
-    <h3 class="mb-4 flex items-center text-lg font-semibold text-theme-fg-primary">
-      <svg class="mr-2 h-5 w-5 text-theme-fg-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-      </svg>
-      继续阅读
-    </h3>
+{
+  (prevArticle || nextArticle) && (
+    <nav
+      class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+      aria-label="文章导航"
+    >
+      <h3 class="text-theme-fg-primary mb-4 flex items-center text-lg font-semibold">
+        <Icon name="arrow-right" class="text-theme-fg-secondary mr-2 h-5 w-5" strokeWidth="2" />
+        继续阅读
+      </h3>
 
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-      {prevArticle && (
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {prevArticle && (
+          <a
+            href={`/${collection}/${prevArticle.slug}`}
+            class="group border-theme-border-subtle hover:border-theme-border-strong hover:bg-theme-bg-secondary flex flex-col rounded-md border p-4 transition-all duration-200"
+          >
+            <div class="text-theme-fg-tertiary mb-2 flex items-center text-sm">
+              <Icon name="arrow-left" class="mr-1 h-4 w-4" strokeWidth="2" />
+              上一篇
+            </div>
+            <h4 class="text-theme-fg-primary mb-1 line-clamp-2 font-medium group-hover:opacity-90">
+              {getTitle(prevArticle)}
+            </h4>
+            {getDescription(prevArticle) && (
+              <p class="text-theme-fg-secondary line-clamp-2 text-sm">
+                {getDescription(prevArticle)}
+              </p>
+            )}
+            <div class="text-theme-fg-tertiary mt-2 text-xs">
+              {prevArticle.data.publishDate.toLocaleDateString('zh-CN')}
+            </div>
+          </a>
+        )}
+
+        {nextArticle && (
+          <a
+            href={`/${collection}/${nextArticle.slug}`}
+            class:list={[
+              'group border-theme-border-subtle hover:border-theme-border-strong hover:bg-theme-bg-secondary flex flex-col rounded-md border p-4 transition-all duration-200',
+              !prevArticle ? 'md:col-start-2' : '',
+            ]}
+          >
+            <div class="text-theme-fg-tertiary mb-2 flex items-center justify-end text-sm">
+              下一篇
+              <Icon name="arrow-right" class="ml-1 h-4 w-4" strokeWidth="2" />
+            </div>
+            <h4 class="text-theme-fg-primary mb-1 line-clamp-2 text-right font-medium group-hover:opacity-90">
+              {getTitle(nextArticle)}
+            </h4>
+            {getDescription(nextArticle) && (
+              <p class="text-theme-fg-secondary line-clamp-2 text-right text-sm">
+                {getDescription(nextArticle)}
+              </p>
+            )}
+            <div class="text-theme-fg-tertiary mt-2 text-right text-xs">
+              {nextArticle.data.publishDate.toLocaleDateString('zh-CN')}
+            </div>
+          </a>
+        )}
+      </div>
+
+      <div class="border-theme-border-subtle mt-6 border-t pt-4 text-center">
         <a
-          href={`/${collection}/${prevArticle.slug}`}
-          class="group flex flex-col rounded-md border border-theme-border-subtle p-4 transition-all duration-200 hover:border-theme-border-strong hover:bg-theme-bg-secondary"
+          href={`/${collection}`}
+          class="text-theme-fg-secondary hover:text-theme-fg-primary inline-flex items-center text-sm font-medium transition-colors"
         >
-          <div class="mb-2 flex items-center text-sm text-theme-fg-tertiary">
-            <svg class="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-            上一篇
-          </div>
-          <h4 class="mb-1 line-clamp-2 font-medium text-theme-fg-primary group-hover:opacity-90">
-            {getTitle(prevArticle)}
-          </h4>
-          {getDescription(prevArticle) && (
-            <p class="line-clamp-2 text-sm text-theme-fg-secondary">{getDescription(prevArticle)}</p>
-          )}
-          <div class="mt-2 text-xs text-theme-fg-tertiary">
-            {prevArticle.data.publishDate.toLocaleDateString('zh-CN')}
-          </div>
+          <Icon name="list-bullet" class="mr-1 h-4 w-4" strokeWidth="2" />
+          查看所有文章
         </a>
-      )}
-
-      {nextArticle && (
-        <a
-          href={`/${collection}/${nextArticle.slug}`}
-          class:list={[
-            'group flex flex-col rounded-md border border-theme-border-subtle p-4 transition-all duration-200 hover:border-theme-border-strong hover:bg-theme-bg-secondary',
-            !prevArticle ? 'md:col-start-2' : '',
-          ]}
-        >
-          <div class="mb-2 flex items-center justify-end text-sm text-theme-fg-tertiary">
-            下一篇
-            <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </div>
-          <h4 class="mb-1 line-clamp-2 text-right font-medium text-theme-fg-primary group-hover:opacity-90">
-            {getTitle(nextArticle)}
-          </h4>
-          {getDescription(nextArticle) && (
-            <p class="line-clamp-2 text-right text-sm text-theme-fg-secondary">{getDescription(nextArticle)}</p>
-          )}
-          <div class="mt-2 text-right text-xs text-theme-fg-tertiary">
-            {nextArticle.data.publishDate.toLocaleDateString('zh-CN')}
-          </div>
-        </a>
-      )}
-    </div>
-
-    <div class="mt-6 border-t border-theme-border-subtle pt-4 text-center">
-      <a
-        href={`/${collection}`}
-        class="inline-flex items-center text-sm font-medium text-theme-fg-secondary transition-colors hover:text-theme-fg-primary"
-      >
-        <svg class="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-        </svg>
-        查看所有文章
-      </a>
-    </div>
-  </nav>
-)}
+      </div>
+    </nav>
+  )
+}
 
 <style>
   .line-clamp-2 {

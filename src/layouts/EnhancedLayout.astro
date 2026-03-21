@@ -1,4 +1,4 @@
-﻿---
+---
 import EnhancedNavigation from '../components/navigation/EnhancedNavigation.astro';
 import MobileNavigation from '../components/navigation/MobileNavigation.astro';
 import Breadcrumb from '../components/navigation/Breadcrumb.astro';
@@ -7,6 +7,7 @@ import { generateBreadcrumbs, generateTableOfContents, getPageMeta } from '../ut
 import ResourcePreloader from '../components/performance/ResourcePreloader.astro';
 import CriticalCSS from '../components/performance/CriticalCSS.astro';
 import LazyLoader from '../components/performance/LazyLoader.astro';
+import Icon from '../components/ui/Icon.astro';
 import '../styles/themes.css';
 import '../styles/design-system.css';
 import '../styles/academic.css';
@@ -305,19 +306,7 @@ const pageTitle =
 
     <!-- 返回顶部按钮 -->
     <button id="back-to-top" class="back-to-top-btn" aria-label="返回页面顶部" title="返回顶部">
-      <svg
-        class="back-to-top-icon"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-      </svg>
+      <Icon name="arrow-up" class="back-to-top-icon" strokeWidth="2" aria-hidden="true" />
     </button>
 
     <!-- 性能优化：懒加载 -->

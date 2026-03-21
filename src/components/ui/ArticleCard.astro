@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Article {
   slug: string;
   body: string;
@@ -94,9 +96,9 @@ const fieldDisplay = getFieldDisplay();
 
 <article
   class:list={[
-    'article-card rounded-sm border border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-theme-md',
+    'article-card border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border transition-all duration-200 hover:-translate-y-0.5',
     variant === 'compact' ? 'p-4' : 'p-6',
-    variant === 'featured' ? 'ring-1 ring-theme-border-strong' : '',
+    variant === 'featured' ? 'ring-theme-border-strong ring-1' : '',
   ]}
   data-tags={article.data.tags?.join(',')}
   data-featured={article.data.featured ? 'true' : 'false'}
@@ -106,7 +108,7 @@ const fieldDisplay = getFieldDisplay();
       <div class="min-w-0 flex-1">
         <h3
           class:list={[
-            'font-semibold leading-tight text-theme-fg-primary',
+            'text-theme-fg-primary leading-tight font-semibold',
             variant === 'compact' ? 'text-lg' : 'text-xl',
           ]}
         >
@@ -119,15 +121,15 @@ const fieldDisplay = getFieldDisplay();
           typeof article.data.title === 'object' &&
             article.data.title.en &&
             variant !== 'compact' && (
-              <p class="mt-1 text-sm italic text-theme-fg-tertiary">{article.data.title.en}</p>
+              <p class="text-theme-fg-tertiary mt-1 text-sm italic">{article.data.title.en}</p>
             )
         }
       </div>
 
       {
         article.data.featured && (
-          <span class="shrink-0 rounded-full border border-amber-200/80 bg-amber-50 px-2 py-1 text-xs font-medium text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
-            ⭐ 精选
+          <span class="flex shrink-0 items-center gap-1 rounded-full border border-amber-200/80 bg-amber-50 px-2 py-1 text-xs font-medium text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+            <Icon name="star" class="h-3 w-3" /> 精选
           </span>
         )
       }
@@ -135,7 +137,12 @@ const fieldDisplay = getFieldDisplay();
 
     {
       showExcerpt && article.data.description && (
-        <p class:list={['leading-relaxed text-theme-fg-secondary', variant === 'compact' ? 'text-sm' : '']}>
+        <p
+          class:list={[
+            'text-theme-fg-secondary leading-relaxed',
+            variant === 'compact' ? 'text-sm' : '',
+          ]}
+        >
           {typeof article.data.description === 'object'
             ? article.data.description.zh
             : article.data.description}
@@ -145,25 +152,25 @@ const fieldDisplay = getFieldDisplay();
 
     {
       showMetadata && (
-        <div class="flex flex-wrap items-center gap-4 text-sm text-theme-fg-tertiary">
+        <div class="text-theme-fg-tertiary flex flex-wrap items-center gap-4 text-sm">
           <span class="flex items-center gap-1">
-            <span aria-hidden="true">📅</span>
+            <Icon name="calendar" class="h-4 w-4" />
             {formatDate(article.data.publishDate)}
           </span>
 
           <span class="flex items-center gap-1">
-            <span aria-hidden="true">⏱️</span>
+            <Icon name="clock" class="h-4 w-4" />
             {getReadingTime()}
           </span>
 
           {fieldDisplay && (
-            <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs font-medium text-theme-fg-secondary">
+            <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary rounded-full border px-2 py-0.5 text-xs font-medium">
               {fieldDisplay}
             </span>
           )}
 
           {article.data.updateDate && (
-            <span class="text-xs text-theme-fg-tertiary/80">
+            <span class="text-theme-fg-tertiary/80 text-xs">
               更新于 {formatDate(article.data.updateDate)}
             </span>
           )}
@@ -174,10 +181,10 @@ const fieldDisplay = getFieldDisplay();
     {
       collection === 'ai' && article.data.techStack && article.data.techStack.length > 0 && (
         <div class="space-y-2">
-          <div class="text-xs text-theme-fg-tertiary">技术栈</div>
+          <div class="text-theme-fg-tertiary text-xs">技术栈</div>
           <div class="flex flex-wrap gap-1">
             {article.data.techStack.map((tech: string) => (
-              <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-secondary">
+              <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary rounded border px-2 py-1 text-xs font-medium">
                 {tech}
               </span>
             ))}
@@ -189,10 +196,10 @@ const fieldDisplay = getFieldDisplay();
     {
       collection === 'ai' && article.data.models && article.data.models.length > 0 && (
         <div class="space-y-2">
-          <div class="text-xs text-theme-fg-tertiary">相关模型</div>
+          <div class="text-theme-fg-tertiary text-xs">相关模型</div>
           <div class="flex flex-wrap gap-1">
             {article.data.models.map((model: string) => (
-              <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-secondary">
+              <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary rounded border px-2 py-1 text-xs font-medium">
                 {model}
               </span>
             ))}
@@ -210,9 +217,9 @@ const fieldDisplay = getFieldDisplay();
                 href={article.data.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sm font-medium text-theme-fg-primary underline-offset-4 transition-opacity hover:opacity-80"
+                class="text-theme-fg-primary flex items-center gap-1 text-sm font-medium underline-offset-4 transition-opacity hover:opacity-80"
               >
-                🚀 在线体验
+                <Icon name="rocket" class="h-4 w-4" /> 在线体验
               </a>
             )}
 
@@ -221,9 +228,9 @@ const fieldDisplay = getFieldDisplay();
                 href={article.data.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sm font-medium text-theme-fg-secondary underline-offset-4 transition-opacity hover:text-theme-fg-primary"
+                class="text-theme-fg-secondary hover:text-theme-fg-primary flex items-center gap-1 text-sm font-medium underline-offset-4 transition-opacity"
               >
-                📦 源码
+                <Icon name="cube" class="h-4 w-4" /> 源码
               </a>
             )}
           </div>
@@ -233,11 +240,11 @@ const fieldDisplay = getFieldDisplay();
 
     {
       showTags && article.data.tags && article.data.tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 border-t border-theme-border-subtle pt-3">
+        <div class="border-theme-border-subtle flex flex-wrap gap-2 border-t pt-3">
           {article.data.tags.map((tag: string) => (
             <a
               href={`/tags/${encodeURIComponent(tag)}`}
-              class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs text-theme-fg-secondary transition-colors hover:border-theme-border-strong hover:text-theme-fg-primary"
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary hover:border-theme-border-strong hover:text-theme-fg-primary rounded-full border px-2 py-1 text-xs transition-colors"
             >
               {tag}
             </a>

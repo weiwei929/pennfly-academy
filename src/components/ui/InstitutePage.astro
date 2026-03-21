@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ArticleList from './ArticleList.astro';
+import Icon from './Icon.astro';
 
 import Breadcrumb from '../navigation/Breadcrumb.astro';
 import InstituteNavigation from '../navigation/InstituteNavigation.astro';
@@ -45,7 +46,7 @@ export interface Props {
 const { articles, collection, instituteConfig, showStats = true, showFields = true } = Astro.props;
 
 const breadcrumbItems = [
-  { label: '研究所', href: '/institutes', icon: '🏛️' },
+  { label: '研究所', href: '/institutes', icon: 'academic-cap' },
   { label: instituteConfig.name, icon: instituteConfig.icon },
 ];
 
@@ -62,11 +63,11 @@ const stats = {
 >
   <div class="mx-auto w-full max-w-6xl">
     <!-- 与首页一致的编辑型页头（克制色条代替整屏渐变） -->
-    <header class="mb-12 mt-2 border-b border-theme-border-subtle pb-10 pt-4">
+    <header class="border-theme-border-subtle mt-2 mb-12 border-b pt-4 pb-10">
       <div class="mb-6 flex flex-wrap items-center gap-4">
         <span class="text-4xl leading-none" aria-hidden="true">{instituteConfig.icon}</span>
-        <div class="h-px w-12 shrink-0 bg-theme-border-strong"></div>
-        <span class="font-sans text-xs uppercase tracking-[0.25em] text-theme-fg-tertiary">
+        <div class="bg-theme-border-strong h-px w-12 shrink-0"></div>
+        <span class="text-theme-fg-tertiary font-sans text-xs tracking-[0.25em] uppercase">
           {instituteConfig.nameEn}
         </span>
       </div>
@@ -75,10 +76,14 @@ const stats = {
         aria-hidden="true"
       >
       </div>
-      <h1 class="font-serif text-4xl font-bold leading-tight tracking-tight text-theme-fg-primary md:text-5xl">
+      <h1
+        class="text-theme-fg-primary font-serif text-4xl leading-tight font-bold tracking-tight md:text-5xl"
+      >
         {instituteConfig.name}
       </h1>
-      <p class="mt-4 max-w-3xl font-serif text-lg italic leading-relaxed text-theme-fg-secondary md:text-xl">
+      <p
+        class="text-theme-fg-secondary mt-4 max-w-3xl font-serif text-lg leading-relaxed italic md:text-xl"
+      >
         {instituteConfig.description}
       </p>
     </header>
@@ -98,12 +103,12 @@ const stats = {
     {
       showFields && instituteConfig.fields && (
         <section class="mb-12">
-          <h2 class="mb-6 font-serif text-2xl font-bold text-theme-fg-primary">研究领域</h2>
+          <h2 class="text-theme-fg-primary mb-6 font-serif text-2xl font-bold">研究领域</h2>
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {instituteConfig.fields.map((field: InstituteField) => (
-              <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 shadow-theme-sm transition-shadow hover:shadow-theme-md">
-                <h3 class="mb-2 font-semibold text-theme-fg-primary">{field.name}</h3>
-                <p class="text-sm leading-relaxed text-theme-fg-secondary">{field.description}</p>
+              <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-4 transition-shadow">
+                <h3 class="text-theme-fg-primary mb-2 font-semibold">{field.name}</h3>
+                <p class="text-theme-fg-secondary text-sm leading-relaxed">{field.description}</p>
               </div>
             ))}
           </div>
@@ -115,17 +120,23 @@ const stats = {
       showStats && (
         <section class="mb-12">
           <div class="grid gap-6 md:grid-cols-3">
-            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm">
-              <div class="mb-2 font-serif text-3xl font-bold tabular-nums text-theme-fg-primary">{stats.total}</div>
-              <div class="text-sm text-theme-fg-secondary">研究文章</div>
+            <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6 text-center">
+              <div class="text-theme-fg-primary mb-2 font-serif text-3xl font-bold tabular-nums">
+                {stats.total}
+              </div>
+              <div class="text-theme-fg-secondary text-sm">研究文章</div>
             </div>
-            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm">
-              <div class="mb-2 font-serif text-3xl font-bold tabular-nums text-theme-fg-primary">{stats.featured}</div>
-              <div class="text-sm text-theme-fg-secondary">精选文章</div>
+            <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6 text-center">
+              <div class="text-theme-fg-primary mb-2 font-serif text-3xl font-bold tabular-nums">
+                {stats.featured}
+              </div>
+              <div class="text-theme-fg-secondary text-sm">精选文章</div>
             </div>
-            <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 text-center shadow-theme-sm">
-              <div class="mb-2 font-serif text-3xl font-bold tabular-nums text-theme-fg-primary">{stats.tags}</div>
-              <div class="text-sm text-theme-fg-secondary">研究标签</div>
+            <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6 text-center">
+              <div class="text-theme-fg-primary mb-2 font-serif text-3xl font-bold tabular-nums">
+                {stats.tags}
+              </div>
+              <div class="text-theme-fg-secondary text-sm">研究标签</div>
             </div>
           </div>
         </section>
@@ -149,9 +160,9 @@ const stats = {
     <div class="pb-8 text-center">
       <a
         href="/"
-        class="inline-flex items-center justify-center bg-theme-brand-primary px-8 py-3 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-inverse transition-opacity hover:opacity-90"
+        class="bg-theme-brand-primary text-theme-fg-inverse inline-flex items-center justify-center gap-2 px-8 py-3 font-sans text-xs font-bold tracking-widest uppercase transition-opacity hover:opacity-90"
       >
-        ← 返回研究院首页
+        <Icon name="arrow-left" class="h-4 w-4" /> 返回研究院首页
       </a>
     </div>
   </div>

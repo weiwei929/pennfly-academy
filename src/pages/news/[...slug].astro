@@ -61,15 +61,15 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
 >
   <article class="mx-auto w-full max-w-4xl">
     <!-- 面包屑导航 -->
-    <nav class="border-b border-theme-border-subtle bg-theme-bg-elevated py-4">
+    <nav class="border-theme-border-subtle bg-theme-bg-elevated border-b py-4">
       <div class="px-4 sm:px-0">
-        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-theme-fg-secondary">
+        <ol class="text-theme-fg-secondary flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           {
             breadcrumbs.map((crumb, index) => (
               <li class="flex items-center">
-                {index > 0 && <span class="mr-2 text-theme-fg-tertiary">/</span>}
+                {index > 0 && <span class="text-theme-fg-tertiary mr-2">/</span>}
                 {index === breadcrumbs.length - 1 ? (
-                  <span class="font-medium text-theme-fg-primary">{crumb.label}</span>
+                  <span class="text-theme-fg-primary font-medium">{crumb.label}</span>
                 ) : (
                   <a href={crumb.href} class="transition-opacity hover:opacity-80">
                     {crumb.label}
@@ -83,19 +83,21 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     </nav>
 
     <!-- 文章头部 -->
-    <header class="border-b border-theme-border-subtle bg-theme-bg-elevated py-12">
+    <header class="border-theme-border-subtle bg-theme-bg-elevated border-b py-12">
       <div class="px-4 sm:px-0">
         <div class="mx-auto max-w-4xl">
           <!-- 类型标签 -->
           <div class="mb-6 flex flex-wrap items-center gap-4">
-            <span class="inline-flex items-center space-x-2 rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-secondary">
+            <span
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary inline-flex items-center space-x-2 rounded-lg border px-3 py-1 text-sm font-medium"
+            >
               <span>{currentType.icon}</span>
               <span>{currentType.label}</span>
             </span>
 
             {
               entry.data.featured && (
-                <span class="inline-flex items-center space-x-1 rounded-lg border border-theme-border-strong bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-primary">
+                <span class="border-theme-border-strong bg-theme-bg-secondary text-theme-fg-primary inline-flex items-center space-x-1 rounded-lg border px-3 py-1 text-sm font-medium">
                   <span>📌</span>
                   <span>置顶</span>
                 </span>
@@ -105,11 +107,11 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
             {
               entry.data.relatedInstitute && entry.data.relatedInstitute.length > 0 && (
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm text-theme-fg-secondary">相关研究所:</span>
+                  <span class="text-theme-fg-secondary text-sm">相关研究所:</span>
                   {entry.data.relatedInstitute.map(institute => (
                     <a
                       href={`/${institute}`}
-                      class="inline-flex items-center space-x-1 rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary"
+                      class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary hover:bg-theme-bg-tertiary inline-flex items-center space-x-1 rounded border px-2 py-1 text-xs transition-colors"
                     >
                       <span>
                         {institute === 'economics'
@@ -141,20 +143,22 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
           </div>
 
           <!-- 标题 -->
-          <h1 class="mb-6 font-serif text-4xl leading-tight font-bold text-theme-fg-primary">
+          <h1 class="text-theme-fg-primary mb-6 font-serif text-4xl leading-tight font-bold">
             {entry.data.title.zh}
           </h1>
 
           <!-- 摘要 -->
           {
             entry.data.summary && (
-              <p class="mb-6 text-xl leading-relaxed text-theme-fg-secondary">{entry.data.summary}</p>
+              <p class="text-theme-fg-secondary mb-6 text-xl leading-relaxed">
+                {entry.data.summary}
+              </p>
             )
           }
 
           <!-- 元信息 -->
           <div
-            class="flex flex-wrap items-center gap-6 border-t border-theme-border-subtle pt-6 text-sm text-theme-fg-secondary"
+            class="border-theme-border-subtle text-theme-fg-secondary flex flex-wrap items-center gap-6 border-t pt-6 text-sm"
           >
             <div class="flex items-center space-x-2">
               <span>📅</span>
@@ -196,7 +200,7 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     <main class="py-12">
       <div class="px-4 sm:px-0">
         <div class="mx-auto max-w-4xl">
-          <div class="prose prose-lg prose-zinc max-w-none dark:prose-invert">
+          <div class="prose prose-lg prose-zinc dark:prose-invert max-w-none">
             <Content />
           </div>
         </div>
@@ -206,13 +210,13 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     <!-- 标签 -->
     {
       entry.data.tags && entry.data.tags.length > 0 && (
-        <section class="border-t border-theme-border-subtle bg-theme-bg-elevated py-8">
+        <section class="border-theme-border-subtle bg-theme-bg-elevated border-t py-8">
           <div class="px-4 sm:px-0">
             <div class="mx-auto max-w-4xl">
-              <h3 class="mb-4 text-lg font-semibold text-theme-fg-primary">相关标签</h3>
+              <h3 class="text-theme-fg-primary mb-4 text-lg font-semibold">相关标签</h3>
               <div class="flex flex-wrap gap-2">
                 {entry.data.tags.map(tag => (
-                  <span class="cursor-pointer rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-4 py-2 text-sm text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary">
+                  <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary hover:bg-theme-bg-tertiary cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors">
                     #{tag}
                   </span>
                 ))}
@@ -226,13 +230,13 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     <!-- 相关动态 -->
     {
       relatedNews.length > 0 && (
-        <section class="border-t border-theme-border-subtle bg-theme-bg-secondary py-12">
+        <section class="border-theme-border-subtle bg-theme-bg-secondary border-t py-12">
           <div class="px-4 sm:px-0">
             <div class="mx-auto max-w-4xl">
-              <h3 class="mb-8 font-serif text-2xl font-bold text-theme-fg-primary">相关动态</h3>
+              <h3 class="text-theme-fg-primary mb-8 font-serif text-2xl font-bold">相关动态</h3>
               <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {relatedNews.map(news => (
-                  <article class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-shadow hover:shadow-theme-md">
+                  <article class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 transition-shadow">
                     <div class="mb-3 flex items-center">
                       <span class="mr-2 text-lg">
                         {news.data.type === 'research'
@@ -243,16 +247,20 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
                               ? '🎯'
                               : '💭'}
                       </span>
-                      <span class="text-xs text-theme-fg-tertiary">{formatDate(news.data.publishDate)}</span>
+                      <span class="text-theme-fg-tertiary text-xs">
+                        {formatDate(news.data.publishDate)}
+                      </span>
                     </div>
 
-                    <h4 class="mb-2 line-clamp-2 font-semibold text-theme-fg-primary">
+                    <h4 class="text-theme-fg-primary mb-2 line-clamp-2 font-semibold">
                       <a href={`/news/${news.slug}`} class="transition-opacity hover:opacity-80">
                         {news.data.title.zh}
                       </a>
                     </h4>
 
-                    <p class="line-clamp-3 text-sm text-theme-fg-secondary">{news.data.description.zh}</p>
+                    <p class="text-theme-fg-secondary line-clamp-3 text-sm">
+                      {news.data.description.zh}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -263,12 +271,12 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
     }
 
     <!-- 导航按钮 -->
-    <section class="border-t border-theme-border-subtle bg-theme-bg-elevated py-8">
+    <section class="border-theme-border-subtle bg-theme-bg-elevated border-t py-8">
       <div class="px-4 sm:px-0">
         <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
           <a
             href="/news"
-            class="inline-flex items-center space-x-2 rounded-sm border border-theme-border-strong bg-theme-bg-secondary px-6 py-3 text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+            class="border-theme-border-strong bg-theme-bg-secondary text-theme-fg-primary hover:bg-theme-bg-tertiary inline-flex items-center space-x-2 rounded-sm border px-6 py-3 transition-colors"
           >
             <span>←</span>
             <span>返回动态列表</span>
@@ -278,7 +286,7 @@ const currentType = typeConfig[entry.data.type] || typeConfig.research;
             <button
               type="button"
               onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-              class="rounded-sm border border-theme-border-strong bg-theme-fg-primary px-6 py-3 text-theme-bg-primary transition-opacity hover:opacity-90"
+              class="border-theme-border-strong bg-theme-fg-primary text-theme-bg-primary rounded-sm border px-6 py-3 transition-opacity hover:opacity-90"
             >
               回到顶部 ↑
             </button>

@@ -22,6 +22,11 @@ export default defineConfig({
   site: siteUrl,
   base: '/',
 
+  server: {
+    port: 3000,
+    host: '0.0.0.0',
+  },
+
   // 输出配置 - 服务器端渲染
   output: 'server',
   adapter: node({
@@ -69,13 +74,6 @@ export default defineConfig({
         '@/styles': resolve('./src/styles'),
         '@/content': resolve('./src/content'),
       },
-    },
-
-    // 开发服务器配置
-    server: {
-      port: devPort,
-      host: devHost === 'localhost' ? false : true,
-      open: devOpenBrowser,
     },
 
     // 构建优化配置

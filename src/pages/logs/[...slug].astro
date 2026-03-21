@@ -4,6 +4,7 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate } from '../../utils/dateUtils';
+import Icon from '../../components/ui/Icon.astro';
 
 export async function getStaticPaths() {
   const logEntries = await getCollection('logs');
@@ -46,10 +47,10 @@ const breadcrumbs = [
 
 // 心情配置
 const moodConfig = {
-  thoughtful: { icon: '🤔', label: '深思' },
-  critical: { icon: '🧐', label: '批判' },
-  optimistic: { icon: '😊', label: '乐观' },
-  analytical: { icon: '🔍', label: '分析' },
+  thoughtful: { icon: 'lightbulb', label: '深思' },
+  critical: { icon: 'eye', label: '批判' },
+  optimistic: { icon: 'face-smile', label: '乐观' },
+  analytical: { icon: 'magnifying-glass', label: '分析' },
 };
 
 const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
@@ -61,15 +62,15 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
 >
   <article class="mx-auto w-full max-w-4xl">
     <!-- 面包屑导航 -->
-    <nav class="border-b border-theme-border-subtle bg-theme-bg-elevated py-4">
+    <nav class="border-theme-border-subtle bg-theme-bg-elevated border-b py-4">
       <div class="px-4 sm:px-0">
-        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-theme-fg-secondary">
+        <ol class="text-theme-fg-secondary flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           {
             breadcrumbs.map((crumb, index) => (
               <li class="flex items-center">
-                {index > 0 && <span class="mr-2 text-theme-fg-tertiary">/</span>}
+                {index > 0 && <span class="text-theme-fg-tertiary mr-2">/</span>}
                 {index === breadcrumbs.length - 1 ? (
-                  <span class="font-medium text-theme-fg-primary">{crumb.label}</span>
+                  <span class="text-theme-fg-primary font-medium">{crumb.label}</span>
                 ) : (
                   <a href={crumb.href} class="transition-opacity hover:opacity-80">
                     {crumb.label}
@@ -83,20 +84,22 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
     </nav>
 
     <!-- 日志头部 -->
-    <header class="border-b border-theme-border-subtle bg-theme-bg-elevated py-12">
+    <header class="border-theme-border-subtle bg-theme-bg-elevated border-b py-12">
       <div class="px-4 sm:px-0">
         <div class="mx-auto max-w-4xl">
           <!-- 日期和心情 -->
           <div class="mb-6 flex flex-wrap items-center gap-4">
-            <div class="flex items-center space-x-2 rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-secondary">
-              <span>📅</span>
+            <div
+              class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary flex items-center space-x-2 rounded-lg border px-3 py-1 text-sm font-medium"
+            >
+              <Icon name="calendar" class="h-4 w-4" />
               <span>{formatDate(entry.data.date)}</span>
             </div>
 
             {
               currentMood && (
-                <div class="flex items-center space-x-2 rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-secondary">
-                  <span>{currentMood.icon}</span>
+                <div class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary flex items-center space-x-2 rounded-lg border px-3 py-1 text-sm font-medium">
+                  <Icon name={currentMood.icon} class="h-4 w-4" />
                   <span>{currentMood.label}</span>
                 </div>
               )
@@ -105,22 +108,24 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
             {
               entry.data.relatedInstitute && entry.data.relatedInstitute.length > 0 && (
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm text-theme-fg-secondary">相关研究所:</span>
+                  <span class="text-theme-fg-secondary text-sm">相关研究所:</span>
                   {entry.data.relatedInstitute.map(institute => (
                     <a
                       href={`/${institute}`}
-                      class="inline-flex items-center space-x-1 rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary"
+                      class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary hover:bg-theme-bg-tertiary inline-flex items-center space-x-1 rounded border px-2 py-1 text-xs transition-colors"
                     >
-                      <span>
-                        {institute === 'economics'
-                          ? '💰'
-                          : institute === 'philosophy'
-                            ? '🤔'
-                            : institute === 'internet'
-                              ? '🌐'
-                              : institute === 'ai'
-                                ? '🤖'
-                                : '🔮'}
+                      <span class="flex items-center">
+                        {institute === 'economics' ? (
+                          <Icon name="banknotes" class="h-3 w-3" />
+                        ) : institute === 'philosophy' ? (
+                          <Icon name="lightbulb" class="h-3 w-3" />
+                        ) : institute === 'internet' ? (
+                          <Icon name="globe-alt" class="h-3 w-3" />
+                        ) : institute === 'ai' ? (
+                          <Icon name="cpu-chip" class="h-3 w-3" />
+                        ) : (
+                          <Icon name="sparkles" class="h-3 w-3" />
+                        )}
                       </span>
                       <span>
                         {institute === 'economics'
@@ -141,28 +146,28 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
           </div>
 
           <!-- 标题 -->
-          <h1 class="mb-6 font-serif text-4xl leading-tight font-bold text-theme-fg-primary">
+          <h1 class="text-theme-fg-primary mb-6 font-serif text-4xl leading-tight font-bold">
             {entry.data.title}
           </h1>
 
           <!-- 元信息 -->
           <div
-            class="flex flex-wrap items-center gap-6 border-t border-theme-border-subtle pt-6 text-sm text-theme-fg-secondary"
+            class="border-theme-border-subtle text-theme-fg-secondary flex flex-wrap items-center gap-6 border-t pt-6 text-sm"
           >
             <div class="flex items-center space-x-2">
-              <span>📔</span>
+              <Icon name="book" class="h-4 w-4" />
               <span>研究日志</span>
             </div>
 
             <div class="flex items-center space-x-2">
-              <span>📅</span>
+              <Icon name="calendar" class="h-4 w-4" />
               <span>记录时间: {formatDate(entry.data.date)}</span>
             </div>
 
             {
               entry.data.weather && (
                 <div class="flex items-center space-x-2">
-                  <span>🌤️</span>
+                  <Icon name="cloud" class="h-4 w-4" />
                   <span>天气: {entry.data.weather}</span>
                 </div>
               )
@@ -171,7 +176,7 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
             {
               entry.data.location && (
                 <div class="flex items-center space-x-2">
-                  <span>📍</span>
+                  <Icon name="pin" class="h-4 w-4" />
                   <span>地点: {entry.data.location}</span>
                 </div>
               )
@@ -185,7 +190,7 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
     <main class="py-12">
       <div class="px-4 sm:px-0">
         <div class="mx-auto max-w-4xl">
-          <div class="prose prose-lg prose-zinc max-w-none dark:prose-invert">
+          <div class="prose prose-lg prose-zinc dark:prose-invert max-w-none">
             <Content />
           </div>
         </div>
@@ -195,13 +200,13 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
     <!-- 标签 -->
     {
       entry.data.tags && entry.data.tags.length > 0 && (
-        <section class="border-t border-theme-border-subtle bg-theme-bg-elevated py-8">
+        <section class="border-theme-border-subtle bg-theme-bg-elevated border-t py-8">
           <div class="px-4 sm:px-0">
             <div class="mx-auto max-w-4xl">
-              <h3 class="mb-4 text-lg font-semibold text-theme-fg-primary">相关标签</h3>
+              <h3 class="text-theme-fg-primary mb-4 text-lg font-semibold">相关标签</h3>
               <div class="flex flex-wrap gap-2">
                 {entry.data.tags.map(tag => (
-                  <span class="cursor-pointer rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-4 py-2 text-sm text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary">
+                  <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary hover:bg-theme-bg-tertiary cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors">
                     #{tag}
                   </span>
                 ))}
@@ -215,29 +220,33 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
     <!-- 相关日志 -->
     {
       relatedLogs.length > 0 && (
-        <section class="border-t border-theme-border-subtle bg-theme-bg-secondary py-12">
+        <section class="border-theme-border-subtle bg-theme-bg-secondary border-t py-12">
           <div class="px-4 sm:px-0">
             <div class="mx-auto max-w-4xl">
-              <h3 class="mb-8 font-serif text-2xl font-bold text-theme-fg-primary">相关日志</h3>
+              <h3 class="text-theme-fg-primary mb-8 font-serif text-2xl font-bold">相关日志</h3>
               <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {relatedLogs.map(log => (
-                  <article class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-shadow hover:shadow-theme-md">
+                  <article class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md rounded-sm border p-6 transition-shadow">
                     <div class="mb-3 flex items-center justify-between">
-                      <span class="text-xs text-theme-fg-tertiary">{formatDate(log.data.date)}</span>
+                      <span class="text-theme-fg-tertiary text-xs">
+                        {formatDate(log.data.date)}
+                      </span>
                       {log.data.mood && (
-                        <span class="inline-block rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-secondary">
-                          {log.data.mood === 'thoughtful'
-                            ? '🤔'
-                            : log.data.mood === 'critical'
-                              ? '🧐'
-                              : log.data.mood === 'optimistic'
-                                ? '😊'
-                                : '🔍'}
+                        <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary inline-flex items-center rounded border px-2 py-1 text-xs font-medium">
+                          {log.data.mood === 'thoughtful' ? (
+                            <Icon name="lightbulb" class="h-3 w-3" />
+                          ) : log.data.mood === 'critical' ? (
+                            <Icon name="eye" class="h-3 w-3" />
+                          ) : log.data.mood === 'optimistic' ? (
+                            <Icon name="face-smile" class="h-3 w-3" />
+                          ) : (
+                            <Icon name="magnifying-glass" class="h-3 w-3" />
+                          )}
                         </span>
                       )}
                     </div>
 
-                    <h4 class="mb-2 line-clamp-2 font-semibold text-theme-fg-primary">
+                    <h4 class="text-theme-fg-primary mb-2 line-clamp-2 font-semibold">
                       <a href={`/logs/${log.slug}`} class="transition-opacity hover:opacity-80">
                         {log.data.title}
                       </a>
@@ -246,7 +255,7 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
                     {log.data.tags && log.data.tags.length > 0 && (
                       <div class="flex flex-wrap gap-1">
                         {log.data.tags.slice(0, 3).map(tag => (
-                          <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-tertiary">
+                          <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-tertiary rounded border px-2 py-0.5 text-xs">
                             #{tag}
                           </span>
                         ))}
@@ -262,14 +271,14 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
     }
 
     <!-- 导航按钮 -->
-    <section class="border-t border-theme-border-subtle bg-theme-bg-elevated py-8">
+    <section class="border-theme-border-subtle bg-theme-bg-elevated border-t py-8">
       <div class="px-4 sm:px-0">
         <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
           <a
             href="/logs"
-            class="inline-flex items-center space-x-2 rounded-sm border border-theme-border-strong bg-theme-bg-secondary px-6 py-3 text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+            class="border-theme-border-strong bg-theme-bg-secondary text-theme-fg-primary hover:bg-theme-bg-tertiary inline-flex items-center space-x-2 rounded-sm border px-6 py-3 transition-colors"
           >
-            <span>←</span>
+            <Icon name="arrow-left" class="h-4 w-4" />
             <span>返回日志列表</span>
           </a>
 
@@ -277,9 +286,10 @@ const currentMood = entry.data.mood ? moodConfig[entry.data.mood] : null;
             <button
               type="button"
               onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-              class="rounded-sm border border-theme-border-strong bg-theme-fg-primary px-6 py-3 text-theme-bg-primary transition-opacity hover:opacity-90"
+              class="border-theme-border-strong bg-theme-fg-primary text-theme-bg-primary inline-flex items-center space-x-2 rounded-sm border px-6 py-3 transition-opacity hover:opacity-90"
             >
-              回到顶部 ↑
+              <span>回到顶部</span>
+              <Icon name="arrow-up" class="h-4 w-4" />
             </button>
           </div>
         </div>

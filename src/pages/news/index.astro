@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { formatDate, groupByMonth } from '../../utils/dateUtils';
 
 // 获取动态资讯
@@ -37,14 +38,16 @@ const stats = {
   description="Pennfly Private Academy 的最新动态、研究进展和重要公告"
 >
   <main class="mx-auto w-full max-w-6xl">
-    <header class="mb-12 border-b border-theme-border-subtle pb-10 pt-2">
+    <header class="border-theme-border-subtle mb-12 border-b pt-2 pb-10">
       <div class="mb-4 flex flex-wrap items-center gap-4">
-        <span class="text-4xl leading-none" aria-hidden="true">📰</span>
-        <div class="h-px w-12 shrink-0 bg-theme-border-strong"></div>
-        <span class="font-sans text-xs uppercase tracking-[0.25em] text-theme-fg-tertiary">News & Updates</span>
+        <Icon name="newspaper" size="xl" class="text-theme-fg-primary" aria-hidden="true" />
+        <div class="bg-theme-border-strong h-px w-12 shrink-0"></div>
+        <span class="text-theme-fg-tertiary font-sans text-xs tracking-[0.25em] uppercase"
+          >News & Updates</span
+        >
       </div>
-      <h1 class="font-serif text-3xl font-bold text-theme-fg-primary md:text-4xl">动态资讯</h1>
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-theme-fg-secondary">
+      <h1 class="text-theme-fg-primary font-serif text-3xl font-bold md:text-4xl">动态资讯</h1>
+      <p class="text-theme-fg-secondary mt-4 max-w-3xl text-lg leading-relaxed">
         及时分享研究院的最新动态、研究进展和重要公告。
         了解最新的学术思考、项目进展和未来规划，与研究院保持同步。
       </p>
@@ -54,20 +57,22 @@ const stats = {
       <!-- 统计和筛选 -->
       <div class="mb-8">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 class="font-serif text-2xl font-bold text-theme-fg-primary">最新动态</h2>
+          <h2 class="text-theme-fg-primary font-serif text-2xl font-bold">最新动态</h2>
           <div class="flex items-center space-x-4">
-            <div class="flex overflow-hidden rounded-lg border border-theme-border-default bg-theme-bg-elevated shadow-theme-sm">
+            <div
+              class="border-theme-border-default bg-theme-bg-elevated shadow-theme-sm flex overflow-hidden rounded-lg border"
+            >
               <button
-                class="view-toggle active rounded-l-lg px-4 py-2 text-sm font-medium text-theme-fg-secondary hover:bg-theme-bg-secondary"
+                class="view-toggle active text-theme-fg-secondary hover:bg-theme-bg-secondary flex items-center gap-1.5 rounded-l-lg px-4 py-2 text-sm font-medium"
                 data-view="list"
               >
-                📋 列表视图
+                <Icon name="list-bullet" size="sm" /> 列表视图
               </button>
               <button
-                class="view-toggle rounded-r-lg border-l border-theme-border-default px-4 py-2 text-sm font-medium text-theme-fg-secondary hover:bg-theme-bg-secondary"
+                class="view-toggle border-theme-border-default text-theme-fg-secondary hover:bg-theme-bg-secondary flex items-center gap-1.5 rounded-r-lg border-l px-4 py-2 text-sm font-medium"
                 data-view="timeline"
               >
-                📅 时间线
+                <Icon name="calendar" size="sm" /> 时间线
               </button>
             </div>
           </div>
@@ -75,22 +80,22 @@ const stats = {
 
         <!-- 分类筛选 -->
         <div class="mb-6 flex flex-wrap gap-2">
-          <button class="filter-btn active" data-type="all">
+          <button class="filter-btn active flex items-center gap-1.5" data-type="all">
             全部 ({stats.total})
           </button>
-          <button class="filter-btn" data-type="research">
-            🔬 研究动态 ({stats.research})
+          <button class="filter-btn flex items-center gap-1.5" data-type="research">
+            <Icon name="beaker" size="sm" /> 研究动态 ({stats.research})
           </button>
-          <button class="filter-btn" data-type="announcement">
-            📢 重要公告 ({stats.announcement})
+          <button class="filter-btn flex items-center gap-1.5" data-type="announcement">
+            <Icon name="megaphone" size="sm" /> 重要公告 ({stats.announcement})
           </button>
-          <button class="filter-btn" data-type="reflection">
-            💭 个人思考 ({stats.reflection})
+          <button class="filter-btn flex items-center gap-1.5" data-type="reflection">
+            <Icon name="chat-bubble" size="sm" /> 个人思考 ({stats.reflection})
           </button>
           {
             stats.milestone > 0 && (
-              <button class="filter-btn" data-type="milestone">
-                🎯 里程碑 ({stats.milestone})
+              <button class="filter-btn flex items-center gap-1.5" data-type="milestone">
+                <Icon name="target" size="sm" /> 里程碑 ({stats.milestone})
               </button>
             )
           }
@@ -98,21 +103,35 @@ const stats = {
 
         <!-- 统计信息 -->
         <div class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 text-center shadow-theme-sm">
-            <div class="text-2xl font-bold tabular-nums text-theme-fg-primary">{stats.total}</div>
-            <div class="text-sm text-theme-fg-secondary">总动态数</div>
+          <div
+            class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-4 text-center"
+          >
+            <div class="text-theme-fg-primary text-2xl font-bold tabular-nums">{stats.total}</div>
+            <div class="text-theme-fg-secondary text-sm">总动态数</div>
           </div>
-          <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 text-center shadow-theme-sm">
-            <div class="text-2xl font-bold tabular-nums text-theme-fg-primary">{stats.research}</div>
-            <div class="text-sm text-theme-fg-secondary">研究动态</div>
+          <div
+            class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-4 text-center"
+          >
+            <div class="text-theme-fg-primary text-2xl font-bold tabular-nums">
+              {stats.research}
+            </div>
+            <div class="text-theme-fg-secondary text-sm">研究动态</div>
           </div>
-          <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 text-center shadow-theme-sm">
-            <div class="text-2xl font-bold tabular-nums text-theme-fg-primary">{stats.announcement}</div>
-            <div class="text-sm text-theme-fg-secondary">重要公告</div>
+          <div
+            class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-4 text-center"
+          >
+            <div class="text-theme-fg-primary text-2xl font-bold tabular-nums">
+              {stats.announcement}
+            </div>
+            <div class="text-theme-fg-secondary text-sm">重要公告</div>
           </div>
-          <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 text-center shadow-theme-sm">
-            <div class="text-2xl font-bold tabular-nums text-theme-fg-primary">{stats.featured}</div>
-            <div class="text-sm text-theme-fg-secondary">置顶动态</div>
+          <div
+            class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-4 text-center"
+          >
+            <div class="text-theme-fg-primary text-2xl font-bold tabular-nums">
+              {stats.featured}
+            </div>
+            <div class="text-theme-fg-secondary text-sm">置顶动态</div>
           </div>
         </div>
       </div>
@@ -127,24 +146,24 @@ const stats = {
                   <div class={`news-category ${type === 'all' ? '' : 'hidden'}`} data-type={type}>
                     {articles.map((news: any) => (
                       <article
-                        class="news-item mb-6 rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-all hover:-translate-y-1 hover:shadow-theme-md"
+                        class="news-item border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md mb-6 rounded-sm border p-6 transition-all hover:-translate-y-1"
                         data-type={news.data.type}
                       >
                         <div class="mb-4 flex items-start justify-between">
                           <div class="flex-1">
                             <div class="mb-2 flex items-center">
-                              <span class="mr-3 text-2xl">
-                                {news.data.type === 'research'
-                                  ? '🔬'
-                                  : news.data.type === 'announcement'
-                                    ? '📢'
-                                    : news.data.type === 'milestone'
-                                      ? '🎯'
-                                      : '💭'}
+                              <span class="text-theme-fg-secondary mr-3">
+                                {news.data.type === 'research' ? (
+                                  <Icon name="beaker" size="lg" />
+                                ) : news.data.type === 'announcement' ? (
+                                  <Icon name="megaphone" size="lg" />
+                                ) : news.data.type === 'milestone' ? (
+                                  <Icon name="target" size="lg" />
+                                ) : (
+                                  <Icon name="chat-bubble" size="lg" />
+                                )}
                               </span>
-                              <span
-                                class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-secondary"
-                              >
+                              <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary rounded border px-2 py-1 text-xs font-medium">
                                 {news.data.type === 'research'
                                   ? '研究动态'
                                   : news.data.type === 'announcement'
@@ -157,23 +176,28 @@ const stats = {
                                 news.data.relatedInstitute.length > 0 && (
                                   <div class="ml-2 flex space-x-1">
                                     {news.data.relatedInstitute.map((institute: string) => (
-                                      <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-1 py-0.5 text-xs text-theme-fg-tertiary">
-                                        {institute === 'economics'
-                                          ? '💰'
-                                          : institute === 'philosophy'
-                                            ? '🤔'
-                                            : institute === 'internet'
-                                              ? '🌐'
-                                              : institute === 'ai'
-                                                ? '🤖'
-                                                : '🔮'}
+                                      <span
+                                        class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-tertiary flex items-center justify-center rounded border px-1 py-0.5"
+                                        title={institute}
+                                      >
+                                        {institute === 'economics' ? (
+                                          <Icon name="banknotes" size="xs" />
+                                        ) : institute === 'philosophy' ? (
+                                          <Icon name="lightbulb" size="xs" />
+                                        ) : institute === 'internet' ? (
+                                          <Icon name="globe-alt" size="xs" />
+                                        ) : institute === 'ai' ? (
+                                          <Icon name="cpu-chip" size="xs" />
+                                        ) : (
+                                          <Icon name="sparkles" size="xs" />
+                                        )}
                                       </span>
                                     ))}
                                   </div>
                                 )}
                             </div>
 
-                            <h3 class="mb-2 text-xl font-semibold text-theme-fg-primary">
+                            <h3 class="text-theme-fg-primary mb-2 text-xl font-semibold">
                               <a
                                 href={`/news/${news.slug}`}
                                 class="transition-opacity hover:opacity-80"
@@ -183,24 +207,33 @@ const stats = {
                             </h3>
 
                             {news.data.summary && (
-                              <p class="mb-3 text-theme-fg-secondary">{news.data.summary}</p>
+                              <p class="text-theme-fg-secondary mb-3">{news.data.summary}</p>
                             )}
 
-                            <p class="mb-3 text-theme-fg-secondary">{news.data.description.zh}</p>
+                            <p class="text-theme-fg-secondary mb-3">{news.data.description.zh}</p>
 
-                            <div class="flex items-center space-x-4 text-sm text-theme-fg-tertiary">
-                              <span>📅 {formatDate(news.data.publishDate)}</span>
+                            <div class="text-theme-fg-tertiary flex items-center space-x-4 text-sm">
+                              <span class="flex items-center gap-1">
+                                <Icon name="calendar" size="xs" />{' '}
+                                {formatDate(news.data.publishDate)}
+                              </span>
                               {news.data.readingTime && (
-                                <span>⏱️ {news.data.readingTime} 分钟</span>
+                                <span class="flex items-center gap-1">
+                                  <Icon name="clock" size="xs" /> {news.data.readingTime} 分钟
+                                </span>
                               )}
-                              {news.data.author && <span>👤 {news.data.author}</span>}
+                              {news.data.author && (
+                                <span class="flex items-center gap-1">
+                                  <Icon name="user" size="xs" /> {news.data.author}
+                                </span>
+                              )}
                             </div>
                           </div>
 
                           {news.data.featured && (
                             <div class="ml-4">
-                              <span class="rounded border border-theme-border-strong bg-theme-bg-secondary px-2 py-1 text-xs font-medium text-theme-fg-primary">
-                                📌 置顶
+                              <span class="border-theme-border-strong bg-theme-bg-secondary text-theme-fg-primary flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium">
+                                <Icon name="pin" size="xs" /> 置顶
                               </span>
                             </div>
                           )}
@@ -209,7 +242,7 @@ const stats = {
                         {news.data.tags && news.data.tags.length > 0 && (
                           <div class="flex flex-wrap gap-2">
                             {news.data.tags.map((tag: string) => (
-                              <span class="news-tag cursor-pointer rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-xs text-theme-fg-secondary transition-colors hover:bg-theme-bg-tertiary">
+                              <span class="news-tag border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-secondary hover:bg-theme-bg-tertiary cursor-pointer rounded-full border px-3 py-1 text-xs transition-colors">
                                 #{tag}
                               </span>
                             ))}
@@ -222,12 +255,16 @@ const stats = {
               </div>
             ) : (
               <div class="py-12 text-center">
-                <div class="mb-4 text-6xl">📰</div>
-                <h3 class="mb-2 text-xl font-semibold text-theme-fg-primary">暂无动态资讯</h3>
-                <p class="mb-6 text-theme-fg-secondary">研究院动态正在更新中，敬请期待最新的研究进展</p>
+                <div class="text-theme-fg-tertiary mb-4 flex justify-center">
+                  <Icon name="newspaper" size="2xl" />
+                </div>
+                <h3 class="text-theme-fg-primary mb-2 text-xl font-semibold">暂无动态资讯</h3>
+                <p class="text-theme-fg-secondary mb-6">
+                  研究院动态正在更新中，敬请期待最新的研究进展
+                </p>
                 <a
                   href="/admin"
-                  class="inline-block rounded-sm border border-theme-border-strong bg-theme-bg-elevated px-6 py-2 text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+                  class="border-theme-border-strong bg-theme-bg-elevated text-theme-fg-primary hover:bg-theme-bg-tertiary inline-block rounded-sm border px-6 py-2 transition-colors"
                 >
                   发布动态
                 </a>
@@ -242,32 +279,32 @@ const stats = {
             Object.entries(newsByMonth).map(([month, articles]) => (
               <div class="mb-8">
                 <div class="mb-4 flex items-center">
-                  <div class="mr-4 rounded-lg border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 text-sm font-medium text-theme-fg-primary">
+                  <div class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary mr-4 rounded-lg border px-3 py-1 text-sm font-medium">
                     {month}
                   </div>
-                  <div class="h-px flex-1 bg-theme-border-strong"></div>
+                  <div class="bg-theme-border-strong h-px flex-1" />
                 </div>
 
                 <div class="space-y-4">
                   {articles.map((news: any) => (
                     <div class="news-item flex items-start space-x-4" data-type={news.data.type}>
                       <div class="flex-shrink-0">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-theme-border-default bg-theme-bg-elevated">
-                          <span class="text-sm">
-                            {news.data.type === 'research'
-                              ? '🔬'
-                              : news.data.type === 'announcement'
-                                ? '📢'
-                                : news.data.type === 'milestone'
-                                  ? '🎯'
-                                  : '💭'}
-                          </span>
+                        <div class="border-theme-border-default bg-theme-bg-elevated text-theme-fg-secondary flex h-10 w-10 items-center justify-center rounded-full border-2">
+                          {news.data.type === 'research' ? (
+                            <Icon name="beaker" size="sm" />
+                          ) : news.data.type === 'announcement' ? (
+                            <Icon name="megaphone" size="sm" />
+                          ) : news.data.type === 'milestone' ? (
+                            <Icon name="target" size="sm" />
+                          ) : (
+                            <Icon name="chat-bubble" size="sm" />
+                          )}
                         </div>
                       </div>
 
-                      <div class="flex-1 rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-4 shadow-theme-sm transition-shadow hover:shadow-theme-md">
+                      <div class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm hover:shadow-theme-md flex-1 rounded-sm border p-4 transition-shadow">
                         <div class="mb-2 flex items-center justify-between">
-                          <h4 class="font-semibold text-theme-fg-primary">
+                          <h4 class="text-theme-fg-primary font-semibold">
                             <a
                               href={`/news/${news.slug}`}
                               class="transition-opacity hover:opacity-80"
@@ -275,17 +312,19 @@ const stats = {
                               {news.data.title.zh}
                             </a>
                           </h4>
-                          <span class="text-xs text-theme-fg-tertiary">
+                          <span class="text-theme-fg-tertiary text-xs">
                             {formatDate(news.data.publishDate)}
                           </span>
                         </div>
 
-                        <p class="mb-2 text-sm text-theme-fg-secondary">{news.data.description.zh}</p>
+                        <p class="text-theme-fg-secondary mb-2 text-sm">
+                          {news.data.description.zh}
+                        </p>
 
                         {news.data.tags && news.data.tags.length > 0 && (
                           <div class="flex flex-wrap gap-1">
                             {news.data.tags.slice(0, 3).map((tag: string) => (
-                              <span class="rounded border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-tertiary">
+                              <span class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-tertiary rounded border px-2 py-0.5 text-xs">
                                 #{tag}
                               </span>
                             ))}
@@ -305,7 +344,7 @@ const stats = {
       <div class="text-center">
         <a
           href="/"
-          class="inline-block rounded-sm border border-theme-border-strong bg-theme-bg-elevated px-6 py-2 text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+          class="border-theme-border-strong bg-theme-bg-elevated text-theme-fg-primary hover:bg-theme-bg-tertiary inline-block rounded-sm border px-6 py-2 transition-colors"
         >
           ← 返回研究院首页
         </a>

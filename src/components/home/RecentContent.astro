@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../utils/dateUtils';
+import Icon from '../ui/Icon.astro';
 
 const recentNews = await getCollection('news').then((items: any[]) =>
   items.filter((item: any) => !item.data.draft)
@@ -34,9 +35,9 @@ const allContent = [
   .slice(0, 6);
 
 const typeIcons: Record<ContentType, string> = {
-  news: '📰',
-  logs: '📔',
-  research: '🔬',
+  news: 'newspaper',
+  logs: 'book-open',
+  research: 'microscope',
 };
 
 const typeNames: Record<ContentType, string> = {
@@ -47,16 +48,23 @@ const typeNames: Record<ContentType, string> = {
 ---
 
 <section class="mb-12 scroll-mt-8" id="latest" aria-labelledby="latest-heading">
-  <div class="mb-10 flex flex-col gap-2 border-b border-theme-border-subtle pb-8 md:flex-row md:items-end md:justify-between">
+  <div
+    class="border-theme-border-subtle mb-10 flex flex-col gap-2 border-b pb-8 md:flex-row md:items-end md:justify-between"
+  >
     <div>
-      <p class="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-theme-fg-tertiary">
+      <p class="text-theme-fg-tertiary font-sans text-[10px] font-bold tracking-[0.25em] uppercase">
         Feed · Latest
       </p>
-      <h2 id="latest-heading" class="font-serif text-2xl font-bold text-theme-fg-primary md:text-3xl">
+      <h2
+        id="latest-heading"
+        class="text-theme-fg-primary font-serif text-2xl font-bold md:text-3xl"
+      >
         最新内容
       </h2>
     </div>
-    <p class="max-w-md text-sm text-theme-fg-secondary">跨资讯、日志与研究的统一时间线，按发布时间排序。</p>
+    <p class="text-theme-fg-secondary max-w-md text-sm">
+      跨资讯、日志与研究的统一时间线，按发布时间排序。
+    </p>
   </div>
 
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -72,42 +80,53 @@ const typeNames: Record<ContentType, string> = {
         const url = `/${item.collection}/${item.slug}`;
 
         return (
-          <article class="group rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm transition-all hover:-translate-y-0.5 hover:border-theme-border-strong hover:shadow-theme-md">
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <span class="text-xs text-theme-fg-tertiary">
-                {typeIcons[item.type as ContentType]} {typeNames[item.type as ContentType]}
+          <article class="group border-theme-border-subtle bg-theme-bg-elevated hover:border-theme-border-strong flex flex-col rounded-xl border p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="bg-theme-bg-secondary text-theme-fg-secondary group-hover:bg-theme-border-subtle group-hover:text-theme-fg-primary flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors">
+                <Icon
+                  name={typeIcons[item.type as ContentType]}
+                  class="h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                  strokeWidth="2"
+                />
+                {typeNames[item.type as ContentType]}
               </span>
               {publishDate && (
-                <time class="font-mono text-[10px] text-theme-fg-tertiary" datetime={publishDate.toISOString()}>
+                <time
+                  class="text-theme-fg-tertiary font-mono text-[10px]"
+                  datetime={publishDate.toISOString()}
+                >
                   {formatDate(publishDate)}
                 </time>
               )}
             </div>
 
-            <h3 class="line-clamp-2 text-base font-semibold leading-snug">
-              <a
-                href={url}
-                class="text-theme-fg-primary transition-opacity hover:opacity-80"
-              >
+            <h3 class="mb-3 line-clamp-2 text-lg leading-snug font-bold">
+              <a href={url} class="text-theme-fg-primary transition-opacity hover:opacity-80">
                 {title}
               </a>
             </h3>
 
-            {description && <p class="mt-2 line-clamp-3 text-sm text-theme-fg-secondary">{description}</p>}
+            {description && (
+              <p class="text-theme-fg-secondary mb-6 line-clamp-3 flex-grow text-sm leading-relaxed">
+                {description}
+              </p>
+            )}
 
-            <div class="mt-4 flex items-center justify-between gap-2">
+            <div class="border-theme-border-subtle/50 mt-auto flex items-center justify-between gap-2 border-t pt-4">
               <div class="flex flex-wrap gap-1.5">
                 {item.data.tags?.slice(0, 2).map((tag: string) => (
-                  <span class="rounded-full border border-theme-border-subtle bg-theme-bg-secondary px-2 py-0.5 text-xs text-theme-fg-tertiary">
+                  <span class="text-theme-fg-tertiary text-[10px] font-medium tracking-wider uppercase before:content-['#']">
                     {tag}
                   </span>
                 ))}
               </div>
               <a
                 href={url}
-                class="shrink-0 text-xs font-semibold uppercase tracking-wider text-theme-fg-secondary underline-offset-4 transition-colors hover:text-theme-fg-primary hover:underline"
+                class="text-theme-fg-secondary hover:text-theme-fg-primary inline-flex shrink-0 items-center gap-1 text-xs font-bold tracking-wider uppercase transition-colors"
               >
                 阅读
+                <Icon name="arrow-right" class="h-3 w-3" strokeWidth="2" />
               </a>
             </div>
           </article>
@@ -116,12 +135,13 @@ const typeNames: Record<ContentType, string> = {
     }
   </div>
 
-  <div class="mt-10 text-center">
+  <div class="mt-12 text-center">
     <a
       href="/search"
-      class="inline-flex items-center gap-2 rounded-sm border border-theme-border-strong bg-theme-bg-elevated px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-theme-fg-primary transition-colors hover:bg-theme-bg-tertiary"
+      class="border-theme-border-strong bg-theme-bg-elevated text-theme-fg-primary hover:bg-theme-bg-secondary inline-flex items-center gap-2 rounded-full border px-8 py-3.5 text-xs font-bold tracking-[0.2em] uppercase shadow-sm transition-all hover:shadow-md"
     >
       浏览全部内容
+      <Icon name="arrow-right" class="h-4 w-4" strokeWidth="2" />
     </a>
   </div>
 </section>

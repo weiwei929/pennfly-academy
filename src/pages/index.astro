@@ -5,6 +5,7 @@ import RecentContent from '../components/home/RecentContent.astro';
 import TagCloud from '../components/tags/TagCloud.astro';
 import TagSearch from '../components/tags/TagSearch.astro';
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
 import { generateWebsiteStructuredData, generateOrganizationStructuredData } from '../utils/seo';
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://pennfly.com';
@@ -23,7 +24,9 @@ const orgSD = generateOrganizationStructuredData({
   logo: `${siteUrl}/favicon.svg`,
 });
 
-const allLogs = (await getCollection('logs')).filter((e: { data: { draft?: boolean } }) => !e.data.draft);
+const allLogs = (await getCollection('logs')).filter(
+  (e: { data: { draft?: boolean } }) => !e.data.draft
+);
 allLogs.sort(
   (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
     new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
@@ -49,47 +52,59 @@ function formatLogTime(d: Date): string {
   description="Pennfly Private Academy - 个人化私人研究院 · 跨领域学术探索 · 思想与创意的交流平台"
   structuredData={[websiteSD, orgSD]}
 >
-  <div class="mx-auto max-w-6xl w-full">
+  <div class="mx-auto w-full max-w-6xl">
     <!-- Editorial Header -->
-    <header class="mb-16 mt-4 border-b border-theme-border-subtle pb-12 pt-8">
+    <header class="border-theme-border-subtle mt-4 mb-16 border-b pt-8 pb-12">
       <div class="mb-6 flex items-center gap-4">
-        <span class="font-sans text-xs uppercase tracking-[0.3em] text-theme-fg-tertiary">专题 · 首页</span>
-        <div class="h-px w-12 bg-theme-border-strong"></div>
+        <span class="text-theme-fg-tertiary font-sans text-xs tracking-[0.3em] uppercase"
+          >专题 · 首页</span
+        >
+        <div class="bg-theme-border-strong h-px w-12"></div>
       </div>
-      <h1 class="mb-6 font-serif text-4xl font-bold leading-tight tracking-tight text-theme-fg-primary md:text-5xl lg:text-6xl">
+      <h1
+        class="text-theme-fg-primary mb-6 font-serif text-4xl leading-tight font-bold tracking-tight md:text-5xl lg:text-6xl"
+      >
         集体意图的哲学
-        <span class="mt-3 block font-serif text-2xl font-normal italic text-theme-fg-secondary md:text-3xl">
+        <span
+          class="text-theme-fg-secondary mt-3 block font-serif text-2xl font-normal italic md:text-3xl"
+        >
           The Philosophy of Collective Intent.
         </span>
       </h1>
-      <p class="max-w-3xl font-serif text-lg italic leading-relaxed text-theme-fg-secondary md:text-xl">
+      <p
+        class="text-theme-fg-secondary max-w-3xl font-serif text-lg leading-relaxed italic md:text-xl"
+      >
         在数字研究院中，探索经典逻辑与去中心化人类行为之间的交汇——以中文内容为主，辅以英文副题，保持与国际对话的接口。
       </p>
     </header>
 
     <!-- Bento Grid -->
-    <section class="mb-24 grid grid-cols-1 gap-8 md:grid-cols-12" aria-labelledby="featured-heading">
+    <section
+      class="mb-24 grid grid-cols-1 gap-8 md:grid-cols-12"
+      aria-labelledby="featured-heading"
+    >
       <h2 id="featured-heading" class="sr-only">精选与侧栏</h2>
       <!-- Large Editorial Card -->
       <div
-        class="col-span-1 rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm transition-transform duration-300 hover:-translate-y-1 md:col-span-8 md:p-12"
+        class="group border-theme-border-subtle bg-theme-bg-elevated col-span-1 flex flex-col overflow-hidden rounded-2xl border p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md md:col-span-8 md:p-12"
       >
         <div class="mb-10 flex flex-wrap items-start justify-between gap-4">
           <span
-            class="inline-block border border-theme-border-subtle bg-theme-bg-secondary px-3 py-1 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-primary"
+            class="border-theme-border-subtle bg-theme-bg-secondary text-theme-fg-primary inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-[11px] font-bold tracking-widest uppercase"
           >
+            <Icon name="star" size="xs" />
             精选日志
           </span>
-          <span class="font-mono text-xs tabular-nums tracking-wider text-theme-fg-tertiary">
+          <span class="text-theme-fg-tertiary font-mono text-xs tracking-wider tabular-nums">
             {featuredDateLabel}
           </span>
         </div>
         <div
-          class="mb-10 h-[280px] w-full overflow-hidden border border-theme-border-subtle bg-theme-bg-secondary md:h-[380px]"
+          class="border-theme-border-subtle bg-theme-bg-secondary mb-10 h-[280px] w-full overflow-hidden rounded-xl border md:h-[380px]"
         >
           <img
             alt="极简建筑摄影：浅色立面与留白"
-            class="h-full w-full object-cover opacity-90 mix-blend-luminosity grayscale transition-all duration-700 hover:grayscale-0"
+            class="h-full w-full object-cover opacity-90 mix-blend-luminosity grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGBFfkLoba5a6sm68pl6jsSgIRh26BxBEfi68xiDwUXzYptTwfsr-4qYQSvUw3u0Qn2VnQTtx9JIh2VXcMIFeHw77VVhrdaMmmvh6MRl5ZZEYpURfK1rGelDCCCsNCUlJr_0SVqPJ2N7xHaBLQduwudIs6KMsrt24rvUPXO_DntZQzVuyskONHeEu3RLIXj6OYmwH3i-pAlNiYwYwEMH6arLKBh5CWA8TC_pR0o8J7RmW0gF_PgJoqSVdLb85s5WIIIhz6Dzi9OmR4"
             width="1200"
             height="800"
@@ -97,28 +112,37 @@ function formatLogTime(d: Date): string {
             decoding="async"
           />
         </div>
-        <h3 class="mb-6 font-serif text-3xl font-bold leading-tight text-theme-fg-primary md:text-4xl">
+        <h3
+          class="text-theme-fg-primary mb-6 font-serif text-3xl leading-tight font-bold md:text-4xl"
+        >
           {featuredTitle}
         </h3>
-        <p class="mb-10 font-sans text-base leading-relaxed text-theme-fg-secondary md:text-lg">
+        <p
+          class="text-theme-fg-secondary mb-10 flex-grow font-sans text-base leading-relaxed md:text-lg"
+        >
           大语言模型正在重塑我们与机构知识的关系。本条日志记录了研究院启动阶段的定位、创作策略与技术架构思考，可作为理解本站方法的入口。
         </p>
         <a
           href={featuredLogHref}
-          class="inline-flex items-center justify-center bg-theme-brand-primary px-10 py-4 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-inverse transition-opacity hover:opacity-90"
+          class="bg-theme-brand-primary text-theme-fg-inverse inline-flex items-center justify-center gap-2 self-start rounded-full px-8 py-3.5 font-sans text-xs font-bold tracking-widest uppercase transition-all hover:opacity-90 hover:shadow-md"
         >
           阅读全文
+          <Icon name="arrow-right" size="sm" />
         </a>
       </div>
 
       <!-- Sidebar Bento -->
       <div class="col-span-1 flex flex-col gap-8 md:col-span-4">
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated rounded-2xl border p-8 shadow-sm transition-all hover:shadow-md"
+        >
           <div class="mb-8 flex items-center gap-6">
-            <div class="h-16 w-16 shrink-0 overflow-hidden border border-theme-border-strong bg-theme-bg-secondary">
+            <div
+              class="border-theme-border-strong bg-theme-bg-secondary h-16 w-16 shrink-0 overflow-hidden rounded-full border p-1"
+            >
               <img
                 alt="Pennfly"
-                class="h-full w-full object-cover opacity-90 grayscale"
+                class="h-full w-full rounded-full object-cover opacity-90 grayscale transition-all duration-500 hover:grayscale-0"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2_mg36tKw7yA999gb3E9rs-5hPvok4aVdjiGin2qDKGHUP2m5HHmkOFWGNNM2s6t3ZcLejnuefETTwgay4v7q3X9S11E6nony4FPmOAr0YxK9T0RAOEs6plW0Y8ikguAyjDI8J98cPLHMhs-ZBGJlHpPS_l7vZ_Ho6BsbOZ-e8qbOgQ6g2cKNlBwxDkXvqUe9yKWW5IaiuqnN9NwdZ2EZlXRJ2OE60o2UPxkMAgGtWaPJ-8pX_PkpjbZLcKZKH4eVT3wO0HgpoLjr"
                 width="64"
                 height="64"
@@ -127,27 +151,47 @@ function formatLogTime(d: Date): string {
               />
             </div>
             <div>
-              <h4 class="font-serif text-xl font-bold text-theme-fg-primary">Pennfly</h4>
-              <p class="mt-1 font-sans text-[10px] font-bold uppercase tracking-widest text-theme-fg-tertiary">
+              <h4 class="text-theme-fg-primary font-serif text-xl font-bold">Pennfly</h4>
+              <p
+                class="text-theme-fg-tertiary mt-1 font-sans text-[10px] font-bold tracking-widest uppercase"
+              >
                 创办人 · 主理人
               </p>
             </div>
           </div>
           <div class="space-y-4">
-            <div class="flex justify-between border-b border-theme-border-subtle pb-3">
-              <span class="font-sans text-xs uppercase tracking-widest text-theme-fg-tertiary">已发布日志</span>
-              <span class="font-mono text-sm font-bold tabular-nums text-theme-fg-primary">{allLogs.length}</span>
+            <div class="border-theme-border-subtle flex justify-between border-b pb-3">
+              <span class="text-theme-fg-tertiary font-sans text-xs tracking-widest uppercase"
+                >已发布日志</span
+              >
+              <span class="text-theme-fg-primary font-mono text-sm font-bold tabular-nums"
+                >{allLogs.length}</span
+              >
             </div>
-            <div class="flex justify-between border-b border-theme-border-subtle pb-3">
-              <span class="font-sans text-xs uppercase tracking-widest text-theme-fg-tertiary">状态</span>
-              <span class="font-sans text-xs font-bold tracking-widest text-theme-fg-primary">运营中</span>
+            <div class="border-theme-border-subtle flex justify-between border-b pb-3">
+              <span class="text-theme-fg-tertiary font-sans text-xs tracking-widest uppercase"
+                >状态</span
+              >
+              <span
+                class="inline-flex items-center gap-1.5 font-sans text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400"
+              >
+                <span class="relative flex h-2 w-2">
+                  <span
+                    class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
+                  ></span>
+                  <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                </span>
+                运营中
+              </span>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-grow flex-col rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-8 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated flex flex-grow flex-col rounded-2xl border p-8 shadow-sm transition-all hover:shadow-md"
+        >
           <h4
-            class="mb-8 inline-block border-b-2 border-theme-fg-primary pb-1 font-sans text-[10px] font-black uppercase tracking-widest text-theme-fg-primary"
+            class="border-theme-fg-primary text-theme-fg-primary mb-8 inline-block border-b-2 pb-1 font-sans text-[10px] font-black tracking-widest uppercase"
           >
             最近日志
           </h4>
@@ -157,27 +201,28 @@ function formatLogTime(d: Date): string {
                 sidebarLogs.map(entry => (
                   <a
                     href={`/logs/${entry.slug}`}
-                    class="group block cursor-pointer rounded-lg py-1 transition-colors"
+                    class="group block cursor-pointer rounded-lg transition-colors"
                   >
-                    <p class="mb-2 font-mono text-[10px] text-theme-fg-tertiary">
+                    <p class="text-theme-fg-tertiary mb-1.5 font-mono text-[10px]">
                       {formatLogTime(entry.data.date)}
                     </p>
-                    <p class="font-sans text-sm font-medium leading-relaxed text-theme-fg-secondary transition-colors group-hover:text-theme-fg-primary">
+                    <p class="text-theme-fg-secondary group-hover:text-theme-brand-primary font-sans text-sm leading-relaxed font-medium transition-colors">
                       {entry.data.title}
                     </p>
                   </a>
                 ))
               ) : (
-                <p class="text-sm text-theme-fg-tertiary">暂无日志，请稍后在「研究日志」中创建。</p>
+                <p class="text-theme-fg-tertiary text-sm">暂无日志，请稍后在「研究日志」中创建。</p>
               )
             }
           </div>
-          <div class="mt-8 border-t border-theme-border-subtle pt-6">
+          <div class="border-theme-border-subtle mt-auto border-t pt-6">
             <a
               href="/logs"
-              class="font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-secondary underline-offset-4 transition-colors hover:text-theme-fg-primary hover:underline"
+              class="text-theme-fg-secondary hover:text-theme-fg-primary inline-flex items-center gap-1 font-sans text-xs font-bold tracking-widest uppercase underline-offset-4 transition-colors"
             >
-              查看全部日志 →
+              查看全部日志
+              <Icon name="arrow-right" size="xs" />
             </a>
           </div>
         </div>
@@ -188,28 +233,43 @@ function formatLogTime(d: Date): string {
 
     <!-- Tags -->
     <section class="mb-24 scroll-mt-8" id="tags" aria-labelledby="tags-heading">
-      <div class="mb-10 flex flex-col gap-2 border-b border-theme-border-subtle pb-8 md:flex-row md:items-end md:justify-between">
+      <div
+        class="border-theme-border-subtle mb-10 flex flex-col gap-2 border-b pb-8 md:flex-row md:items-end md:justify-between"
+      >
         <div>
-          <p class="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-theme-fg-tertiary">
+          <p
+            class="text-theme-fg-tertiary font-sans text-[10px] font-bold tracking-[0.25em] uppercase"
+          >
             Explore · Tags
           </p>
-          <h2 id="tags-heading" class="font-serif text-2xl font-bold text-theme-fg-primary md:text-3xl">
+          <h2
+            id="tags-heading"
+            class="text-theme-fg-primary font-serif text-2xl font-bold md:text-3xl"
+          >
             标签探索
           </h2>
         </div>
-        <p class="max-w-md text-sm text-theme-fg-secondary">
+        <p class="text-theme-fg-secondary max-w-md text-sm">
           按标签聚合内容；搜索支持联想与分类筛选（客户端脚本）。
         </p>
       </div>
       <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
-        <div class="min-w-0 rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm md:p-8">
-          <h3 class="mb-4 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-tertiary">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm min-w-0 rounded-sm border p-6 md:p-8"
+        >
+          <h3
+            class="text-theme-fg-tertiary mb-4 font-sans text-xs font-bold tracking-widest uppercase"
+          >
             搜索标签
           </h3>
           <TagSearch placeholder="输入标签关键词…" size="large" />
         </div>
-        <div class="min-w-0 rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm md:p-8">
-          <h3 class="mb-4 font-sans text-xs font-bold uppercase tracking-widest text-theme-fg-tertiary">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm min-w-0 rounded-sm border p-6 md:p-8"
+        >
+          <h3
+            class="text-theme-fg-tertiary mb-4 font-sans text-xs font-bold tracking-widest uppercase"
+          >
             热门标签
           </h3>
           <TagCloud maxTags={20} showCount={true} showBrowseMore={true} browseMoreHref="/tags" />

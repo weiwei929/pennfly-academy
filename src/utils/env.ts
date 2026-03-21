@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Environment variable utilities for secure configuration management
  */
 

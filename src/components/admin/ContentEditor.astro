@@ -975,7 +975,11 @@ const content = initialContent || defaultContent;
 
       try {
         const parsed = new URL(trimmed, window.location.origin);
-        if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
+        if (
+          parsed.protocol === 'http:' ||
+          parsed.protocol === 'https:' ||
+          parsed.protocol === 'mailto:'
+        ) {
           return this.escapeHtml(parsed.toString());
         }
       } catch {

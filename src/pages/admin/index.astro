@@ -5,6 +5,7 @@ export const prerender = false;
 import { getCollection } from 'astro:content';
 import AdminToolbar from '../../components/admin/AdminToolbar.astro';
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/ui/Icon.astro';
 
 // 获取各个板块的内容统计
 const newsCount = (await getCollection('news')).length;
@@ -31,178 +32,225 @@ const totalContent =
   <main class="mx-auto w-full max-w-6xl py-8">
     <div class="px-4 sm:px-0">
       <AdminToolbar />
-      <div class="mb-8 border-b border-theme-border-subtle pb-8">
-        <h1 class="font-serif text-3xl font-bold text-theme-fg-primary">管理后台</h1>
-        <p class="mt-2 text-theme-fg-secondary">Pennfly Private Academy 内容管理系统</p>
+      <div class="border-theme-border-subtle mb-8 border-b pb-8">
+        <h1 class="text-theme-fg-primary font-serif text-3xl font-bold">管理后台</h1>
+        <p class="text-theme-fg-secondary mt-2">Pennfly Private Academy 内容管理系统</p>
       </div>
 
       <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+        >
           <div class="flex items-center">
             <div class="flex-shrink-0">
-              <div class="flex h-8 w-8 items-center justify-center rounded-full border border-theme-border-default bg-theme-bg-secondary text-sm">
-                📊
+              <div
+                class="border-theme-border-default bg-theme-bg-secondary flex h-8 w-8 items-center justify-center rounded-full border text-zinc-500 dark:text-zinc-400"
+              >
+                <Icon name="grid" size="sm" />
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-theme-fg-tertiary">总内容数</p>
-              <p class="text-2xl font-semibold tabular-nums text-theme-fg-primary">{totalContent}</p>
+              <p class="text-theme-fg-tertiary text-sm font-medium">总内容数</p>
+              <p class="text-theme-fg-primary text-2xl font-semibold tabular-nums">
+                {totalContent}
+              </p>
             </div>
           </div>
         </div>
 
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+        >
           <div class="flex items-center">
             <div class="flex-shrink-0">
-              <div class="flex h-8 w-8 items-center justify-center rounded-full border border-theme-border-default bg-theme-bg-secondary text-sm">
-                📰
+              <div
+                class="border-theme-border-default bg-theme-bg-secondary flex h-8 w-8 items-center justify-center rounded-full border text-zinc-500 dark:text-zinc-400"
+              >
+                <Icon name="newspaper" size="sm" />
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-theme-fg-tertiary">动态资讯</p>
-              <p class="text-2xl font-semibold tabular-nums text-theme-fg-primary">{newsCount}</p>
+              <p class="text-theme-fg-tertiary text-sm font-medium">动态资讯</p>
+              <p class="text-theme-fg-primary text-2xl font-semibold tabular-nums">{newsCount}</p>
             </div>
           </div>
         </div>
 
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+        >
           <div class="flex items-center">
             <div class="flex-shrink-0">
-              <div class="flex h-8 w-8 items-center justify-center rounded-full border border-theme-border-default bg-theme-bg-secondary text-sm">
-                📔
+              <div
+                class="border-theme-border-default bg-theme-bg-secondary flex h-8 w-8 items-center justify-center rounded-full border text-zinc-500 dark:text-zinc-400"
+              >
+                <Icon name="book-open" size="sm" />
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-theme-fg-tertiary">研究日志</p>
-              <p class="text-2xl font-semibold tabular-nums text-theme-fg-primary">{logsCount}</p>
+              <p class="text-theme-fg-tertiary text-sm font-medium">研究日志</p>
+              <p class="text-theme-fg-primary text-2xl font-semibold tabular-nums">{logsCount}</p>
             </div>
           </div>
         </div>
 
-        <div class="rounded-sm border border-theme-border-subtle bg-theme-bg-elevated p-6 shadow-theme-sm">
+        <div
+          class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm rounded-sm border p-6"
+        >
           <div class="flex items-center">
             <div class="flex-shrink-0">
-              <div class="flex h-8 w-8 items-center justify-center rounded-full border border-theme-border-default bg-theme-bg-secondary text-sm">
-                🛠️
+              <div
+                class="border-theme-border-default bg-theme-bg-secondary flex h-8 w-8 items-center justify-center rounded-full border text-zinc-500 dark:text-zinc-400"
+              >
+                <Icon name="cube" size="sm" />
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-theme-fg-tertiary">开发项目</p>
-              <p class="text-2xl font-semibold tabular-nums text-theme-fg-primary">{productsCount}</p>
+              <p class="text-theme-fg-tertiary text-sm font-medium">开发项目</p>
+              <p class="text-theme-fg-primary text-2xl font-semibold tabular-nums">
+                {productsCount}
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="mb-8 overflow-hidden rounded-sm border border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm">
-        <div class="border-b border-theme-border-subtle px-6 py-4">
-          <h2 class="text-lg font-medium text-theme-fg-primary">研究所内容统计</h2>
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm mb-8 overflow-hidden rounded-sm border"
+      >
+        <div class="border-theme-border-subtle border-b px-6 py-4">
+          <h2 class="text-theme-fg-primary text-lg font-medium">研究所内容统计</h2>
         </div>
         <div class="p-6">
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <div class="flex items-center justify-between rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-4">
+            <div
+              class="border-theme-border-subtle bg-theme-bg-secondary flex items-center justify-between rounded-sm border p-4"
+            >
               <div class="flex items-center">
-                <span class="mr-3 text-2xl">💰</span>
-                <span class="font-medium text-theme-fg-primary">经济研究所</span>
+                <Icon name="chart-bar" class="mr-3 text-emerald-600 dark:text-emerald-500" />
+                <span class="text-theme-fg-primary font-medium">经济研究所</span>
               </div>
-              <span class="text-lg font-semibold tabular-nums text-theme-fg-primary">{economicsCount}</span>
+              <span class="text-theme-fg-primary text-lg font-semibold tabular-nums"
+                >{economicsCount}</span
+              >
             </div>
 
-            <div class="flex items-center justify-between rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-4">
+            <div
+              class="border-theme-border-subtle bg-theme-bg-secondary flex items-center justify-between rounded-sm border p-4"
+            >
               <div class="flex items-center">
-                <span class="mr-3 text-2xl">🤔</span>
-                <span class="font-medium text-theme-fg-primary">哲学研究所</span>
+                <Icon name="brain" class="mr-3 text-rose-600 dark:text-rose-500" />
+                <span class="text-theme-fg-primary font-medium">哲学研究所</span>
               </div>
-              <span class="text-lg font-semibold tabular-nums text-theme-fg-primary">{philosophyCount}</span>
+              <span class="text-theme-fg-primary text-lg font-semibold tabular-nums"
+                >{philosophyCount}</span
+              >
             </div>
 
-            <div class="flex items-center justify-between rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-4">
+            <div
+              class="border-theme-border-subtle bg-theme-bg-secondary flex items-center justify-between rounded-sm border p-4"
+            >
               <div class="flex items-center">
-                <span class="mr-3 text-2xl">🌐</span>
-                <span class="font-medium text-theme-fg-primary">互联网研究所</span>
+                <Icon name="globe" class="mr-3 text-cyan-600 dark:text-cyan-500" />
+                <span class="text-theme-fg-primary font-medium">互联网研究所</span>
               </div>
-              <span class="text-lg font-semibold tabular-nums text-theme-fg-primary">{internetCount}</span>
+              <span class="text-theme-fg-primary text-lg font-semibold tabular-nums"
+                >{internetCount}</span
+              >
             </div>
 
-            <div class="flex items-center justify-between rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-4">
+            <div
+              class="border-theme-border-subtle bg-theme-bg-secondary flex items-center justify-between rounded-sm border p-4"
+            >
               <div class="flex items-center">
-                <span class="mr-3 text-2xl">🤖</span>
-                <span class="font-medium text-theme-fg-primary">AI研究所</span>
+                <Icon name="cpu" class="mr-3 text-indigo-600 dark:text-indigo-500" />
+                <span class="text-theme-fg-primary font-medium">AI研究所</span>
               </div>
-              <span class="text-lg font-semibold tabular-nums text-theme-fg-primary">{aiCount}</span>
+              <span class="text-theme-fg-primary text-lg font-semibold tabular-nums">{aiCount}</span
+              >
             </div>
 
-            <div class="flex items-center justify-between rounded-sm border border-theme-border-subtle bg-theme-bg-secondary p-4">
+            <div
+              class="border-theme-border-subtle bg-theme-bg-secondary flex items-center justify-between rounded-sm border p-4"
+            >
               <div class="flex items-center">
-                <span class="mr-3 text-2xl">🔮</span>
-                <span class="font-medium text-theme-fg-primary">未来研究所</span>
+                <Icon name="rocket" class="mr-3 text-violet-600 dark:text-violet-500" />
+                <span class="text-theme-fg-primary font-medium">未来研究所</span>
               </div>
-              <span class="text-lg font-semibold tabular-nums text-theme-fg-primary">{futureCount}</span>
+              <span class="text-theme-fg-primary text-lg font-semibold tabular-nums"
+                >{futureCount}</span
+              >
             </div>
           </div>
         </div>
       </div>
 
-      <div class="overflow-hidden rounded-sm border border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm">
-        <div class="border-b border-theme-border-subtle px-6 py-4">
-          <h2 class="text-lg font-medium text-theme-fg-primary">快速操作</h2>
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm overflow-hidden rounded-sm border"
+      >
+        <div class="border-theme-border-subtle border-b px-6 py-4">
+          <h2 class="text-theme-fg-primary text-lg font-medium">快速操作</h2>
         </div>
         <div class="p-6">
           <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
             <a
               href="/admin/content/create"
-              class="flex items-center justify-center rounded-sm border border-theme-border-default px-4 py-3 no-underline transition-colors hover:bg-theme-bg-secondary"
+              class="border-theme-border-default hover:bg-theme-bg-secondary flex items-center justify-center rounded-sm border px-4 py-3 no-underline transition-colors"
             >
-              <span class="mr-2 text-xl">➕</span>
-              <span class="font-medium text-theme-fg-primary">创建内容</span>
+              <Icon name="plus" class="mr-2 text-zinc-500 dark:text-zinc-400" />
+              <span class="text-theme-fg-primary font-medium">创建内容</span>
             </a>
 
             <a
               href="/admin/content"
-              class="flex items-center justify-center rounded-sm border border-theme-border-default px-4 py-3 no-underline transition-colors hover:bg-theme-bg-secondary"
+              class="border-theme-border-default hover:bg-theme-bg-secondary flex items-center justify-center rounded-sm border px-4 py-3 no-underline transition-colors"
             >
-              <span class="mr-2 text-xl">📝</span>
-              <span class="font-medium text-theme-fg-primary">内容管理</span>
+              <Icon name="edit" class="mr-2 text-zinc-500 dark:text-zinc-400" />
+              <span class="text-theme-fg-primary font-medium">内容管理</span>
             </a>
 
             <a
               href="/tags"
-              class="flex items-center justify-center rounded-sm border border-theme-border-default px-4 py-3 no-underline transition-colors hover:bg-theme-bg-secondary"
+              class="border-theme-border-default hover:bg-theme-bg-secondary flex items-center justify-center rounded-sm border px-4 py-3 no-underline transition-colors"
             >
-              <span class="mr-2 text-xl">🏷️</span>
-              <span class="font-medium text-theme-fg-primary">标签管理</span>
+              <Icon name="tag" class="mr-2 text-zinc-500 dark:text-zinc-400" />
+              <span class="text-theme-fg-primary font-medium">标签管理</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="mt-8 overflow-hidden rounded-sm border border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm">
-        <div class="border-b border-theme-border-subtle px-6 py-4">
-          <h2 class="text-lg font-medium text-theme-fg-primary">最近活动</h2>
+      <div
+        class="border-theme-border-subtle bg-theme-bg-elevated shadow-theme-sm mt-8 overflow-hidden rounded-sm border"
+      >
+        <div class="border-theme-border-subtle border-b px-6 py-4">
+          <h2 class="text-theme-fg-primary text-lg font-medium">最近活动</h2>
         </div>
         <div class="p-6">
           <div class="space-y-4">
             <div class="flex items-center">
-              <div class="h-2 w-2 flex-shrink-0 rounded-full bg-theme-fg-tertiary"></div>
+              <div class="bg-theme-fg-tertiary h-2 w-2 flex-shrink-0 rounded-full"></div>
               <div class="ml-4">
-                <p class="text-sm text-theme-fg-primary">创建了新文章：数字经济发展趋势分析</p>
-                <p class="text-xs text-theme-fg-tertiary">2025年1月1日</p>
+                <p class="text-theme-fg-primary text-sm">创建了新文章：数字经济发展趋势分析</p>
+                <p class="text-theme-fg-tertiary text-xs">2025年1月1日</p>
               </div>
             </div>
 
             <div class="flex items-center">
-              <div class="h-2 w-2 flex-shrink-0 rounded-full bg-theme-border-strong"></div>
+              <div class="bg-theme-border-strong h-2 w-2 flex-shrink-0 rounded-full"></div>
               <div class="ml-4">
-                <p class="text-sm text-theme-fg-primary">添加了研究日志：研究院启动日志</p>
-                <p class="text-xs text-theme-fg-tertiary">2025年1月1日</p>
+                <p class="text-theme-fg-primary text-sm">添加了研究日志：研究院启动日志</p>
+                <p class="text-theme-fg-tertiary text-xs">2025年1月1日</p>
               </div>
             </div>
 
             <div class="flex items-center">
-              <div class="h-2 w-2 flex-shrink-0 rounded-full bg-theme-fg-secondary"></div>
+              <div class="bg-theme-fg-secondary h-2 w-2 flex-shrink-0 rounded-full"></div>
               <div class="ml-4">
-                <p class="text-sm text-theme-fg-primary">发布了公告：欢迎来到 Pennfly Private Academy</p>
-                <p class="text-xs text-theme-fg-tertiary">2025年1月1日</p>
+                <p class="text-theme-fg-primary text-sm">
+                  发布了公告：欢迎来到 Pennfly Private Academy
+                </p>
+                <p class="text-theme-fg-tertiary text-xs">2025年1月1日</p>
               </div>
             </div>
           </div>

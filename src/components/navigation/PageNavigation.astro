@@ -28,81 +28,87 @@ const { previous, next, backToList, className = '' } = Astro.props;
 <nav class={`page-navigation ${className}`} aria-label="页面导航">
   <div class="page-navigation__container">
     <!-- 返回列表 -->
-    {backToList && (
-      <div class="page-navigation__back">
-        <a 
-          href={backToList.href}
-          class="page-navigation__back-link"
-          aria-label={`返回${backToList.label}`}
-        >
-          <span class="page-navigation__back-icon" aria-hidden="true">
-            {backToList.icon || '←'}
-          </span>
-          <span class="page-navigation__back-text">
-            返回{backToList.label}
-          </span>
-        </a>
-      </div>
-    )}
+    {
+      backToList && (
+        <div class="page-navigation__back">
+          <a
+            href={backToList.href}
+            class="page-navigation__back-link"
+            aria-label={`返回${backToList.label}`}
+          >
+            <span class="page-navigation__back-icon" aria-hidden="true">
+              {backToList.icon || '←'}
+            </span>
+            <span class="page-navigation__back-text">返回{backToList.label}</span>
+          </a>
+        </div>
+      )
+    }
 
     <!-- 上一页/下一页导航 -->
-    {(previous || next) && (
-      <div class="page-navigation__pager">
-        <!-- 上一页 -->
-        <div class="page-navigation__item page-navigation__item--previous">
-          {previous ? (
-            <a 
-              href={previous.href}
-              class="page-navigation__link page-navigation__link--previous"
-              rel="prev"
-              aria-label={`上一篇：${previous.title}`}
-            >
-              <div class="page-navigation__direction">
-                <span class="page-navigation__arrow" aria-hidden="true">←</span>
-                <span class="page-navigation__label">上一篇</span>
+    {
+      (previous || next) && (
+        <div class="page-navigation__pager">
+          {/* 上一页 */}
+          <div class="page-navigation__item page-navigation__item--previous">
+            {previous ? (
+              <a
+                href={previous.href}
+                class="page-navigation__link page-navigation__link--previous"
+                rel="prev"
+                aria-label={`上一篇：${previous.title}`}
+              >
+                <div class="page-navigation__direction">
+                  <span class="page-navigation__arrow" aria-hidden="true">
+                    ←
+                  </span>
+                  <span class="page-navigation__label">上一篇</span>
+                </div>
+                <div class="page-navigation__content">
+                  <h3 class="page-navigation__title">{previous.title}</h3>
+                  {previous.description && (
+                    <p class="page-navigation__description">{previous.description}</p>
+                  )}
+                </div>
+              </a>
+            ) : (
+              <div class="page-navigation__placeholder">
+                <span class="page-navigation__placeholder-text">没有更多文章</span>
               </div>
-              <div class="page-navigation__content">
-                <h3 class="page-navigation__title">{previous.title}</h3>
-                {previous.description && (
-                  <p class="page-navigation__description">{previous.description}</p>
-                )}
-              </div>
-            </a>
-          ) : (
-            <div class="page-navigation__placeholder">
-              <span class="page-navigation__placeholder-text">没有更多文章</span>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
 
-        <!-- 下一页 -->
-        <div class="page-navigation__item page-navigation__item--next">
-          {next ? (
-            <a 
-              href={next.href}
-              class="page-navigation__link page-navigation__link--next"
-              rel="next"
-              aria-label={`下一篇：${next.title}`}
-            >
-              <div class="page-navigation__direction">
-                <span class="page-navigation__label">下一篇</span>
-                <span class="page-navigation__arrow" aria-hidden="true">→</span>
+          {/* 下一页 */}
+          <div class="page-navigation__item page-navigation__item--next">
+            {next ? (
+              <a
+                href={next.href}
+                class="page-navigation__link page-navigation__link--next"
+                rel="next"
+                aria-label={`下一篇：${next.title}`}
+              >
+                <div class="page-navigation__direction">
+                  <span class="page-navigation__label">下一篇</span>
+                  <span class="page-navigation__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </div>
+                <div class="page-navigation__content">
+                  <h3 class="page-navigation__title">{next.title}</h3>
+                  {next.description && (
+                    <p class="page-navigation__description">{next.description}</p>
+                  )}
+                </div>
+              </a>
+            ) : (
+              <div class="page-navigation__placeholder">
+                <span class="page-navigation__placeholder-text">没有更多文章</span>
               </div>
-              <div class="page-navigation__content">
-                <h3 class="page-navigation__title">{next.title}</h3>
-                {next.description && (
-                  <p class="page-navigation__description">{next.description}</p>
-                )}
-              </div>
-            </a>
-          ) : (
-            <div class="page-navigation__placeholder">
-              <span class="page-navigation__placeholder-text">没有更多文章</span>
-            </div>
-          )}
+            )}
+          </div>
         </div>
-      </div>
-    )}
+      )
+    }
   </div>
 </nav>
 
@@ -378,7 +384,7 @@ const { previous, next, backToList, className = '' } = Astro.props;
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const links = document.querySelectorAll('.page-navigation__link');
-    
+
     // 键盘导航支持
     links.forEach((link, index) => {
       link.addEventListener('keydown', (e: KeyboardEvent) => {
